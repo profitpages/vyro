@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Vyro × Profit Pages add-ons: quantity breaks, pairs well with, reviews,
-   cart rewards and upsells. Built like Vyro's buy box: 12px hairline boxes,
-   a blue ring and faint tint on what's chosen, Inter sentence-case labels,
-   flat white cards on mist. Reads the theme's tokens, so it follows the
-   merchant's colors and fonts.
+   Vyro × Profit Pages add-ons: quantity breaks, complete your kit, reviews,
+   cart rewards and upsells. Built like Vyro's buy box: carbon cards with
+   hairlines, a volt ring and faint volt wash on what's chosen, volt tags,
+   Space Grotesk capitals for labels and a bold total. Reads the theme's
+   tokens, so it follows the merchant's colors and fonts.
    ========================================================================== */
 
 /* ---------- Structure shared by every layout (the theme layer below sets the look) ---------- */
@@ -140,39 +140,40 @@ ul.pp-payments { display: flex; flex-wrap: wrap; justify-content: center; gap: 6
 
 /* ---------- Vyro layer ---------- */
 .pp-qb { gap: 10px; }
-.pp-qb__legend { color: var(--text); font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
-.pp-qb__tier { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.pp-qb__legend { color: var(--text); font: 700 .74rem/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; }
+.pp-qb__tier { border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--card); color: var(--text); transition: border-color .2s, background-color .2s, box-shadow .2s; }
 .pp-qb__tier:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-.pp-qb__tier:has(.pp-qb__input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg)); box-shadow: inset 0 0 0 1px var(--accent); }
+.pp-qb__tier:has(.pp-qb__input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); box-shadow: inset 0 0 0 1px var(--accent); }
+.pp-qb__dot { border-color: color-mix(in srgb, var(--text) 45%, transparent); }
 .pp-qb__dot, .pp-qb__dot::after { border-radius: 50%; }
 .pp-qb__dot::after { background: var(--accent); }
-.pp-qb__label { font-size: .95rem; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
-.pp-qb__price strong { font-size: 1rem; font-weight: 700; }
-.pp-qb__badge { border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.pp-qb__label { font: 600 .95rem/1.25 var(--font-body); letter-spacing: 0; text-transform: none; }
+.pp-qb__price strong { font: 700 1rem/1.2 var(--font-heading); }
+.pp-qb__badge { border-radius: 4px; background: var(--accent); color: #0d0f10; font: 700 .66rem/1 var(--font-heading); letter-spacing: .08em; text-transform: uppercase; }
 
-.pp-bundle { gap: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--bg); box-shadow: none; }
+.pp-bundle { gap: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); box-shadow: none; }
 .pp-bundle__head { padding: 18px 20px 6px; }
-.pp-bundle__heading { color: var(--accent); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.pp-bundle__heading { color: var(--accent); font: 700 .74rem/1.2 var(--font-heading); letter-spacing: .14em; text-transform: uppercase; }
 .pp-bundle__item { padding: 12px 20px; }
-.pp-bundle__thumb { width: 60px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--linen); }
-.pp-bundle__title { font-size: .95rem; font-weight: 600; letter-spacing: -.01em; }
-.pp-bundle__variant { min-height: 36px; border-radius: 10px; font-size: .82rem; }
+.pp-bundle__thumb { width: 60px; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--linen); }
+.pp-bundle__title { font-size: .95rem; font-weight: 600; }
+.pp-bundle__variant { min-height: 36px; border-radius: var(--radius-btn); background-color: var(--bg); font-size: .82rem; }
 .pp-bundle__price { font-weight: 600; color: var(--text); }
-.pp-bundle__foot { padding: 14px 20px 20px; border-top: 1px solid var(--border); background: var(--linen); }
-.pp-bundle__total-label { font-size: .9rem; font-weight: 500; color: var(--muted); }
-.pp-bundle__total strong { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; letter-spacing: -.03em; }
+.pp-bundle__foot { padding: 14px 20px 20px; border-top: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 60%, var(--card)); }
+.pp-bundle__total-label { font: 700 .72rem/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pp-bundle__total strong { font: 700 1.4rem/1.1 var(--font-heading); }
 
-.pp-reviews__list { gap: 16px; }
-.pp-review { padding: 24px; border: 0; border-radius: var(--radius-card); background: var(--card); }
-.pp-review__author { font-size: .9rem; font-weight: 500; color: var(--muted); }
-.pp-review__title { font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; }
-.pp-review__body { font-size: 1rem; line-height: 1.5; color: var(--text); }
+.pp-reviews__list { gap: 14px; }
+.pp-review { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); }
+.pp-review__author { font-size: .9rem; font-weight: 600; color: var(--text); }
+.pp-review__title { font: 600 1rem/1.3 var(--font-heading); text-transform: uppercase; letter-spacing: .02em; }
+.pp-review__body { font-size: .95rem; line-height: 1.55; color: color-mix(in srgb, var(--text) 85%, transparent); }
 
 .pp-rewards__stop { border-radius: 50%; }
-.pp-rewards__stop.is-done { background: var(--accent); color: #fff; }
-.pp-rewards__label { font-size: .72rem; font-weight: 600; }
-.pp-protect.check { border: 1px solid var(--border); border-radius: 12px; }
-.pp-upsell { border: 1px solid var(--border); border-radius: 16px; background: var(--bg); overflow: hidden; box-shadow: none; }
+.pp-rewards__stop.is-done { background: var(--accent); color: #0d0f10; }
+.pp-rewards__label { font: 600 .7rem/1.2 var(--font-heading); letter-spacing: .04em; text-transform: uppercase; }
+.pp-protect.check { border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--card); }
+.pp-upsell { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; box-shadow: none; }
 .pp-upsell__media { aspect-ratio: 1; background: var(--linen); }
 .pp-upsell__title { font-size: .9rem; font-weight: 600; }
 /* Profit Pages: native add-ons fit narrow product columns and long labels. */

@@ -80,6 +80,18 @@
             "in_stock_text": "",
             "threshold": 5
           }
+        },
+        "quantity_breaks": {
+          "type": "quantity_breaks",
+          "settings": {
+            "heading": "Buy more, save more"
+          }
+        },
+        "bundle": {
+          "type": "bundle",
+          "settings": {
+            "heading": "Complete your kit"
+          }
         }
       },
       "block_order": [
@@ -90,7 +102,9 @@
         "price_5",
         "divider_6",
         "variant_picker_7",
+        "quantity_breaks",
         "buy_buttons_8",
+        "bundle",
         "inventory_9"
       ]
     },

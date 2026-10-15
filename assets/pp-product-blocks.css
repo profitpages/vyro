@@ -1,9 +1,10 @@
 /* ==========================================================================
    Vyro × Profit Pages product blocks: emoji benefits, urgency text,
    clickable discount, shipping checkpoints and the quantity selector.
-   Calm electronics look: soft tint panels in the one accent, round icon
-   wells, hairlines and the dashed offer card. Reads the theme's tokens, so
-   it follows the merchant's colors, fonts and corners.
+   Dark performance look: carbon panels with hairlines, volt icons and
+   figures, a dashed volt offer card and Space Grotesk capitals for labels.
+   Reads the theme's tokens, so it follows the merchant's colors, fonts and
+   corners.
    ========================================================================== */
 
 /* ---------- Structure shared by every theme (the bridge above maps the --ppb-* tokens, the layer below sets the look) ---------- */
@@ -67,5 +68,14 @@ ol.ppb-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); 
 .ppb { --ppb-text: var(--text); --ppb-muted: var(--muted); --ppb-bg: var(--bg); --ppb-surface: var(--card); --ppb-line: var(--border); --ppb-accent: var(--accent); --ppb-star: var(--stars, var(--accent)); --ppb-radius: var(--radius-card); --ppb-heading: var(--font-heading); }
 
 /* ---------- Theme layer ---------- */
-.ppb { --ppb-radius: min(var(--radius-card), 14px); }
+.ppb { --ppb-radius: min(var(--radius-card), 12px); --ppb-tint: var(--card); --ppb-tint-strong: color-mix(in srgb, var(--accent) 12%, var(--card)); --ppb-stroke: 1.8; }
+.ppb-benefits__mark { background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.ppb-urgency { border: 1px solid var(--border); font: 600 .78rem/1.4 var(--font-heading); letter-spacing: .06em; text-transform: uppercase; }
+.ppb-urgency__clock { font-size: 1.05em; }
+.ppb-code { border: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent); background: var(--card); }
+.ppb-code__icon { background: var(--bg); }
+.ppb-code__title { font: 700 .95rem/1.25 var(--font-heading); letter-spacing: .04em; text-transform: uppercase; }
+.ppb-code__value { background: var(--bg); color: var(--accent); letter-spacing: .1em; }
+.ppb-steps__icon { border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.ppb-steps__label, .ppb-qty__label { font: 700 .74rem/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; }
 .pdp__info > .ppb-steps { margin-top: 16px; }
