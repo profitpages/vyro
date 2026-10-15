@@ -876,6 +876,16 @@
         },
         "section_scheme": {
           "label": "Palette de couleurs du fil d’Ariane"
+        },
+        "image_2": {
+          "label": "Deuxième photo (carte inclinée)",
+          "info": "Facultatif. Sinon, utilisez la deuxième photo d’un produit de la collection."
+        },
+        "show_second": {
+          "label": "Afficher une deuxième photo"
+        },
+        "lines": {
+          "label": "Lignes de vitesse"
         }
       },
       "presets": {
@@ -996,7 +1006,7 @@
         "layout": {
           "label": "Mise en page",
           "options__1": {
-            "label": "Photo avec une carte superposée (Vyro)"
+            "label": "Photo avec carte superposée (Vyro)"
           },
           "options__2": {
             "label": "Photo à côté d’un panneau coloré"
@@ -1210,6 +1220,18 @@
         },
         "color_scheme": {
           "label": "Jeu de couleurs"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__1": {
+            "label": "Grille régulière"
+          },
+          "options__2": {
+            "label": "Bento : premier produit agrandi"
+          }
         }
       },
       "blocks": {
@@ -2183,6 +2205,18 @@
         },
         "color_scheme": {
           "label": "Jeu de couleurs"
+        },
+        "header__5": {
+          "content": "Légendes sur la photo"
+        },
+        "callout_1": {
+          "label": "Légende 1 (en haut à gauche)"
+        },
+        "callout_2": {
+          "label": "Légende 2 (à droite)"
+        },
+        "callout_3": {
+          "label": "Légende 3 (en bas à gauche)"
         }
       },
       "presets": {
@@ -3683,7 +3717,7 @@
             "width": {
               "label": "Largeur",
               "options__1": {
-                "label": "Toute la ligne (Vyro)"
+                "label": "Pleine largeur (Vyro)"
               },
               "options__2": {
                 "label": "Deux colonnes"
@@ -6905,6 +6939,24 @@
         },
         "color_scheme": {
           "label": "Jeu de couleurs"
+        },
+        "heading_align": {
+          "label": "Alignement du titre",
+          "options__1": {
+            "label": "Gauche"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "link_style": {
+          "label": "Style de lien",
+          "options__1": {
+            "label": "Bouton avec contour"
+          },
+          "options__2": {
+            "label": "Lien texte"
+          }
         }
       },
       "blocks": {
@@ -7362,13 +7414,16 @@
         "layout": {
           "label": "Mise en page",
           "options__1": {
-            "label": "Colonnes avec séparateurs fins (Vyro)"
+            "label": "Colonnes avec filets (Vyro)"
           },
           "options__2": {
             "label": "Cartes"
           },
           "options__3": {
             "label": "Citation unique"
+          },
+          "options__4": {
+            "label": "En deux parties : titre à gauche, une citation à la fois (Vyro)"
           }
         },
         "kicker": {
@@ -7476,6 +7531,18 @@
         },
         "color_scheme": {
           "label": "Jeu de couleurs"
+        },
+        "style": {
+          "label": "Style",
+          "options__1": {
+            "label": "Bandeau avec séparateurs"
+          },
+          "options__2": {
+            "label": "Cartes arrondies"
+          },
+          "options__3": {
+            "label": "Compact : icône au-dessus d’un titre en capitales"
+          }
         }
       },
       "blocks": {
@@ -7827,14 +7894,16 @@
       }
     },
     "vyro-hero": {
-      "name": "Bannière Vyro",
+      "name": "Bannière principale Vyro",
       "settings": {
         "image": {
           "label": "Image"
         },
         "product": {
           "label": "Ou utiliser la photo d’un produit",
-          "info": "Utilisée si aucune image n’est choisie."
+          "info": "Utilisée si aucune image n’est choisie.",
+          "label_2": "Produit",
+          "info_2": "Utilise la photo du produit si aucune image n’est définie."
         },
         "image_side": {
           "label": "Position de l’image",
@@ -7843,7 +7912,8 @@
           },
           "options__2": {
             "label": "Gauche"
-          }
+          },
+          "label_2": "Mise en page en deux parties : côté photo"
         },
         "image_fit": {
           "label": "Ajustement de l’image",
@@ -7851,11 +7921,14 @@
             "label": "Remplir la tuile"
           },
           "options__2": {
-            "label": "Flottant sur la vignette (produits détourés)"
-          }
+            "label": "Flottant sur la vignette (produits détourés)",
+            "label_2": "Flottant (photo entière)"
+          },
+          "label_2": "Mise en page en deux parties : photo ajustée"
         },
         "shadow": {
-          "label": "Ombre douce sous l’image"
+          "label": "Ombre douce sous l’image",
+          "label_2": "Mise en page en deux parties : ombre douce"
         },
         "min_height": {
           "label": "Hauteur minimale"
@@ -7864,7 +7937,8 @@
           "label": "Surtitre"
         },
         "heading": {
-          "label": "Titre"
+          "label": "Titre",
+          "label_2": "Titre"
         },
         "text": {
           "label": "Texte"
@@ -7883,10 +7957,77 @@
         },
         "color_scheme": {
           "label": "Jeu de couleurs"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__1": {
+            "label": "Photo bord à bord (Vyro)"
+          },
+          "options__2": {
+            "label": "En deux parties : photo dans un encadré à côté du texte"
+          }
+        },
+        "mobile_image": {
+          "label": "Image sur mobile",
+          "info": "Facultatif. Un cadrage plus haut pour les petits écrans."
+        },
+        "focal": {
+          "label": "Point focal de l’image",
+          "options__1": {
+            "label": "Centre"
+          },
+          "options__2": {
+            "label": "À droite"
+          },
+          "options__3": {
+            "label": "Tout à droite"
+          },
+          "options__4": {
+            "label": "Gauche"
+          },
+          "options__5": {
+            "label": "Haut"
+          },
+          "options__6": {
+            "label": "Bas"
+          }
+        },
+        "overlay": {
+          "label": "Voile sur la photo"
+        },
+        "lines": {
+          "label": "Lignes de vitesse"
+        },
+        "text_position": {
+          "label": "Position du texte",
+          "options__1": {
+            "label": "Gauche"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "header__13": {
+          "content": "Texte"
+        },
+        "chip": {
+          "label": "Pastille de statut"
+        },
+        "arrows": {
+          "label": "Flèche sur le bouton"
+        },
+        "button_2_label": {
+          "label": "Libellé du deuxième bouton"
+        },
+        "button_2_link": {
+          "label": "Lien du deuxième bouton"
         }
       },
       "presets": {
         "presets__1": {
+          "name": "Bannière principale Vyro"
+        },
+        "presets__2": {
           "name": "Bannière Vyro"
         }
       }
@@ -7994,6 +8135,27 @@
       }
     },
     "community-wall": {
+      "blocks": {
+        "photo": {
+          "settings": {
+            "caption": {
+              "label": "Légende",
+              "info": "Une courte ligne sous la photo."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "handle": {
+              "label": "Pastille du nom d’utilisateur",
+              "info": "Par ex. @maya.moves"
+            },
+            "link": {
+              "label": "Lien vers la publication"
+            }
+          },
+          "name": "Photo"
+        }
+      },
       "name": "Mur de la communauté",
       "settings": {
         "kicker": {
@@ -8013,26 +8175,209 @@
           "label": "Jeu de couleurs"
         }
       },
+      "presets": {
+        "presets__1": {
+          "name": "Mur de la communauté"
+        }
+      }
+    },
+    "manifesto": {
+      "name": "Manifeste",
+      "settings": {
+        "kicker": {
+          "label": "Surtitre"
+        },
+        "line_1": {
+          "label": "Première ligne"
+        },
+        "line_2": {
+          "label": "Deuxième ligne (couleur d’accent)"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Libellé du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "size": {
+          "label": "Taille des titres",
+          "options__1": {
+            "label": "Moyenne"
+          },
+          "options__2": {
+            "label": "Grande"
+          },
+          "options__3": {
+            "label": "Très grand"
+          }
+        },
+        "align": {
+          "label": "Alignement",
+          "options__1": {
+            "label": "Gauche"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "lines": {
+          "label": "Lignes de vitesse"
+        },
+        "border": {
+          "label": "Filets Volt au-dessus et au-dessous"
+        },
+        "color_scheme": {
+          "label": "Jeu de couleurs"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Manifeste"
+        }
+      }
+    },
+    "shop-the-look": {
+      "settings": {
+        "show_spots": {
+          "label": "Afficher les points interactifs sur la photo"
+        },
+        "add_all": {
+          "label": "Afficher un bouton « Ajouter le look complet »",
+          "info": "Ajoute en un clic au panier tous les produits disponibles, à leur prix réel."
+        },
+        "add_all_label": {
+          "label": "Libellé du bouton Tout ajouter"
+        },
+        "add_all_total": {
+          "label": "Afficher le total sur le bouton"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "scene_height": {
+          "label": "Hauteur de l’image (ordinateur)"
+        },
+        "show_list": {
+          "label": "Afficher la liste de produits à côté de l’image"
+        },
+        "frame": {
+          "label": "Cadre de l’image",
+          "options__1": {
+            "label": "Coins arrondis"
+          },
+          "options__2": {
+            "label": "Coin arrondi"
+          },
+          "options__3": {
+            "label": "Arche avec panneau"
+          }
+        },
+        "image_right": {
+          "label": "Image à droite"
+        },
+        "kicker": {
+          "label": "Surtitre"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Libellé du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "color_scheme": {
+          "label": "Jeu de couleurs"
+        }
+      },
+      "name": "Acheter le look",
       "blocks": {
-        "photo": {
-          "name": "Photo",
+        "hotspot": {
+          "name": "Point interactif",
           "settings": {
-            "image": {
-              "label": "Image"
+            "product": {
+              "label": "Produit"
             },
-            "handle": {
-              "label": "Pastille du nom d’utilisateur",
-              "info": "Par ex. @maya.moves"
+            "x": {
+              "label": "Position depuis la gauche"
             },
-            "link": {
-              "label": "Lien vers la publication"
+            "y": {
+              "label": "Position depuis le haut"
             }
           }
         }
       },
       "presets": {
         "presets__1": {
-          "name": "Mur de la communauté"
+          "name": "Acheter le look"
+        }
+      }
+    },
+    "size-chart": {
+      "name": "Guide des tailles",
+      "settings": {
+        "kicker": {
+          "label": "Surtitre"
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Conseil de mesure"
+        },
+        "tag": {
+          "label": "Étiquette de coupe",
+          "info": "Laissez vide pour masquer."
+        },
+        "base_label": {
+          "label": "Libellé de la première ligne"
+        },
+        "selected_label": {
+          "label": "Libellé de la ligne du système sélectionné"
+        },
+        "note": {
+          "label": "Note sous le tableau"
+        },
+        "color_scheme": {
+          "label": "Jeu de couleurs"
+        }
+      },
+      "blocks": {
+        "system": {
+          "name": "Système de tailles",
+          "settings": {
+            "name": {
+              "label": "Nom"
+            },
+            "sizes": {
+              "label": "Tailles",
+              "info": "Séparées par des virgules, dans le même ordre que le premier système."
+            }
+          }
+        },
+        "row": {
+          "name": "Ligne de mesures",
+          "settings": {
+            "label": {
+              "label": "Libellé"
+            },
+            "values": {
+              "label": "Valeurs",
+              "info": "Séparées par des virgules, une par taille."
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Guide des tailles"
         }
       }
     },
@@ -8157,74 +8502,6 @@
       "presets": {
         "presets__1": {
           "name": "Onglets de mouvement"
-        }
-      }
-    },
-    "shop-the-look": {
-      "name": "Acheter le look",
-      "settings": {
-        "image": {
-          "label": "Image"
-        },
-        "scene_height": {
-          "label": "Hauteur de l’image (ordinateur)"
-        },
-        "show_list": {
-          "label": "Afficher la liste de produits à côté de l’image"
-        },
-        "frame": {
-          "label": "Cadre de l’image",
-          "options__1": {
-            "label": "Coins arrondis"
-          },
-          "options__2": {
-            "label": "Coin arrondi"
-          },
-          "options__3": {
-            "label": "Arche avec panneau"
-          }
-        },
-        "image_right": {
-          "label": "Image à droite"
-        },
-        "kicker": {
-          "label": "Surtitre"
-        },
-        "heading": {
-          "label": "Titre"
-        },
-        "text": {
-          "label": "Texte"
-        },
-        "button_label": {
-          "label": "Libellé du bouton"
-        },
-        "button_link": {
-          "label": "Lien du bouton"
-        },
-        "color_scheme": {
-          "label": "Jeu de couleurs"
-        }
-      },
-      "blocks": {
-        "hotspot": {
-          "name": "Point interactif",
-          "settings": {
-            "product": {
-              "label": "Produit"
-            },
-            "x": {
-              "label": "Position depuis la gauche"
-            },
-            "y": {
-              "label": "Position depuis le haut"
-            }
-          }
-        }
-      },
-      "presets": {
-        "presets__1": {
-          "name": "Acheter le look"
         }
       }
     },
@@ -8486,7 +8763,7 @@
         },
         "radius_card": {
           "label": "Arrondi des cartes",
-          "info": "Vyro utilise des angles droits."
+          "info": "Vyro utilise des angles carrés."
         },
         "radius_image": {
           "label": "Arrondi des médias",
@@ -8494,7 +8771,7 @@
         },
         "radius_button": {
           "label": "Arrondi des boutons",
-          "info": "40 = forme pilule (Vyro). 0 = carré."
+          "info": "40 = pastille (Vyro). 0 = carré."
         },
         "button_weight": {
           "label": "Graisse du libellé du bouton",
@@ -8773,6 +9050,96 @@
         },
         "search_suggestions": {
           "label": "Recherches populaires (séparées par des virgules)"
+        }
+      }
+    },
+    "group_3": {
+      "settings": {
+        "wordmark_style": {
+          "options__1": {
+            "label": "Gras"
+          },
+          "options__2": {
+            "label": "Capitales espacées (Vyro)"
+          }
+        }
+      }
+    },
+    "group_4": {
+      "settings": {
+        "color_action": {
+          "label": "Survol du bouton"
+        },
+        "color_accent_button": {
+          "label": "Bouton clair"
+        },
+        "color_accent_button_label": {
+          "label": "Libellé du bouton clair"
+        },
+        "color_linen": {
+          "label": "Arrière-plan de l’image"
+        },
+        "color_blush": {
+          "label": "Teinte douce"
+        },
+        "color_champagne": {
+          "label": "Trait fin"
+        },
+        "color_stars": {
+          "label": "Note en étoiles"
+        },
+        "color_badge_new": {
+          "label": "Libellé « Nouveau »"
+        }
+      }
+    },
+    "group_5": {
+      "settings": {
+        "type_display_font": {
+          "label": "Police d’affichage",
+          "info": "Titres condensés de grande taille : bannière principale, bannière de collection et manifeste."
+        }
+      }
+    },
+    "group_6": {
+      "settings": {
+        "radius_button": {
+          "info": "8 = Vyro. 40 = pastille. 0 = carré."
+        }
+      }
+    },
+    "group_9": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "S’adapter à l’image"
+          },
+          "options__2": {
+            "label": "Carré (Vyro)"
+          },
+          "options__3": {
+            "label": "Portrait 4:5"
+          },
+          "options__4": {
+            "label": "Portrait 3:4"
+          },
+          "options__5": {
+            "label": "Classique (4:4,75)"
+          },
+          "options__6": {
+            "label": "Vertical 2:3"
+          }
+        },
+        "card_media_tone": {
+          "options__1": {
+            "label": "Couleur d’arrière-plan de l’image"
+          },
+          "options__2": {
+            "label": "Couleur de la carte (Vyro)"
+          },
+          "options__3": {
+            "label": "Aucune"
+          }
         }
       }
     }

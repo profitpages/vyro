@@ -876,6 +876,16 @@
         },
         "section_scheme": {
           "label": "Farveskema for brødkrummesti"
+        },
+        "image_2": {
+          "label": "Andet foto (skråt kort)",
+          "info": "Valgfrit. Ellers bruges kollektionens andet produktfoto."
+        },
+        "show_second": {
+          "label": "Vis et andet foto"
+        },
+        "lines": {
+          "label": "Fartlinjer"
         }
       },
       "presets": {
@@ -914,7 +924,7 @@
         "label_position": {
           "label": "Navnets placering",
           "options__1": {
-            "label": "Under billedet (Vyro)"
+            "label": "Under fotoet (Vyro)"
           },
           "options__2": {
             "label": "På billedet"
@@ -996,7 +1006,7 @@
         "layout": {
           "label": "Layout",
           "options__1": {
-            "label": "Billede med kortoverlejring (Vyro)"
+            "label": "Foto med kortoverlay (Vyro)"
           },
           "options__2": {
             "label": "Foto ved siden af et farvepanel"
@@ -1210,6 +1220,18 @@
         },
         "color_scheme": {
           "label": "Farveskema"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Jævnt gitter"
+          },
+          "options__2": {
+            "label": "Bento: første produkt stort"
+          }
         }
       },
       "blocks": {
@@ -2183,6 +2205,18 @@
         },
         "color_scheme": {
           "label": "Farveskema"
+        },
+        "header__5": {
+          "content": "Markeringer på fotoet"
+        },
+        "callout_1": {
+          "label": "Markering 1 (øverst til venstre)"
+        },
+        "callout_2": {
+          "label": "Markering 2 (til højre)"
+        },
+        "callout_3": {
+          "label": "Markering 3 (nederst til venstre)"
         }
       },
       "presets": {
@@ -3605,7 +3639,7 @@
         "quick_add_position": {
           "label": "Placering af hurtig tilføjelse",
           "options__1": {
-            "label": "Over billedet ved hover (Vyro)"
+            "label": "Over billedet ved markering (Vyro)"
           },
           "options__2": {
             "label": "Under detaljerne"
@@ -6905,6 +6939,24 @@
         },
         "color_scheme": {
           "label": "Farveskema"
+        },
+        "heading_align": {
+          "label": "Overskriftsjustering",
+          "options__1": {
+            "label": "Venstre"
+          },
+          "options__2": {
+            "label": "Midte"
+          }
+        },
+        "link_style": {
+          "label": "Linktypografi",
+          "options__1": {
+            "label": "Knap med omrids"
+          },
+          "options__2": {
+            "label": "Tekstlink"
+          }
         }
       },
       "blocks": {
@@ -7362,13 +7414,16 @@
         "layout": {
           "label": "Layout",
           "options__1": {
-            "label": "Kolonner med fine streger (Vyro)"
+            "label": "Kolonner med fine linjer (Vyro)"
           },
           "options__2": {
             "label": "Kort"
           },
           "options__3": {
             "label": "Enkelt citat"
+          },
+          "options__4": {
+            "label": "Delt: overskrift til venstre, ét citat ad gangen (Vyro)"
           }
         },
         "kicker": {
@@ -7476,6 +7531,18 @@
         },
         "color_scheme": {
           "label": "Farveskema"
+        },
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Bånd med skillelinjer"
+          },
+          "options__2": {
+            "label": "Afrundede kort"
+          },
+          "options__3": {
+            "label": "Kompakt: ikon over titel med versaler"
+          }
         }
       },
       "blocks": {
@@ -7827,14 +7894,16 @@
       }
     },
     "vyro-hero": {
-      "name": "Vyro-banner",
+      "name": "Vyro-hero",
       "settings": {
         "image": {
           "label": "Billede"
         },
         "product": {
           "label": "Eller brug et produkts foto",
-          "info": "Bruges, hvis der ikke er valgt et billede."
+          "info": "Bruges, hvis der ikke er valgt et billede.",
+          "label_2": "Produkt",
+          "info_2": "Bruger produktets foto, hvis der ikke er valgt et billede."
         },
         "image_side": {
           "label": "Billedplacering",
@@ -7843,7 +7912,8 @@
           },
           "options__2": {
             "label": "Venstre"
-          }
+          },
+          "label_2": "Delt layout: fotoside"
         },
         "image_fit": {
           "label": "Billedtilpasning",
@@ -7851,11 +7921,14 @@
             "label": "Udfyld feltet"
           },
           "options__2": {
-            "label": "Svæv over feltet (udskårne produkter)"
-          }
+            "label": "Svæv over feltet (udskårne produkter)",
+            "label_2": "Flydende (hele fotoet)"
+          },
+          "label_2": "Delt layout: tilpasset foto"
         },
         "shadow": {
-          "label": "Blød skygge under billedet"
+          "label": "Blød skygge under billedet",
+          "label_2": "Delt layout: blød skygge"
         },
         "min_height": {
           "label": "Minimumshøjde"
@@ -7864,7 +7937,8 @@
           "label": "Overlinje"
         },
         "heading": {
-          "label": "Overskrift"
+          "label": "Overskrift",
+          "label_2": "Overskrift"
         },
         "text": {
           "label": "Tekst"
@@ -7883,10 +7957,77 @@
         },
         "color_scheme": {
           "label": "Farveskema"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Foto helt ud til kanten (Vyro)"
+          },
+          "options__2": {
+            "label": "Delt: foto i en flise ved siden af teksten"
+          }
+        },
+        "mobile_image": {
+          "label": "Billede på mobil",
+          "info": "Valgfrit. Et højere udsnit til små skærme."
+        },
+        "focal": {
+          "label": "Fokus på foto",
+          "options__1": {
+            "label": "Midte"
+          },
+          "options__2": {
+            "label": "Højre"
+          },
+          "options__3": {
+            "label": "Længst til højre"
+          },
+          "options__4": {
+            "label": "Venstre"
+          },
+          "options__5": {
+            "label": "Øverst"
+          },
+          "options__6": {
+            "label": "Nederst"
+          }
+        },
+        "overlay": {
+          "label": "Skygge over fotoet"
+        },
+        "lines": {
+          "label": "Fartlinjer"
+        },
+        "text_position": {
+          "label": "Tekstplacering",
+          "options__1": {
+            "label": "Venstre"
+          },
+          "options__2": {
+            "label": "Midte"
+          }
+        },
+        "header__13": {
+          "content": "Tekst"
+        },
+        "chip": {
+          "label": "Statusmærke"
+        },
+        "arrows": {
+          "label": "Pil på knappen"
+        },
+        "button_2_label": {
+          "label": "Etiket til anden knap"
+        },
+        "button_2_link": {
+          "label": "Link til anden knap"
         }
       },
       "presets": {
         "presets__1": {
+          "name": "Vyro-hero"
+        },
+        "presets__2": {
           "name": "Vyro-banner"
         }
       }
@@ -7994,6 +8135,27 @@
       }
     },
     "community-wall": {
+      "blocks": {
+        "photo": {
+          "settings": {
+            "caption": {
+              "label": "Billedtekst",
+              "info": "En kort linje under fotoet."
+            },
+            "image": {
+              "label": "Billede"
+            },
+            "handle": {
+              "label": "Brugeretiket",
+              "info": "f.eks. @maya.moves"
+            },
+            "link": {
+              "label": "Link til opslag"
+            }
+          },
+          "name": "Foto"
+        }
+      },
       "name": "Fællesskabsvæg",
       "settings": {
         "kicker": {
@@ -8013,26 +8175,209 @@
           "label": "Farveskema"
         }
       },
+      "presets": {
+        "presets__1": {
+          "name": "Fællesskabsvæg"
+        }
+      }
+    },
+    "manifesto": {
+      "name": "Manifest",
+      "settings": {
+        "kicker": {
+          "label": "Overlinje"
+        },
+        "line_1": {
+          "label": "Første linje"
+        },
+        "line_2": {
+          "label": "Anden linje (accentfarve)"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knaptekst"
+        },
+        "button_link": {
+          "label": "Knaplink"
+        },
+        "size": {
+          "label": "Overskriftsstørrelse",
+          "options__1": {
+            "label": "Mellem"
+          },
+          "options__2": {
+            "label": "Stor"
+          },
+          "options__3": {
+            "label": "Kæmpestor"
+          }
+        },
+        "align": {
+          "label": "Justering",
+          "options__1": {
+            "label": "Venstre"
+          },
+          "options__2": {
+            "label": "Midte"
+          }
+        },
+        "lines": {
+          "label": "Fartlinjer"
+        },
+        "border": {
+          "label": "Volt-linjer over og under"
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Manifest"
+        }
+      }
+    },
+    "shop-the-look": {
+      "settings": {
+        "show_spots": {
+          "label": "Vis hotspots på fotoet"
+        },
+        "add_all": {
+          "label": "Vis en knap til at tilføje hele looket",
+          "info": "Tilføjer alle tilgængelige produkter til indkøbskurven med ét tryk til deres faktiske priser."
+        },
+        "add_all_label": {
+          "label": "Tekst på knappen Tilføj alle"
+        },
+        "add_all_total": {
+          "label": "Vis totalen på knappen"
+        },
+        "image": {
+          "label": "Billede"
+        },
+        "scene_height": {
+          "label": "Billedhøjde (computer)"
+        },
+        "show_list": {
+          "label": "Vis produktliste ved siden af billedet"
+        },
+        "frame": {
+          "label": "Billedramme",
+          "options__1": {
+            "label": "Bløde hjørner"
+          },
+          "options__2": {
+            "label": "Afrundet hjørne"
+          },
+          "options__3": {
+            "label": "Bue med plade"
+          }
+        },
+        "image_right": {
+          "label": "Billede til højre"
+        },
+        "kicker": {
+          "label": "Indledning"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knaptekst"
+        },
+        "button_link": {
+          "label": "Knaplink"
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "name": "Shop looket",
       "blocks": {
-        "photo": {
-          "name": "Foto",
+        "hotspot": {
+          "name": "Interaktivt punkt",
           "settings": {
-            "image": {
-              "label": "Billede"
+            "product": {
+              "label": "Produkt"
             },
-            "handle": {
-              "label": "Brugeretiket",
-              "info": "f.eks. @maya.moves"
+            "x": {
+              "label": "Placering fra venstre"
             },
-            "link": {
-              "label": "Link til opslag"
+            "y": {
+              "label": "Placering fra toppen"
             }
           }
         }
       },
       "presets": {
         "presets__1": {
-          "name": "Fællesskabsvæg"
+          "name": "Shop looket"
+        }
+      }
+    },
+    "size-chart": {
+      "name": "Størrelsesguide",
+      "settings": {
+        "kicker": {
+          "label": "Overlinje"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "text": {
+          "label": "Målenote"
+        },
+        "tag": {
+          "label": "Pasformsmærke",
+          "info": "Lad feltet være tomt for at skjule det."
+        },
+        "base_label": {
+          "label": "Etiket på øverste række"
+        },
+        "selected_label": {
+          "label": "Etiket på rækken med valgt system"
+        },
+        "note": {
+          "label": "Bemærkning under tabellen"
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "blocks": {
+        "system": {
+          "name": "Størrelsessystem",
+          "settings": {
+            "name": {
+              "label": "Navn"
+            },
+            "sizes": {
+              "label": "Størrelser",
+              "info": "Adskil med komma, i samme rækkefølge som det første system."
+            }
+          }
+        },
+        "row": {
+          "name": "Målerække",
+          "settings": {
+            "label": {
+              "label": "Etiket"
+            },
+            "values": {
+              "label": "Værdier",
+              "info": "Adskil med komma, én pr. størrelse."
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Størrelsesguide"
         }
       }
     },
@@ -8157,74 +8502,6 @@
       "presets": {
         "presets__1": {
           "name": "Bevægelsesfaner"
-        }
-      }
-    },
-    "shop-the-look": {
-      "name": "Shop looket",
-      "settings": {
-        "image": {
-          "label": "Billede"
-        },
-        "scene_height": {
-          "label": "Billedhøjde (computer)"
-        },
-        "show_list": {
-          "label": "Vis produktliste ved siden af billedet"
-        },
-        "frame": {
-          "label": "Billedramme",
-          "options__1": {
-            "label": "Bløde hjørner"
-          },
-          "options__2": {
-            "label": "Afrundet hjørne"
-          },
-          "options__3": {
-            "label": "Bue med plade"
-          }
-        },
-        "image_right": {
-          "label": "Billede til højre"
-        },
-        "kicker": {
-          "label": "Indledning"
-        },
-        "heading": {
-          "label": "Overskrift"
-        },
-        "text": {
-          "label": "Tekst"
-        },
-        "button_label": {
-          "label": "Knaptekst"
-        },
-        "button_link": {
-          "label": "Knaplink"
-        },
-        "color_scheme": {
-          "label": "Farveskema"
-        }
-      },
-      "blocks": {
-        "hotspot": {
-          "name": "Interaktivt punkt",
-          "settings": {
-            "product": {
-              "label": "Produkt"
-            },
-            "x": {
-              "label": "Placering fra venstre"
-            },
-            "y": {
-              "label": "Placering fra toppen"
-            }
-          }
-        }
-      },
-      "presets": {
-        "presets__1": {
-          "name": "Shop looket"
         }
       }
     },
@@ -8773,6 +9050,96 @@
         },
         "search_suggestions": {
           "label": "Populære søgninger (kommasepareret)"
+        }
+      }
+    },
+    "group_3": {
+      "settings": {
+        "wordmark_style": {
+          "options__1": {
+            "label": "Fed"
+          },
+          "options__2": {
+            "label": "Versaler med bogstavafstand (Vyro)"
+          }
+        }
+      }
+    },
+    "group_4": {
+      "settings": {
+        "color_action": {
+          "label": "Knap ved markør"
+        },
+        "color_accent_button": {
+          "label": "Lys knap"
+        },
+        "color_accent_button_label": {
+          "label": "Etiket på lys knap"
+        },
+        "color_linen": {
+          "label": "Baggrund til billede"
+        },
+        "color_blush": {
+          "label": "Blød farvetone"
+        },
+        "color_champagne": {
+          "label": "Fin streg"
+        },
+        "color_stars": {
+          "label": "Stjernebedømmelse"
+        },
+        "color_badge_new": {
+          "label": "Mærkatet \"Ny\""
+        }
+      }
+    },
+    "group_5": {
+      "settings": {
+        "type_display_font": {
+          "label": "Displayfont",
+          "info": "Store, smalle overskrifter: hero, kollektionsbanner og manifest."
+        }
+      }
+    },
+    "group_6": {
+      "settings": {
+        "radius_button": {
+          "info": "8 = Vyro. 40 = pilleform. 0 = firkantet."
+        }
+      }
+    },
+    "group_9": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "Tilpas til billede"
+          },
+          "options__2": {
+            "label": "Firkantet (Vyro)"
+          },
+          "options__3": {
+            "label": "Portræt 4:5"
+          },
+          "options__4": {
+            "label": "Portræt 3:4"
+          },
+          "options__5": {
+            "label": "Klassisk (4:4,75)"
+          },
+          "options__6": {
+            "label": "Høj 2:3"
+          }
+        },
+        "card_media_tone": {
+          "options__1": {
+            "label": "Baggrundsfarve til billede"
+          },
+          "options__2": {
+            "label": "Kortfarve (Vyro)"
+          },
+          "options__3": {
+            "label": "Ingen"
+          }
         }
       }
     }

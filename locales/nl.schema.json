@@ -876,6 +876,16 @@
         },
         "section_scheme": {
           "label": "Kleurenschema van broodkruimelnavigatie"
+        },
+        "image_2": {
+          "label": "Tweede foto (gekantelde kaart)",
+          "info": "Optioneel. Anders wordt de tweede productfoto van de collectie gebruikt."
+        },
+        "show_second": {
+          "label": "Tweede foto tonen"
+        },
+        "lines": {
+          "label": "Snelheidsstrepen"
         }
       },
       "presets": {
@@ -1210,6 +1220,18 @@
         },
         "color_scheme": {
           "label": "Kleurenschema"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "layout": {
+          "label": "Indeling",
+          "options__1": {
+            "label": "Gelijkmatig raster"
+          },
+          "options__2": {
+            "label": "Bento: eerste product groot"
+          }
         }
       },
       "blocks": {
@@ -2183,6 +2205,18 @@
         },
         "color_scheme": {
           "label": "Kleurenschema"
+        },
+        "header__5": {
+          "content": "Call-outs op de foto"
+        },
+        "callout_1": {
+          "label": "Call-out 1 (linksboven)"
+        },
+        "callout_2": {
+          "label": "Call-out 2 (rechts)"
+        },
+        "callout_3": {
+          "label": "Call-out 3 (linksonder)"
         }
       },
       "presets": {
@@ -2797,7 +2831,7 @@
             "label": "Gecentreerd"
           },
           "options__2": {
-            "label": "Links (productpagina Vyro)"
+            "label": "Links (Vyro-productpagina)"
           }
         },
         "bordered": {
@@ -6905,6 +6939,24 @@
         },
         "color_scheme": {
           "label": "Kleurenschema"
+        },
+        "heading_align": {
+          "label": "Uitlijning van koptekst",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Midden"
+          }
+        },
+        "link_style": {
+          "label": "Linkstijl",
+          "options__1": {
+            "label": "Knop met rand"
+          },
+          "options__2": {
+            "label": "Tekstlink"
+          }
         }
       },
       "blocks": {
@@ -7362,13 +7414,16 @@
         "layout": {
           "label": "Indeling",
           "options__1": {
-            "label": "Kolommen met dunne lijnen (Vyro)"
+            "label": "Kolommen met fijne lijnen (Vyro)"
           },
           "options__2": {
             "label": "Kaarten"
           },
           "options__3": {
             "label": "Enkel citaat"
+          },
+          "options__4": {
+            "label": "Gesplitst: kop links, één quote tegelijk (Vyro)"
           }
         },
         "kicker": {
@@ -7476,6 +7531,18 @@
         },
         "color_scheme": {
           "label": "Kleurenschema"
+        },
+        "style": {
+          "label": "Stijl",
+          "options__1": {
+            "label": "Balk met scheidingslijnen"
+          },
+          "options__2": {
+            "label": "Afgeronde kaarten"
+          },
+          "options__3": {
+            "label": "Compact: pictogram boven titel in hoofdletters"
+          }
         }
       },
       "blocks": {
@@ -7834,7 +7901,9 @@
         },
         "product": {
           "label": "Of gebruik de foto van een product",
-          "info": "Wordt gebruikt als er geen afbeelding is gekozen."
+          "info": "Wordt gebruikt als er geen afbeelding is gekozen.",
+          "label_2": "Product",
+          "info_2": "Gebruikt de productfoto als er geen afbeelding is ingesteld."
         },
         "image_side": {
           "label": "Afbeeldingspositie",
@@ -7843,7 +7912,8 @@
           },
           "options__2": {
             "label": "Links"
-          }
+          },
+          "label_2": "Gesplitste indeling: fotokant"
         },
         "image_fit": {
           "label": "Afbeeldingsvulling",
@@ -7851,11 +7921,14 @@
             "label": "Tegel vullen"
           },
           "options__2": {
-            "label": "Zwevend op de tegel (uitgesneden producten)"
-          }
+            "label": "Zwevend op de tegel (uitgesneden producten)",
+            "label_2": "Zwevend (hele foto)"
+          },
+          "label_2": "Gesplitste indeling: foto passend maken"
         },
         "shadow": {
-          "label": "Zachte schaduw onder de afbeelding"
+          "label": "Zachte schaduw onder de afbeelding",
+          "label_2": "Gesplitste indeling: zachte schaduw"
         },
         "min_height": {
           "label": "Minimale hoogte"
@@ -7864,7 +7937,8 @@
           "label": "Boventitel"
         },
         "heading": {
-          "label": "Kop"
+          "label": "Kop",
+          "label_2": "Kop"
         },
         "text": {
           "label": "Tekst"
@@ -7883,11 +7957,78 @@
         },
         "color_scheme": {
           "label": "Kleurenschema"
+        },
+        "layout": {
+          "label": "Indeling",
+          "options__1": {
+            "label": "Foto over de volledige breedte (Vyro)"
+          },
+          "options__2": {
+            "label": "Gesplitst: foto in een tegel naast de tekst"
+          }
+        },
+        "mobile_image": {
+          "label": "Afbeelding op telefoons",
+          "info": "Optioneel. Een hogere uitsnede voor kleine schermen."
+        },
+        "focal": {
+          "label": "Focus van de foto",
+          "options__1": {
+            "label": "Midden"
+          },
+          "options__2": {
+            "label": "Rechts"
+          },
+          "options__3": {
+            "label": "Helemaal rechts"
+          },
+          "options__4": {
+            "label": "Links"
+          },
+          "options__5": {
+            "label": "Boven"
+          },
+          "options__6": {
+            "label": "Onder"
+          }
+        },
+        "overlay": {
+          "label": "Schaduw over de foto"
+        },
+        "lines": {
+          "label": "Snelheidsstrepen"
+        },
+        "text_position": {
+          "label": "Tekstpositie",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Midden"
+          }
+        },
+        "header__13": {
+          "content": "Tekst"
+        },
+        "chip": {
+          "label": "Statuslabel"
+        },
+        "arrows": {
+          "label": "Pijl op de knop"
+        },
+        "button_2_label": {
+          "label": "Label van tweede knop"
+        },
+        "button_2_link": {
+          "label": "Link van tweede knop"
         }
       },
       "presets": {
         "presets__1": {
           "name": "Vyro-hero"
+        },
+        "presets__2": {
+          "name": "Vyro-banner"
         }
       }
     },
@@ -7994,6 +8135,27 @@
       }
     },
     "community-wall": {
+      "blocks": {
+        "photo": {
+          "settings": {
+            "caption": {
+              "label": "Bijschrift",
+              "info": "Een korte regel onder de foto."
+            },
+            "image": {
+              "label": "Afbeelding"
+            },
+            "handle": {
+              "label": "Gebruikersnaamlabel",
+              "info": "bijv. @maya.moves"
+            },
+            "link": {
+              "label": "Link naar bericht"
+            }
+          },
+          "name": "Foto"
+        }
+      },
       "name": "Communitymuur",
       "settings": {
         "kicker": {
@@ -8013,26 +8175,209 @@
           "label": "Kleurenschema"
         }
       },
+      "presets": {
+        "presets__1": {
+          "name": "Communitymuur"
+        }
+      }
+    },
+    "manifesto": {
+      "name": "Manifest",
+      "settings": {
+        "kicker": {
+          "label": "Boventitel"
+        },
+        "line_1": {
+          "label": "Eerste regel"
+        },
+        "line_2": {
+          "label": "Tweede regel (accentkleur)"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "size": {
+          "label": "Kopgrootte",
+          "options__1": {
+            "label": "Gemiddeld"
+          },
+          "options__2": {
+            "label": "Groot"
+          },
+          "options__3": {
+            "label": "Enorm"
+          }
+        },
+        "align": {
+          "label": "Uitlijning",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Midden"
+          }
+        },
+        "lines": {
+          "label": "Snelheidsstrepen"
+        },
+        "border": {
+          "label": "Fijne lijnen boven en onder (Volt)"
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Manifest"
+        }
+      }
+    },
+    "shop-the-look": {
+      "settings": {
+        "show_spots": {
+          "label": "Hotspots op de foto tonen"
+        },
+        "add_all": {
+          "label": "Knop 'Hele look toevoegen' tonen",
+          "info": "Voegt alle beschikbare producten in één tik toe aan de winkelwagen, voor de normale prijs."
+        },
+        "add_all_label": {
+          "label": "Label van knop 'Alles toevoegen'"
+        },
+        "add_all_total": {
+          "label": "Totaal op de knop tonen"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "scene_height": {
+          "label": "Afbeeldingshoogte (desktop)"
+        },
+        "show_list": {
+          "label": "Productlijst naast afbeelding tonen"
+        },
+        "frame": {
+          "label": "Afbeeldingskader",
+          "options__1": {
+            "label": "Afgeronde hoeken"
+          },
+          "options__2": {
+            "label": "Afgeronde hoek"
+          },
+          "options__3": {
+            "label": "Boog met vlak"
+          }
+        },
+        "image_right": {
+          "label": "Afbeelding rechts"
+        },
+        "kicker": {
+          "label": "Introductie"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "name": "Shop de look",
       "blocks": {
-        "photo": {
-          "name": "Foto",
+        "hotspot": {
+          "name": "Hotspot",
           "settings": {
-            "image": {
-              "label": "Afbeelding"
+            "product": {
+              "label": "Product"
             },
-            "handle": {
-              "label": "Gebruikersnaamlabel",
-              "info": "bijv. @maya.moves"
+            "x": {
+              "label": "Positie vanaf links"
             },
-            "link": {
-              "label": "Link naar bericht"
+            "y": {
+              "label": "Positie vanaf boven"
             }
           }
         }
       },
       "presets": {
         "presets__1": {
-          "name": "Communitymuur"
+          "name": "Shop de look"
+        }
+      }
+    },
+    "size-chart": {
+      "name": "Maattabel",
+      "settings": {
+        "kicker": {
+          "label": "Boventitel"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Meetinstructie"
+        },
+        "tag": {
+          "label": "Pasvormlabel",
+          "info": "Laat leeg om te verbergen."
+        },
+        "base_label": {
+          "label": "Label bovenste rij"
+        },
+        "selected_label": {
+          "label": "Label rij gekozen maatsysteem"
+        },
+        "note": {
+          "label": "Opmerking onder de tabel"
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "blocks": {
+        "system": {
+          "name": "Maatsysteem",
+          "settings": {
+            "name": {
+              "label": "Naam"
+            },
+            "sizes": {
+              "label": "Maten",
+              "info": "Gescheiden door komma's, in dezelfde volgorde als het eerste systeem."
+            }
+          }
+        },
+        "row": {
+          "name": "Meetrij",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "values": {
+              "label": "Waarden",
+              "info": "Gescheiden door komma's, één per maat."
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Maattabel"
         }
       }
     },
@@ -8157,74 +8502,6 @@
       "presets": {
         "presets__1": {
           "name": "Bewegingstabbladen"
-        }
-      }
-    },
-    "shop-the-look": {
-      "name": "Shop de look",
-      "settings": {
-        "image": {
-          "label": "Afbeelding"
-        },
-        "scene_height": {
-          "label": "Afbeeldingshoogte (desktop)"
-        },
-        "show_list": {
-          "label": "Productlijst naast afbeelding tonen"
-        },
-        "frame": {
-          "label": "Afbeeldingskader",
-          "options__1": {
-            "label": "Afgeronde hoeken"
-          },
-          "options__2": {
-            "label": "Afgeronde hoek"
-          },
-          "options__3": {
-            "label": "Boog met vlak"
-          }
-        },
-        "image_right": {
-          "label": "Afbeelding rechts"
-        },
-        "kicker": {
-          "label": "Introductie"
-        },
-        "heading": {
-          "label": "Kop"
-        },
-        "text": {
-          "label": "Tekst"
-        },
-        "button_label": {
-          "label": "Knoptekst"
-        },
-        "button_link": {
-          "label": "Knoplink"
-        },
-        "color_scheme": {
-          "label": "Kleurenschema"
-        }
-      },
-      "blocks": {
-        "hotspot": {
-          "name": "Hotspot",
-          "settings": {
-            "product": {
-              "label": "Product"
-            },
-            "x": {
-              "label": "Positie vanaf links"
-            },
-            "y": {
-              "label": "Positie vanaf boven"
-            }
-          }
-        }
-      },
-      "presets": {
-        "presets__1": {
-          "name": "Shop de look"
         }
       }
     },
@@ -8486,7 +8763,7 @@
         },
         "radius_card": {
           "label": "Hoekafronding kaarten",
-          "info": "Vyro gebruikt rechte hoeken."
+          "info": "Vyro gebruikt vierkante hoeken."
         },
         "radius_image": {
           "label": "Hoekafronding media",
@@ -8494,7 +8771,7 @@
         },
         "radius_button": {
           "label": "Hoekafronding knoppen",
-          "info": "40 = pilvorm (Vyro). 0 = vierkant."
+          "info": "40 = pilvormig (Vyro). 0 = vierkant."
         },
         "button_weight": {
           "label": "Tekstdikte knoplabel",
@@ -8773,6 +9050,96 @@
         },
         "search_suggestions": {
           "label": "Populaire zoekopdrachten (gescheiden door komma's)"
+        }
+      }
+    },
+    "group_3": {
+      "settings": {
+        "wordmark_style": {
+          "options__1": {
+            "label": "Vet"
+          },
+          "options__2": {
+            "label": "Hoofdletters met extra letterspatiëring (Vyro)"
+          }
+        }
+      }
+    },
+    "group_4": {
+      "settings": {
+        "color_action": {
+          "label": "Knop bij aanwijzen"
+        },
+        "color_accent_button": {
+          "label": "Lichte knop"
+        },
+        "color_accent_button_label": {
+          "label": "Label van lichte knop"
+        },
+        "color_linen": {
+          "label": "Achtergrond van afbeelding"
+        },
+        "color_blush": {
+          "label": "Zachte tint"
+        },
+        "color_champagne": {
+          "label": "Dunne lijn"
+        },
+        "color_stars": {
+          "label": "Sterbeoordeling"
+        },
+        "color_badge_new": {
+          "label": "Label 'Nieuw'"
+        }
+      }
+    },
+    "group_5": {
+      "settings": {
+        "type_display_font": {
+          "label": "Displaylettertype",
+          "info": "Grote smalle koppen: hero, collectiebanner en manifest."
+        }
+      }
+    },
+    "group_6": {
+      "settings": {
+        "radius_button": {
+          "info": "8 = Vyro. 40 = pilvormig. 0 = vierkant."
+        }
+      }
+    },
+    "group_9": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "Aanpassen aan afbeelding"
+          },
+          "options__2": {
+            "label": "Vierkant (Vyro)"
+          },
+          "options__3": {
+            "label": "Staand 4:5"
+          },
+          "options__4": {
+            "label": "Portret 3:4"
+          },
+          "options__5": {
+            "label": "Klassiek (4:4,75)"
+          },
+          "options__6": {
+            "label": "Staand 2:3"
+          }
+        },
+        "card_media_tone": {
+          "options__1": {
+            "label": "Achtergrondkleur afbeelding"
+          },
+          "options__2": {
+            "label": "Kaartkleur (Vyro)"
+          },
+          "options__3": {
+            "label": "Geen"
+          }
         }
       }
     }

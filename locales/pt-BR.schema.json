@@ -876,6 +876,16 @@
         },
         "section_scheme": {
           "label": "Esquema de cores da navegação estrutural"
+        },
+        "image_2": {
+          "label": "Segunda foto (cartão inclinado)",
+          "info": "Opcional. Caso contrário, usa a segunda foto de produto da coleção."
+        },
+        "show_second": {
+          "label": "Mostrar segunda foto"
+        },
+        "lines": {
+          "label": "Linhas de velocidade"
         }
       },
       "presets": {
@@ -1210,6 +1220,18 @@
         },
         "color_scheme": {
           "label": "Esquema de cores"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Grade uniforme"
+          },
+          "options__2": {
+            "label": "Bento: primeiro produto em destaque"
+          }
         }
       },
       "blocks": {
@@ -2183,6 +2205,18 @@
         },
         "color_scheme": {
           "label": "Esquema de cores"
+        },
+        "header__5": {
+          "content": "Destaques na foto"
+        },
+        "callout_1": {
+          "label": "Destaque 1 (superior esquerdo)"
+        },
+        "callout_2": {
+          "label": "Destaque 2 (à direita)"
+        },
+        "callout_3": {
+          "label": "Destaque 3 (inferior esquerdo)"
         }
       },
       "presets": {
@@ -2797,7 +2831,7 @@
             "label": "Centralizado"
           },
           "options__2": {
-            "label": "Esquerda (página do produto Vyro)"
+            "label": "À esquerda (página de produto Vyro)"
           }
         },
         "bordered": {
@@ -3670,7 +3704,7 @@
             "style": {
               "label": "Estilo",
               "options__1": {
-                "label": "Texto na imagem (Vyro)"
+                "label": "Texto sobre a imagem (Vyro)"
               },
               "options__2": {
                 "label": "Imagem ao lado de um painel colorido"
@@ -6905,6 +6939,24 @@
         },
         "color_scheme": {
           "label": "Esquema de cores"
+        },
+        "heading_align": {
+          "label": "Alinhamento do título",
+          "options__1": {
+            "label": "À esquerda"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "link_style": {
+          "label": "Estilo de link",
+          "options__1": {
+            "label": "Botão contornado"
+          },
+          "options__2": {
+            "label": "Link de texto"
+          }
         }
       },
       "blocks": {
@@ -7369,6 +7421,9 @@
           },
           "options__3": {
             "label": "Citação única"
+          },
+          "options__4": {
+            "label": "Dividido: título à esquerda, uma citação por vez (Vyro)"
           }
         },
         "kicker": {
@@ -7476,6 +7531,18 @@
         },
         "color_scheme": {
           "label": "Esquema de cores"
+        },
+        "style": {
+          "label": "Estilo",
+          "options__1": {
+            "label": "Faixa com divisórias"
+          },
+          "options__2": {
+            "label": "Cartões arredondados"
+          },
+          "options__3": {
+            "label": "Compacto: ícone sobre título em maiúsculas"
+          }
         }
       },
       "blocks": {
@@ -7834,7 +7901,9 @@
         },
         "product": {
           "label": "Ou use a foto de um produto",
-          "info": "Usada quando nenhuma imagem é selecionada."
+          "info": "Usada quando nenhuma imagem é selecionada.",
+          "label_2": "Produto",
+          "info_2": "Usa a foto do produto quando nenhuma imagem está definida."
         },
         "image_side": {
           "label": "Posição da imagem",
@@ -7843,7 +7912,8 @@
           },
           "options__2": {
             "label": "À esquerda"
-          }
+          },
+          "label_2": "Layout dividido: lado da foto"
         },
         "image_fit": {
           "label": "Ajuste da imagem",
@@ -7851,11 +7921,14 @@
             "label": "Preencher o bloco"
           },
           "options__2": {
-            "label": "Flutuar no bloco (produtos recortados)"
-          }
+            "label": "Flutuar no bloco (produtos recortados)",
+            "label_2": "Flutuante (foto inteira)"
+          },
+          "label_2": "Layout dividido: foto ajustada"
         },
         "shadow": {
-          "label": "Sombra suave sob a imagem"
+          "label": "Sombra suave sob a imagem",
+          "label_2": "Layout dividido: sombra suave"
         },
         "min_height": {
           "label": "Altura mínima"
@@ -7864,7 +7937,8 @@
           "label": "Antetítulo"
         },
         "heading": {
-          "label": "Título"
+          "label": "Título",
+          "label_2": "Título"
         },
         "text": {
           "label": "Texto"
@@ -7883,11 +7957,78 @@
         },
         "color_scheme": {
           "label": "Esquema de cores"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Foto em tela cheia (Vyro)"
+          },
+          "options__2": {
+            "label": "Dividido: foto em um bloco ao lado do texto"
+          }
+        },
+        "mobile_image": {
+          "label": "Imagem em celulares",
+          "info": "Opcional. Um corte mais alto para telas pequenas."
+        },
+        "focal": {
+          "label": "Foco da foto",
+          "options__1": {
+            "label": "Centro"
+          },
+          "options__2": {
+            "label": "Direita"
+          },
+          "options__3": {
+            "label": "Bem à direita"
+          },
+          "options__4": {
+            "label": "À esquerda"
+          },
+          "options__5": {
+            "label": "Topo"
+          },
+          "options__6": {
+            "label": "Inferior"
+          }
+        },
+        "overlay": {
+          "label": "Sombra sobre a foto"
+        },
+        "lines": {
+          "label": "Linhas de velocidade"
+        },
+        "text_position": {
+          "label": "Posição do texto",
+          "options__1": {
+            "label": "À esquerda"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "header__13": {
+          "content": "Texto"
+        },
+        "chip": {
+          "label": "Etiqueta de status"
+        },
+        "arrows": {
+          "label": "Seta no botão"
+        },
+        "button_2_label": {
+          "label": "Rótulo do segundo botão"
+        },
+        "button_2_link": {
+          "label": "Link do segundo botão"
         }
       },
       "presets": {
         "presets__1": {
           "name": "Destaque Vyro"
+        },
+        "presets__2": {
+          "name": "Banner Vyro"
         }
       }
     },
@@ -7994,6 +8135,27 @@
       }
     },
     "community-wall": {
+      "blocks": {
+        "photo": {
+          "settings": {
+            "caption": {
+              "label": "Legenda",
+              "info": "Uma frase curta abaixo da foto."
+            },
+            "image": {
+              "label": "Imagem"
+            },
+            "handle": {
+              "label": "Etiqueta do identificador",
+              "info": "Por exemplo, @maya.moves"
+            },
+            "link": {
+              "label": "Link da publicação"
+            }
+          },
+          "name": "Foto"
+        }
+      },
       "name": "Mural da comunidade",
       "settings": {
         "kicker": {
@@ -8013,26 +8175,209 @@
           "label": "Esquema de cores"
         }
       },
+      "presets": {
+        "presets__1": {
+          "name": "Mural da comunidade"
+        }
+      }
+    },
+    "manifesto": {
+      "name": "Manifesto",
+      "settings": {
+        "kicker": {
+          "label": "Antetítulo"
+        },
+        "line_1": {
+          "label": "Primeira linha"
+        },
+        "line_2": {
+          "label": "Segunda linha (cor de destaque)"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "button_label": {
+          "label": "Texto do botão"
+        },
+        "button_link": {
+          "label": "Link do botão"
+        },
+        "size": {
+          "label": "Tamanho do título",
+          "options__1": {
+            "label": "Médio"
+          },
+          "options__2": {
+            "label": "Grande"
+          },
+          "options__3": {
+            "label": "Enorme"
+          }
+        },
+        "align": {
+          "label": "Alinhamento",
+          "options__1": {
+            "label": "À esquerda"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "lines": {
+          "label": "Linhas de velocidade"
+        },
+        "border": {
+          "label": "Linhas finas Volt acima e abaixo"
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Manifesto"
+        }
+      }
+    },
+    "shop-the-look": {
+      "settings": {
+        "show_spots": {
+          "label": "Mostrar pontos interativos na foto"
+        },
+        "add_all": {
+          "label": "Mostrar botão \"adicionar o look completo\"",
+          "info": "Adiciona todos os produtos disponíveis ao carrinho com um toque, pelos preços normais."
+        },
+        "add_all_label": {
+          "label": "Texto do botão Adicionar tudo"
+        },
+        "add_all_total": {
+          "label": "Mostrar o total no botão"
+        },
+        "image": {
+          "label": "Imagem"
+        },
+        "scene_height": {
+          "label": "Altura da imagem (desktop)"
+        },
+        "show_list": {
+          "label": "Mostrar lista de produtos ao lado da imagem"
+        },
+        "frame": {
+          "label": "Moldura da imagem",
+          "options__1": {
+            "label": "Cantos suaves"
+          },
+          "options__2": {
+            "label": "Canto curvo"
+          },
+          "options__3": {
+            "label": "Arco com placa"
+          }
+        },
+        "image_right": {
+          "label": "Imagem à direita"
+        },
+        "kicker": {
+          "label": "Chamada"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "button_label": {
+          "label": "Texto do botão"
+        },
+        "button_link": {
+          "label": "Link do botão"
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "name": "Compre o visual",
       "blocks": {
-        "photo": {
-          "name": "Foto",
+        "hotspot": {
+          "name": "Ponto interativo",
           "settings": {
-            "image": {
-              "label": "Imagem"
+            "product": {
+              "label": "Produto"
             },
-            "handle": {
-              "label": "Etiqueta do identificador",
-              "info": "Por exemplo, @maya.moves"
+            "x": {
+              "label": "Posição a partir da esquerda"
             },
-            "link": {
-              "label": "Link da publicação"
+            "y": {
+              "label": "Posição a partir do topo"
             }
           }
         }
       },
       "presets": {
         "presets__1": {
-          "name": "Mural da comunidade"
+          "name": "Compre o visual"
+        }
+      }
+    },
+    "size-chart": {
+      "name": "Tabela de tamanhos",
+      "settings": {
+        "kicker": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Observação sobre medidas"
+        },
+        "tag": {
+          "label": "Etiqueta de caimento",
+          "info": "Deixe em branco para ocultar."
+        },
+        "base_label": {
+          "label": "Rótulo da linha superior"
+        },
+        "selected_label": {
+          "label": "Rótulo da linha do sistema escolhido"
+        },
+        "note": {
+          "label": "Observação abaixo da tabela"
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "blocks": {
+        "system": {
+          "name": "Sistema de tamanhos",
+          "settings": {
+            "name": {
+              "label": "Nome"
+            },
+            "sizes": {
+              "label": "Tamanhos",
+              "info": "Separados por vírgulas, na mesma ordem do primeiro sistema."
+            }
+          }
+        },
+        "row": {
+          "name": "Linha de medidas",
+          "settings": {
+            "label": {
+              "label": "Rótulo"
+            },
+            "values": {
+              "label": "Valores",
+              "info": "Separadas por vírgulas, uma por tamanho."
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Tabela de tamanhos"
         }
       }
     },
@@ -8157,74 +8502,6 @@
       "presets": {
         "presets__1": {
           "name": "Abas de movimento"
-        }
-      }
-    },
-    "shop-the-look": {
-      "name": "Compre o visual",
-      "settings": {
-        "image": {
-          "label": "Imagem"
-        },
-        "scene_height": {
-          "label": "Altura da imagem (desktop)"
-        },
-        "show_list": {
-          "label": "Mostrar lista de produtos ao lado da imagem"
-        },
-        "frame": {
-          "label": "Moldura da imagem",
-          "options__1": {
-            "label": "Cantos suaves"
-          },
-          "options__2": {
-            "label": "Canto curvo"
-          },
-          "options__3": {
-            "label": "Arco com placa"
-          }
-        },
-        "image_right": {
-          "label": "Imagem à direita"
-        },
-        "kicker": {
-          "label": "Chamada"
-        },
-        "heading": {
-          "label": "Título"
-        },
-        "text": {
-          "label": "Texto"
-        },
-        "button_label": {
-          "label": "Texto do botão"
-        },
-        "button_link": {
-          "label": "Link do botão"
-        },
-        "color_scheme": {
-          "label": "Esquema de cores"
-        }
-      },
-      "blocks": {
-        "hotspot": {
-          "name": "Ponto interativo",
-          "settings": {
-            "product": {
-              "label": "Produto"
-            },
-            "x": {
-              "label": "Posição a partir da esquerda"
-            },
-            "y": {
-              "label": "Posição a partir do topo"
-            }
-          }
-        }
-      },
-      "presets": {
-        "presets__1": {
-          "name": "Compre o visual"
         }
       }
     },
@@ -8486,7 +8763,7 @@
         },
         "radius_card": {
           "label": "Arredondamento do card",
-          "info": "O Vyro usa cantos quadrados."
+          "info": "A Vyro usa cantos retos."
         },
         "radius_image": {
           "label": "Arredondamento da mídia",
@@ -8494,7 +8771,7 @@
         },
         "radius_button": {
           "label": "Arredondamento do botão",
-          "info": "40 = pílula (Vyro). 0 = quadrado."
+          "info": "40 = formato de pílula (Vyro). 0 = quadrado."
         },
         "button_weight": {
           "label": "Peso da fonte do rótulo do botão",
@@ -8773,6 +9050,96 @@
         },
         "search_suggestions": {
           "label": "Buscas populares (separadas por vírgula)"
+        }
+      }
+    },
+    "group_3": {
+      "settings": {
+        "wordmark_style": {
+          "options__1": {
+            "label": "Negrito"
+          },
+          "options__2": {
+            "label": "Maiúsculas com espaçamento entre letras (Vyro)"
+          }
+        }
+      }
+    },
+    "group_4": {
+      "settings": {
+        "color_action": {
+          "label": "Ao passar o cursor sobre o botão"
+        },
+        "color_accent_button": {
+          "label": "Botão claro"
+        },
+        "color_accent_button_label": {
+          "label": "Rótulo do botão claro"
+        },
+        "color_linen": {
+          "label": "Fundo da imagem"
+        },
+        "color_blush": {
+          "label": "Tonalidade suave"
+        },
+        "color_champagne": {
+          "label": "Linha fina"
+        },
+        "color_stars": {
+          "label": "Avaliação por estrelas"
+        },
+        "color_badge_new": {
+          "label": "Etiqueta “Novo”"
+        }
+      }
+    },
+    "group_5": {
+      "settings": {
+        "type_display_font": {
+          "label": "Fonte de destaque",
+          "info": "Títulos grandes e condensados: destaque, banner da coleção e manifesto."
+        }
+      }
+    },
+    "group_6": {
+      "settings": {
+        "radius_button": {
+          "info": "8 = Vyro. 40 = formato de pílula. 0 = quadrado."
+        }
+      }
+    },
+    "group_9": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "Adaptar à imagem"
+          },
+          "options__2": {
+            "label": "Quadrado (Vyro)"
+          },
+          "options__3": {
+            "label": "Vertical 4:5"
+          },
+          "options__4": {
+            "label": "Retrato 3:4"
+          },
+          "options__5": {
+            "label": "Clássico (4:4,75)"
+          },
+          "options__6": {
+            "label": "Vertical 2:3"
+          }
+        },
+        "card_media_tone": {
+          "options__1": {
+            "label": "Cor de fundo da imagem"
+          },
+          "options__2": {
+            "label": "Cor do cartão (Vyro)"
+          },
+          "options__3": {
+            "label": "Nenhum"
+          }
         }
       }
     }

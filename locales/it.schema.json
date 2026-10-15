@@ -876,6 +876,16 @@
         },
         "section_scheme": {
           "label": "Schema colori del percorso di navigazione"
+        },
+        "image_2": {
+          "label": "Seconda foto (scheda inclinata)",
+          "info": "Facoltativo. Altrimenti, la seconda foto di un prodotto della collezione."
+        },
+        "show_second": {
+          "label": "Mostra una seconda foto"
+        },
+        "lines": {
+          "label": "Linee di velocità"
         }
       },
       "presets": {
@@ -1210,6 +1220,18 @@
         },
         "color_scheme": {
           "label": "Combinazione di colori"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Griglia uniforme"
+          },
+          "options__2": {
+            "label": "Bento: primo prodotto grande"
+          }
         }
       },
       "blocks": {
@@ -2183,6 +2205,18 @@
         },
         "color_scheme": {
           "label": "Combinazione di colori"
+        },
+        "header__5": {
+          "content": "Etichette sulla foto"
+        },
+        "callout_1": {
+          "label": "Etichetta 1 (in alto a sinistra)"
+        },
+        "callout_2": {
+          "label": "Etichetta 2 (a destra)"
+        },
+        "callout_3": {
+          "label": "Etichetta 3 (in basso a sinistra)"
         }
       },
       "presets": {
@@ -2797,7 +2831,7 @@
             "label": "Centrato"
           },
           "options__2": {
-            "label": "Sinistra (pagina prodotto Vyro)"
+            "label": "A sinistra (pagina prodotto Vyro)"
           }
         },
         "bordered": {
@@ -6905,6 +6939,24 @@
         },
         "color_scheme": {
           "label": "Combinazione di colori"
+        },
+        "heading_align": {
+          "label": "Allineamento intestazione",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "link_style": {
+          "label": "Stile link",
+          "options__1": {
+            "label": "Pulsante con contorno"
+          },
+          "options__2": {
+            "label": "Link testuale"
+          }
         }
       },
       "blocks": {
@@ -7369,6 +7421,9 @@
           },
           "options__3": {
             "label": "Citazione singola"
+          },
+          "options__4": {
+            "label": "Diviso: titolo a sinistra, una recensione alla volta (Vyro)"
           }
         },
         "kicker": {
@@ -7476,6 +7531,18 @@
         },
         "color_scheme": {
           "label": "Combinazione di colori"
+        },
+        "style": {
+          "label": "Stile",
+          "options__1": {
+            "label": "Fascia con divisori"
+          },
+          "options__2": {
+            "label": "Schede arrotondate"
+          },
+          "options__3": {
+            "label": "Compatto: icona sopra il titolo maiuscolo"
+          }
         }
       },
       "blocks": {
@@ -7834,7 +7901,9 @@
         },
         "product": {
           "label": "Oppure usa la foto di un prodotto",
-          "info": "Usata se non è selezionata un’immagine."
+          "info": "Usata se non è selezionata un’immagine.",
+          "label_2": "Prodotto",
+          "info_2": "Usa la foto del prodotto se non è impostata un’immagine."
         },
         "image_side": {
           "label": "Posizione immagine",
@@ -7843,7 +7912,8 @@
           },
           "options__2": {
             "label": "Sinistra"
-          }
+          },
+          "label_2": "Layout diviso: lato foto"
         },
         "image_fit": {
           "label": "Adattamento immagine",
@@ -7851,11 +7921,14 @@
             "label": "Riempi il riquadro"
           },
           "options__2": {
-            "label": "Fluttuante sul riquadro (prodotti scontornati)"
-          }
+            "label": "Fluttuante sul riquadro (prodotti scontornati)",
+            "label_2": "Fluttuante (foto intera)"
+          },
+          "label_2": "Layout diviso: adatta la foto"
         },
         "shadow": {
-          "label": "Ombra morbida sotto l’immagine"
+          "label": "Ombra morbida sotto l’immagine",
+          "label_2": "Layout diviso: ombra tenue"
         },
         "min_height": {
           "label": "Altezza minima"
@@ -7864,7 +7937,8 @@
           "label": "Occhiello"
         },
         "heading": {
-          "label": "Titolo"
+          "label": "Titolo",
+          "label_2": "Titolo"
         },
         "text": {
           "label": "Testo"
@@ -7883,11 +7957,78 @@
         },
         "color_scheme": {
           "label": "Combinazione di colori"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Foto a tutta larghezza (Vyro)"
+          },
+          "options__2": {
+            "label": "Diviso: foto in un riquadro accanto al testo"
+          }
+        },
+        "mobile_image": {
+          "label": "Immagine sui telefoni",
+          "info": "Facoltativo. Un ritaglio più alto per gli schermi piccoli."
+        },
+        "focal": {
+          "label": "Punto focale della foto",
+          "options__1": {
+            "label": "Centro"
+          },
+          "options__2": {
+            "label": "Destra"
+          },
+          "options__3": {
+            "label": "All’estrema destra"
+          },
+          "options__4": {
+            "label": "Sinistra"
+          },
+          "options__5": {
+            "label": "In alto"
+          },
+          "options__6": {
+            "label": "In basso"
+          }
+        },
+        "overlay": {
+          "label": "Ombra sulla foto"
+        },
+        "lines": {
+          "label": "Linee di velocità"
+        },
+        "text_position": {
+          "label": "Posizione del testo",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "header__13": {
+          "content": "Testo"
+        },
+        "chip": {
+          "label": "Etichetta di stato"
+        },
+        "arrows": {
+          "label": "Freccia sul pulsante"
+        },
+        "button_2_label": {
+          "label": "Etichetta del secondo pulsante"
+        },
+        "button_2_link": {
+          "label": "Link del secondo pulsante"
         }
       },
       "presets": {
         "presets__1": {
           "name": "Hero Vyro"
+        },
+        "presets__2": {
+          "name": "Banner Vyro"
         }
       }
     },
@@ -7994,6 +8135,27 @@
       }
     },
     "community-wall": {
+      "blocks": {
+        "photo": {
+          "settings": {
+            "caption": {
+              "label": "Didascalia",
+              "info": "Una breve frase sotto la foto."
+            },
+            "image": {
+              "label": "Immagine"
+            },
+            "handle": {
+              "label": "Etichetta profilo",
+              "info": "Ad es. @maya.moves"
+            },
+            "link": {
+              "label": "Link al post"
+            }
+          },
+          "name": "Foto"
+        }
+      },
       "name": "Bacheca della community",
       "settings": {
         "kicker": {
@@ -8013,26 +8175,209 @@
           "label": "Combinazione di colori"
         }
       },
+      "presets": {
+        "presets__1": {
+          "name": "Bacheca della community"
+        }
+      }
+    },
+    "manifesto": {
+      "name": "Manifesto",
+      "settings": {
+        "kicker": {
+          "label": "Occhiello"
+        },
+        "line_1": {
+          "label": "Prima riga"
+        },
+        "line_2": {
+          "label": "Seconda riga (colore in risalto)"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "size": {
+          "label": "Dimensione dei titoli",
+          "options__1": {
+            "label": "Media"
+          },
+          "options__2": {
+            "label": "Grande"
+          },
+          "options__3": {
+            "label": "Enorme"
+          }
+        },
+        "align": {
+          "label": "Allineamento",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "lines": {
+          "label": "Linee di velocità"
+        },
+        "border": {
+          "label": "Linee sottili Volt sopra e sotto"
+        },
+        "color_scheme": {
+          "label": "Combinazione di colori"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Manifesto"
+        }
+      }
+    },
+    "shop-the-look": {
+      "settings": {
+        "show_spots": {
+          "label": "Mostra i punti interattivi sulla foto"
+        },
+        "add_all": {
+          "label": "Mostra il pulsante «Aggiungi il look completo»",
+          "info": "Aggiunge tutti i prodotti disponibili al carrello con un tocco, ai prezzi effettivi."
+        },
+        "add_all_label": {
+          "label": "Etichetta del pulsante Aggiungi tutto"
+        },
+        "add_all_total": {
+          "label": "Mostra il totale sul pulsante"
+        },
+        "image": {
+          "label": "Immagine"
+        },
+        "scene_height": {
+          "label": "Altezza immagine (desktop)"
+        },
+        "show_list": {
+          "label": "Mostra l’elenco dei prodotti accanto all’immagine"
+        },
+        "frame": {
+          "label": "Cornice immagine",
+          "options__1": {
+            "label": "Angoli arrotondati"
+          },
+          "options__2": {
+            "label": "Angolo arrotondato"
+          },
+          "options__3": {
+            "label": "Arco con base"
+          }
+        },
+        "image_right": {
+          "label": "Immagine a destra"
+        },
+        "kicker": {
+          "label": "Sopratitolo"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "color_scheme": {
+          "label": "Combinazione di colori"
+        }
+      },
+      "name": "Acquista il look",
       "blocks": {
-        "photo": {
-          "name": "Foto",
+        "hotspot": {
+          "name": "Punto interattivo",
           "settings": {
-            "image": {
-              "label": "Immagine"
+            "product": {
+              "label": "Prodotto"
             },
-            "handle": {
-              "label": "Etichetta profilo",
-              "info": "Ad es. @maya.moves"
+            "x": {
+              "label": "Posizione da sinistra"
             },
-            "link": {
-              "label": "Link al post"
+            "y": {
+              "label": "Posizione dall’alto"
             }
           }
         }
       },
       "presets": {
         "presets__1": {
-          "name": "Bacheca della community"
+          "name": "Acquista il look"
+        }
+      }
+    },
+    "size-chart": {
+      "name": "Tabella delle taglie",
+      "settings": {
+        "kicker": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Nota sulle misure"
+        },
+        "tag": {
+          "label": "Etichetta della vestibilità",
+          "info": "Lascia vuoto per nascondere."
+        },
+        "base_label": {
+          "label": "Etichetta della riga superiore"
+        },
+        "selected_label": {
+          "label": "Etichetta della riga del sistema selezionato"
+        },
+        "note": {
+          "label": "Nota sotto la tabella"
+        },
+        "color_scheme": {
+          "label": "Combinazione di colori"
+        }
+      },
+      "blocks": {
+        "system": {
+          "name": "Sistema di taglie",
+          "settings": {
+            "name": {
+              "label": "Nome"
+            },
+            "sizes": {
+              "label": "Taglie",
+              "info": "Separale con virgole, nello stesso ordine del primo sistema."
+            }
+          }
+        },
+        "row": {
+          "name": "Riga delle misure",
+          "settings": {
+            "label": {
+              "label": "Etichetta"
+            },
+            "values": {
+              "label": "Valori",
+              "info": "Separale con virgole, una per taglia."
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Tabella delle taglie"
         }
       }
     },
@@ -8157,74 +8502,6 @@
       "presets": {
         "presets__1": {
           "name": "Schede movimento"
-        }
-      }
-    },
-    "shop-the-look": {
-      "name": "Acquista il look",
-      "settings": {
-        "image": {
-          "label": "Immagine"
-        },
-        "scene_height": {
-          "label": "Altezza immagine (desktop)"
-        },
-        "show_list": {
-          "label": "Mostra l’elenco dei prodotti accanto all’immagine"
-        },
-        "frame": {
-          "label": "Cornice immagine",
-          "options__1": {
-            "label": "Angoli arrotondati"
-          },
-          "options__2": {
-            "label": "Angolo arrotondato"
-          },
-          "options__3": {
-            "label": "Arco con base"
-          }
-        },
-        "image_right": {
-          "label": "Immagine a destra"
-        },
-        "kicker": {
-          "label": "Sopratitolo"
-        },
-        "heading": {
-          "label": "Titolo"
-        },
-        "text": {
-          "label": "Testo"
-        },
-        "button_label": {
-          "label": "Testo del pulsante"
-        },
-        "button_link": {
-          "label": "Link del pulsante"
-        },
-        "color_scheme": {
-          "label": "Combinazione di colori"
-        }
-      },
-      "blocks": {
-        "hotspot": {
-          "name": "Punto interattivo",
-          "settings": {
-            "product": {
-              "label": "Prodotto"
-            },
-            "x": {
-              "label": "Posizione da sinistra"
-            },
-            "y": {
-              "label": "Posizione dall’alto"
-            }
-          }
-        }
-      },
-      "presets": {
-        "presets__1": {
-          "name": "Acquista il look"
         }
       }
     },
@@ -8494,7 +8771,7 @@
         },
         "radius_button": {
           "label": "Raggio degli angoli dei pulsanti",
-          "info": "40 = a pillola (Vyro). 0 = squadrato."
+          "info": "40 = arrotondato. 0 = squadrato (Vyro)."
         },
         "button_weight": {
           "label": "Spessore del testo del pulsante",
@@ -8559,7 +8836,7 @@
             "label": "Adatta all'immagine"
           },
           "options__2": {
-            "label": "Quadrato (Vyro)"
+            "label": "Squadrato (Vyro)"
           },
           "options__3": {
             "label": "Verticale 4:5"
@@ -8616,7 +8893,7 @@
         "card_media_tone": {
           "label": "Sfondo immagine",
           "options__1": {
-            "label": "Mist (Vyro)"
+            "label": "Nebbia (Vyro)"
           },
           "options__2": {
             "label": "Colore della scheda"
@@ -8773,6 +9050,96 @@
         },
         "search_suggestions": {
           "label": "Ricerche popolari (separate da virgole)"
+        }
+      }
+    },
+    "group_3": {
+      "settings": {
+        "wordmark_style": {
+          "options__1": {
+            "label": "Grassetto"
+          },
+          "options__2": {
+            "label": "Maiuscolo con spaziatura (Vyro)"
+          }
+        }
+      }
+    },
+    "group_4": {
+      "settings": {
+        "color_action": {
+          "label": "Passaggio del pulsante"
+        },
+        "color_accent_button": {
+          "label": "Pulsante chiaro"
+        },
+        "color_accent_button_label": {
+          "label": "Etichetta del pulsante chiaro"
+        },
+        "color_linen": {
+          "label": "Sfondo immagine"
+        },
+        "color_blush": {
+          "label": "Tinta tenue"
+        },
+        "color_champagne": {
+          "label": "Linea sottile"
+        },
+        "color_stars": {
+          "label": "Valutazione a stelle"
+        },
+        "color_badge_new": {
+          "label": "Etichetta «Nuovo»"
+        }
+      }
+    },
+    "group_5": {
+      "settings": {
+        "type_display_font": {
+          "label": "Font per i titoli",
+          "info": "Titoli grandi e stretti: hero, banner della collezione e manifesto."
+        }
+      }
+    },
+    "group_6": {
+      "settings": {
+        "radius_button": {
+          "info": "8 = Vyro. 40 = arrotondato. 0 = squadrato."
+        }
+      }
+    },
+    "group_9": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "Adatta all'immagine"
+          },
+          "options__2": {
+            "label": "Squadrato (Vyro)"
+          },
+          "options__3": {
+            "label": "Verticale 4:5"
+          },
+          "options__4": {
+            "label": "Ritratto 3:4"
+          },
+          "options__5": {
+            "label": "Classico (4:4,75)"
+          },
+          "options__6": {
+            "label": "Alto 2:3"
+          }
+        },
+        "card_media_tone": {
+          "options__1": {
+            "label": "Colore di sfondo dell’immagine"
+          },
+          "options__2": {
+            "label": "Colore della scheda (Vyro)"
+          },
+          "options__3": {
+            "label": "Nessuna"
+          }
         }
       }
     }
