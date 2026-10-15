@@ -1,0 +1,47 @@
+{%- comment -%}
+  Manifesto — Canva collection "Push harder. Go further.": a dark band with speed lines, a volt eyebrow, two huge
+  condensed lines (the second in volt), a short paragraph and an outlined button.
+{%- endcomment -%}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section vman color-{{ s.color_scheme }}{% if s.lines %} v-lines{% endif %}{% if s.border %} vman--ruled{% endif %}">
+  <div class="page-width vman__inner vman__inner--{{ s.align }}" data-reveal>
+    {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+    {%- if s.line_1 != blank or s.line_2 != blank -%}
+      <h2 class="vman__title" style="--vman-size: {{ s.size }};">
+        {%- if s.line_1 != blank -%}<span class="vman__line">{{ s.line_1 | escape }}</span>{%- endif -%}
+        {%- if s.line_2 != blank -%}<span class="vman__line vman__line--accent">{{ s.line_2 | escape }}</span>{%- endif -%}
+      </h2>
+    {%- endif -%}
+    {%- if s.text != blank -%}<p class="vman__text">{{ s.text | escape }}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}
+      <a class="btn btn--outline" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label | escape }} <span class="v-arrow" aria-hidden="true">↗</span></a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Manifesto",
+  "tag": "div",
+  "class": "section-manifesto",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "Our manifesto" },
+    { "type": "text", "id": "line_1", "label": "First line", "default": "Push harder." },
+    { "type": "text", "id": "line_2", "label": "Second line (accent colour)", "default": "Go further." },
+    { "type": "text", "id": "text", "label": "Text", "default": "We make gear for the work no one sees and the breakthroughs everyone feels. No shortcuts. Just forward." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "About us" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "size", "label": "Headline size", "default": "1", "options": [
+      { "value": ".75", "label": "Medium" }, { "value": "1", "label": "Large" }, { "value": "1.25", "label": "Huge" }
+    ] },
+    { "type": "select", "id": "align", "label": "Alignment", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }
+    ] },
+    { "type": "checkbox", "id": "lines", "label": "Speed lines", "default": true },
+    { "type": "checkbox", "id": "border", "label": "Volt hairlines above and below", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-6" }
+  ],
+  "presets": [{ "name": "Manifesto" }]
+}
+{% endschema %}

@@ -8,7 +8,7 @@
         "a1": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders over $75",
+            "text": "New drops every week",
             "link": "",
             "icon": "truck"
           }
@@ -19,8 +19,8 @@
       ],
       "settings": {
         "enable": false,
-        "color_scheme": "scheme-4",
-        "caps": false,
+        "color_scheme": "scheme-5",
+        "caps": true,
         "interval": 5
       }
     },
@@ -29,7 +29,7 @@
       "settings": {
         "menu": "main-menu",
         "logo_position": "left",
-        "nav_style": "plain",
+        "nav_style": "caps",
         "sticky": true,
         "mega_images": true,
         "cart_style": "icon",
@@ -37,8 +37,8 @@
         "show_account": true,
         "show_wishlist": false,
         "color_scheme": "scheme-1",
-        "menu_scheme": "scheme-1",
-        "sheet_note": "Free shipping on orders over $75."
+        "menu_scheme": "scheme-2",
+        "sheet_note": ""
       }
     }
   },

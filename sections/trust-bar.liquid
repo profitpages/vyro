@@ -1,5 +1,6 @@
 {%- comment -%} Trust strip — hairline-divided promises (icon, title, short line). Home: with icons; product page: uppercase titles. {%- endcomment -%}
 {{ 'section-core.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
 <section class="trust-strip color-{{ s.color_scheme }}{% if s.caps %} trust-strip--caps{% endif %}{% if s.full_width %} trust-strip--full{% endif %}">
   <div class="{% unless s.full_width %}page-width{% endunless %}">
@@ -33,6 +34,26 @@
       "id": "show_icons",
       "label": "t:sections.trust-bar.settings.show_icons.label",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "strip",
+      "options": [
+        {
+          "value": "strip",
+          "label": "Strip with dividers"
+        },
+        {
+          "value": "cards",
+          "label": "Rounded cards"
+        },
+        {
+          "value": "inline",
+          "label": "Compact: icon over a capital title"
+        }
+      ]
     },
     {
       "type": "checkbox",

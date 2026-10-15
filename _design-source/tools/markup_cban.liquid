@@ -1,0 +1,53 @@
+{%- comment -%}
+  Collection banner — Canva collection "Training essentials": a dark band with speed lines; on the left a volt
+  breadcrumb, an outlined tag, the collection's title in huge condensed capitals, its description and a volt
+  button; on the right the collection photo in a rounded frame with a second photo tilted over its lower corner.
+  Photos: the image pickers, else the collection's photo and its first products' photos, else placeholder art.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign title = s.heading
+  assign desc = s.text
+  assign img = s.image
+  assign img_2 = s.image_2
+  if collection
+    assign title = collection.title
+    if collection.description != blank and s.use_description
+      assign desc = collection.description | strip_html | truncatewords: 34 | prepend: '<p>' | append: '</p>'
+    endif
+    if img == blank
+      assign img = collection.image | default: collection.products.first.featured_media.preview_image
+    endif
+    if img_2 == blank and s.show_second
+      assign img_2 = collection.products[1].featured_media.preview_image
+    endif
+  endif
+-%}
+<section class="vcban vcban--vyro color-{{ s.section_scheme }}">
+  <div class="vcban__band color-{{ s.color_scheme }}{% if s.lines %} v-lines{% endif %}" style="--vcban-h: {{ s.height }}px;">
+    <div class="page-width vcban__grid">
+      <div class="vcban__copy" data-reveal>
+        {%- if s.show_breadcrumb -%}<div class="vcban__crumbs">{%- render 'breadcrumb' -%}</div>{%- endif -%}
+        {%- if s.kicker != blank -%}<p class="vcban__tag">{{ s.kicker | escape }}</p>{%- endif -%}
+        <h1 class="vcban__title">{{ title | escape }}</h1>
+        {%- if desc != blank -%}<div class="vcban__text rte">{{ desc }}</div>{%- endif -%}
+        {%- if s.note != blank -%}<p class="vcban__note">{{ s.note | escape }}</p>{%- endif -%}
+        {%- if s.button_label != blank -%}
+          <div class="vcban__actions"><a class="btn" href="{{ s.button_link | default: '#MainContent' }}">{{ s.button_label | escape }} <span class="v-arrow" aria-hidden="true">↗</span></a></div>
+        {%- endif -%}
+      </div>
+      <div class="vcban__media vcban__media--{{ s.image_fit }}{% if img_2 != blank %} vcban__media--pair{% endif %}">
+        <div class="vcban__frame">
+          {%- render 'responsive-image', image: img, max: 1600, sizes: '(min-width: 990px) 46vw, 100vw', class: 'vcban__img', eager: true, art: 'collection', tone: 'dark' -%}
+        </div>
+        {%- if img_2 != blank -%}
+          <div class="vcban__card" aria-hidden="true">
+            {%- render 'responsive-image', image: img_2, max: 900, sizes: '(min-width: 990px) 22vw, 50vw', class: 'vcban__img', alt: '' -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,155 +1,122 @@
 {%- comment -%}
-  Vyro hero — Canva home "Brilliant tech. Everyday.": blue eyebrow, tight bold headline, one muted line, a blue pill
-  and a text link on the left; a square product photo on a mist tile with a soft drop shadow on the right.
-  The photo can sit left instead, fill or float (contain) in its tile, and the copy can be centred on phones.
+  Vyro hero — Canva home "Train beyond limits.": a full-bleed photo darkened from the left with faint speed lines, a
+  status pill with a volt dot, a volt eyebrow, a big condensed headline, one steel line, a volt button and an outlined
+  button. Also used as the "No limits. Just progress." banner (shorter, one button). The "Split" layout puts the photo
+  in a tile beside the copy instead. Photos: the image picker, else the chosen product's photo.
 {%- endcomment -%}
 {{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign img = s.image
   if img == blank and s.product != blank
     assign img = s.product.featured_media.preview_image
   endif
+  assign mimg = s.mobile_image | default: img
+  assign h_tag = 'h2'
+  assign is_first = false
+  if section.index == 1
+    assign h_tag = 'h1'
+    assign is_first = true
+  endif
 -%}
-<section class="section vhero vhero--img-{{ s.image_side }} vhero--fit-{{ s.image_fit }} color-{{ s.color_scheme }}" style="--vhero-min: {{ s.min_height }}px;">
-  <div class="page-width vhero__grid">
-    <div class="vhero__copy" data-reveal>
-      {%- if s.kicker != blank -%}<p class="kicker vhero__kicker">{{ s.kicker | escape }}</p>{%- endif -%}
-      {%- if s.heading != blank -%}<h1 class="vhero__title">{{ s.heading | escape }}</h1>{%- endif -%}
-      {%- if s.text != blank -%}<p class="vhero__text">{{ s.text | escape }}</p>{%- endif -%}
-      {%- if s.button_label != blank or s.link_label != blank -%}
-        <div class="vhero__actions">
-          {%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}
-          {%- if s.link_label != blank -%}
-            <a class="vlink" href="{{ s.link | default: routes.collections_url }}">{{ s.link_label | escape }}</a>
-          {%- endif -%}
-        </div>
+{%- capture copy -%}
+  {%- if s.chip != blank -%}<p class="vhero__chip"><span class="vhero__dot" aria-hidden="true"></span>{{ s.chip | escape }}</p>{%- endif -%}
+  {%- if s.kicker != blank -%}<p class="kicker vhero__kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+  {%- if s.heading != blank -%}<{{ h_tag }} class="vhero__title">{{ s.heading | escape | newline_to_br }}</{{ h_tag }}>{%- endif -%}
+  {%- if s.text != blank -%}<p class="vhero__text">{{ s.text | escape }}</p>{%- endif -%}
+  {%- if s.button_label != blank or s.button_2_label != blank or s.link_label != blank -%}
+    <div class="vhero__actions">
+      {%- if s.button_label != blank -%}
+        <a class="btn" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}{% if s.arrows %} <span class="v-arrow" aria-hidden="true">↗</span>{% endif %}</a>
+      {%- endif -%}
+      {%- if s.button_2_label != blank -%}
+        <a class="btn btn--outline" href="{{ s.button_2_link | default: routes.collections_url }}">{{ s.button_2_label | escape }}</a>
+      {%- endif -%}
+      {%- if s.link_label != blank -%}
+        <a class="vlink" href="{{ s.link | default: routes.collections_url }}">{{ s.link_label | escape }}</a>
       {%- endif -%}
     </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if s.layout == 'split' -%}
+<section class="section vhero vhero--img-{{ s.image_side }} vhero--fit-{{ s.image_fit }} color-{{ s.color_scheme }}" style="--vhero-min: {{ s.min_height }}px;">
+  <div class="page-width vhero__grid">
+    <div class="vhero__copy" data-reveal>{{ copy }}</div>
     <div class="vhero__media{% if s.shadow %} vhero__media--shadow{% endif %}" data-reveal>
       <div class="vhero__tile">
-        {%- render 'responsive-image', image: img, max: 1400, sizes: '(min-width: 990px) 44vw, 92vw', class: 'vhero__img', eager: true, art: 'hero', tone: 'light' -%}
+        {%- render 'responsive-image', image: img, max: 1400, sizes: '(min-width: 990px) 44vw, 92vw', class: 'vhero__img', eager: true, art: 'hero', tone: 'dark' -%}
       </div>
     </div>
   </div>
 </section>
+{%- else -%}
+<section class="vhero-full color-{{ s.color_scheme }}{% if s.lines %} v-lines{% endif %}{% if section.index == 1 %} vhero-full--first{% endif %}" style="--vhero-min: {{ s.min_height }}px; --vhero-shade: {{ s.overlay }}%; --vhero-pos: {{ s.focal }};">
+  <div class="vhero-full__media">
+    {%- if mimg != img -%}
+      <div class="vhero-full__pic vhero-full__pic--desktop">{%- render 'responsive-image', image: img, max: 2400, sizes: '100vw', class: 'vhero-full__img', eager: true, art: 'hero', tone: 'dark' -%}</div>
+      <div class="vhero-full__pic vhero-full__pic--mobile">{%- render 'responsive-image', image: mimg, max: 1200, sizes: '100vw', class: 'vhero-full__img', eager: true, art: 'hero', tone: 'dark' -%}</div>
+    {%- else -%}
+      <div class="vhero-full__pic">{%- render 'responsive-image', image: img, max: 2400, sizes: '100vw', class: 'vhero-full__img', eager: is_first, art: 'hero', tone: 'dark' -%}</div>
+    {%- endif -%}
+  </div>
+  <div class="page-width vhero-full__inner vhero-full__inner--{{ s.text_position }}">
+    <div class="vhero-full__copy" data-reveal>{{ copy }}</div>
+  </div>
+</section>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "t:sections.vyro-hero.name",
-  "class": "section-vyro-hero",
+  "name": "Vyro hero",
   "tag": "div",
+  "class": "section-vyro-hero",
   "settings": [
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "t:sections.vyro-hero.settings.image.label"
-    },
-    {
-      "type": "product",
-      "id": "product",
-      "label": "t:sections.vyro-hero.settings.product.label",
-      "info": "t:sections.vyro-hero.settings.product.info"
-    },
-    {
-      "type": "select",
-      "id": "image_side",
-      "label": "t:sections.vyro-hero.settings.image_side.label",
-      "default": "right",
-      "options": [
-        {
-          "value": "right",
-          "label": "t:sections.vyro-hero.settings.image_side.options__1.label"
-        },
-        {
-          "value": "left",
-          "label": "t:sections.vyro-hero.settings.image_side.options__2.label"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "image_fit",
-      "label": "t:sections.vyro-hero.settings.image_fit.label",
-      "default": "cover",
-      "options": [
-        {
-          "value": "cover",
-          "label": "t:sections.vyro-hero.settings.image_fit.options__1.label"
-        },
-        {
-          "value": "contain",
-          "label": "t:sections.vyro-hero.settings.image_fit.options__2.label"
-        }
-      ]
-    },
-    {
-      "type": "checkbox",
-      "id": "shadow",
-      "label": "t:sections.vyro-hero.settings.shadow.label",
-      "default": true
-    },
-    {
-      "type": "range",
-      "id": "min_height",
-      "label": "t:sections.vyro-hero.settings.min_height.label",
-      "min": 400,
-      "max": 800,
-      "step": 20,
-      "unit": "px",
-      "default": 680
-    },
-    {
-      "type": "text",
-      "id": "kicker",
-      "label": "t:sections.vyro-hero.settings.kicker.label",
-      "default": "Just in"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "t:sections.vyro-hero.settings.heading.label",
-      "default": "Brilliant tech. Everyday."
-    },
-    {
-      "type": "text",
-      "id": "text",
-      "label": "t:sections.vyro-hero.settings.text.label",
-      "default": "Discover your next everyday essential."
-    },
-    {
-      "type": "text",
-      "id": "button_label",
-      "label": "t:sections.vyro-hero.settings.button_label.label",
-      "default": "Shop now"
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "t:sections.vyro-hero.settings.button_link.label"
-    },
-    {
-      "type": "text",
-      "id": "link_label",
-      "label": "t:sections.vyro-hero.settings.link_label.label",
-      "default": "Explore collections"
-    },
-    {
-      "type": "url",
-      "id": "link",
-      "label": "t:sections.vyro-hero.settings.link.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.vyro-hero.settings.color_scheme.label",
-      "default": "scheme-1"
-    }
+    { "type": "select", "id": "layout", "label": "Layout", "default": "full", "options": [
+      { "value": "full", "label": "Full-bleed photo (Vyro)" },
+      { "value": "split", "label": "Split: photo in a tile beside the text" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Image on phones", "info": "Optional. A taller crop for small screens." },
+    { "type": "product", "id": "product", "label": "Product", "info": "Uses the product's photo when no image is set." },
+    { "type": "select", "id": "focal", "label": "Photo focus", "default": "70% 50%", "options": [
+      { "value": "50% 50%", "label": "Centre" }, { "value": "70% 50%", "label": "Right" }, { "value": "85% 50%", "label": "Far right" },
+      { "value": "30% 50%", "label": "Left" }, { "value": "50% 20%", "label": "Top" }, { "value": "50% 80%", "label": "Bottom" }
+    ] },
+    { "type": "range", "id": "overlay", "label": "Shade over the photo", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 70 },
+    { "type": "checkbox", "id": "lines", "label": "Speed lines", "default": true },
+    { "type": "select", "id": "text_position", "label": "Text position", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }
+    ] },
+    { "type": "select", "id": "image_side", "label": "Split layout: photo side", "default": "right", "options": [
+      { "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }
+    ] },
+    { "type": "select", "id": "image_fit", "label": "Split layout: photo fit", "default": "fill", "options": [
+      { "value": "fill", "label": "Fill the tile" }, { "value": "float", "label": "Float (whole photo)" }
+    ] },
+    { "type": "checkbox", "id": "shadow", "label": "Split layout: soft shadow", "default": false },
+    { "type": "range", "id": "min_height", "label": "Minimum height", "min": 360, "max": 900, "step": 20, "unit": "px", "default": 640 },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "chip", "label": "Status pill", "default": "Performance built. Athlete tested." },
+    { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "The new standard of movement / 01" },
+    { "type": "textarea", "id": "heading", "label": "Headline", "default": "Train beyond\nlimits." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Made for every extra rep, every early start, and every finish line you haven't crossed yet." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "arrows", "label": "Arrow on the button", "default": true },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Explore collection" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" },
+    { "type": "text", "id": "link_label", "label": "Text link label" },
+    { "type": "url", "id": "link", "label": "Text link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "presets": [
-    {
-      "name": "t:sections.vyro-hero.presets.presets__1.name"
-    }
+    { "name": "Vyro hero" },
+    { "name": "Vyro banner", "settings": {
+      "min_height": 460, "overlay": 60, "focal": "70% 50%", "chip": "", "kicker": "The work never stops / 04",
+      "heading": "No limits.\nJust progress.", "text": "Engineered for the work between limits.", "button_label": "Shop now", "button_2_label": ""
+    } }
   ]
 }
 {% endschema %}

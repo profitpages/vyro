@@ -7,7 +7,7 @@
 -%}
 <section class="section color-{{ s.color_scheme }}">
   <div class="page-width">
-    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: 'center' -%}
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align -%}
     <ul class="social-grid social-grid--{{ s.layout }}" role="list" style="--cols: {{ s.columns }};">
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
@@ -26,7 +26,8 @@
         </li>
       {%- endfor -%}
     </ul>
-    {%- if s.link_label != blank -%}<div class="section-link"><a class="link-underline" href="{{ profile | default: '#' }}"{% if profile != blank %} target="_blank" rel="noopener"{% endif %}>{{ s.link_label | escape | replace: ' →', '&nbsp;→' }}</a></div>{%- endif -%}
+    {%- if s.link_label != blank and s.link_style == 'button' -%}<div class="section-link social-grid__button"><a class="btn btn--outline" href="{{ profile | default: '#' }}"{% if profile != blank %} target="_blank" rel="noopener"{% endif %}>{{ s.link_label | escape }} <span class="v-arrow" aria-hidden="true">↗</span></a></div>
+    {%- elsif s.link_label != blank -%}<div class="section-link"><a class="link-underline" href="{{ profile | default: '#' }}"{% if profile != blank %} target="_blank" rel="noopener"{% endif %}>{{ s.link_label | escape | replace: ' →', '&nbsp;→' }}</a></div>{%- endif -%}
   </div>
 </section>
 
@@ -52,6 +53,22 @@
       "id": "text",
       "label": "t:sections.social-gallery.settings.text.label",
       "default": "<p>See how our community uses their favourites.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
     },
     {
       "type": "url",
@@ -80,6 +97,22 @@
       "id": "link_label",
       "label": "t:sections.social-gallery.settings.link_label.label",
       "default": "Follow along →"
+    },
+    {
+      "type": "select",
+      "id": "link_style",
+      "label": "Link style",
+      "default": "button",
+      "options": [
+        {
+          "value": "button",
+          "label": "Outlined button"
+        },
+        {
+          "value": "link",
+          "label": "Text link"
+        }
+      ]
     },
     {
       "type": "range",

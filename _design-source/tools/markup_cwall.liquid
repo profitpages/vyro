@@ -1,0 +1,39 @@
+{%- comment -%}
+  Community wall — Canva collection "The movement is yours": a volt eyebrow and capital heading on the left, an
+  outlined button to your social profile on the right, then four rounded photos (2 columns on phones), each with a
+  short caption under it. Photos can link to posts. Captions are the merchant's own words.
+{%- endcomment -%}
+{{ 'section-vyro-fit.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <div class="cwall__head">
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, align: 'left' -%}
+      {%- if s.button_label != blank -%}
+        <a class="btn btn--outline cwall__btn" href="{{ s.button_link | default: settings.social_instagram }}" target="_blank" rel="noopener">{{ s.button_label | escape }} <span class="v-arrow" aria-hidden="true">↗</span></a>
+      {%- endif -%}
+    </div>
+    <ul class="cwall cwall--captions" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="cwall__item" {{ block.shopify_attributes }} data-reveal style="--i: {{ forloop.index0 }};">
+          {%- if b.link != blank -%}<a class="cwall__frame" href="{{ b.link }}" target="_blank" rel="noopener">{%- else -%}<span class="cwall__frame">{%- endif -%}
+            {%- if b.image != blank -%}
+              {%- render 'responsive-image', image: b.image, max: 800, sizes: '(min-width: 750px) 25vw, 50vw', class: 'cwall__img' -%}
+            {%- else -%}
+              {%- liquid
+                assign arts = 'lifestyle,hero,bottom,top' | split: ','
+                assign ai = forloop.index0 | modulo: arts.size
+                assign art = arts[ai]
+              -%}
+              <span class="art-fallback cwall__img">{%- render 'cosmetic-art', name: art -%}</span>
+            {%- endif -%}
+            {%- if b.handle != blank -%}<span class="cwall__handle">{{ b.handle | escape }}</span>{%- endif -%}
+          {%- if b.link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+          {%- if b.caption != blank -%}<p class="cwall__caption">{{ b.caption | escape }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>

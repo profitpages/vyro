@@ -186,3 +186,30 @@
     }
   });
 })();
+
+/* Vyro testimonials (split layout): one quote at a time. Arrows, swipe and the arrow keys move the track;
+   "next" on the last quote goes back to the first. */
+(() => {
+  if (customElements.get('testi-slider')) return;
+  class TestiSlider extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = '1';
+      const root = this.closest('.testi__split');
+      const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+      const step = (dir) => {
+        const w = this.clientWidth;
+        if (dir > 0 && this.scrollLeft + w >= this.scrollWidth - 4) return this.scrollTo({ left: 0, behavior: smooth() });
+        if (dir < 0 && this.scrollLeft <= 4) return this.scrollTo({ left: this.scrollWidth, behavior: smooth() });
+        this.scrollBy({ left: dir * w, behavior: smooth() });
+      };
+      root?.querySelector('[data-testi-prev]')?.addEventListener('click', () => step(-1));
+      root?.querySelector('[data-testi-next]')?.addEventListener('click', () => step(1));
+      this.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
+    }
+  }
+  customElements.define('testi-slider', TestiSlider);
+})();

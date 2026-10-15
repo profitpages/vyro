@@ -3,13 +3,41 @@
   Layouts: cards (hairline-joined cards, Canva "Loved by thousands") | single (centred quote band)
 {%- endcomment -%}
 {{ 'section-core.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign first = section.blocks.first
 -%}
 <section class="section testi testi--{{ s.layout }} color-{{ s.color_scheme }}">
   <div class="page-width{% if s.layout == 'cards' %} testi__wrap{% endif %}">
-    {%- if s.layout == 'single' -%}
+    {%- if s.layout == 'split' -%}
+      <div class="testi__split">
+        <div class="testi__side" data-reveal>
+          {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+          {%- if s.text != blank -%}<p class="testi__lead">{{ s.text | escape }}</p>{%- endif -%}
+          {%- if section.blocks.size > 1 -%}
+            <div class="testi__nav">
+              <button class="circle-btn" type="button" data-testi-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+              <button class="circle-btn" type="button" data-testi-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+            </div>
+          {%- endif -%}
+        </div>
+        <testi-slider class="testi__track" tabindex="0" aria-roledescription="carousel" aria-label="{{ s.heading | escape }}">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            <figure class="testi__card" {{ block.shopify_attributes }}>
+              {%- if b.stars > 0 -%}<span class="quote__stars" aria-label="{{ 'products.rating' | t: rating: b.stars, max: 5 }}">{%- for i in (1..b.stars) -%}★{%- endfor -%}</span>{%- endif -%}
+              <blockquote class="testi__card-quote">“{{ b.quote | escape }}”</blockquote>
+              <figcaption class="testi__by">
+                {%- if b.avatar != blank -%}{{ b.avatar | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 40, height: 40, class: 'quote__avatar' }}{%- endif -%}
+                <span><strong>{{ b.author | escape }}</strong>{%- if b.detail != blank -%}<span>{{ b.detail | escape }}</span>{%- endif -%}</span>
+              </figcaption>
+            </figure>
+          {%- endfor -%}
+        </testi-slider>
+      </div>
+    {%- elsif s.layout == 'single' -%}
       <figure class="testi__single" data-reveal>
         {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
         {%- if first -%}
@@ -62,6 +90,10 @@
         {
           "value": "single",
           "label": "t:sections.testimonials.settings.layout.options__3.label"
+        },
+        {
+          "value": "split",
+          "label": "Split: heading left, one quote at a time (Vyro)"
         }
       ],
       "default": "lined"

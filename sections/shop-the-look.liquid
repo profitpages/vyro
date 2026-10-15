@@ -3,13 +3,23 @@
   Hotspot positions are set per block (percent from left / top).
 {%- endcomment -%}
 {{ 'section-features.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign arts = 'chair,table,lamp,vase,rug,cushion' | split: ','
+  assign look_total = 0
+  assign look_ready = 0
+  for block in section.blocks
+    assign lp = block.settings.product
+    if lp != blank and lp.available
+      assign look_total = look_total | plus: lp.selected_or_first_available_variant.price
+      assign look_ready = look_ready | plus: 1
+    endif
+  endfor
 -%}
 <section class="section color-{{ s.color_scheme }}">
   <div class="page-width">
-    <look-book class="look{% if s.image_right %} look--image-right{% endif %}{% unless s.show_list %} look--no-list{% endunless %}" style="--scene-h: {{ s.scene_height }}px;">
+    <look-book class="look{% if s.image_right %} look--image-right{% endif %}{% unless s.show_list %} look--no-list{% endunless %}{% unless s.show_spots %} look--no-spots{% endunless %}" style="--scene-h: {{ s.scene_height }}px;">
       <div class="look__media">
         <div class="look__frame frame frame--{{ s.frame }}{% if s.frame == 'arch' %} has-slab{% else %} has-shadow{% endif %}">
           {%- render 'responsive-image', image: s.image, max: 1800, sizes: '(min-width: 990px) 58vw, 100vw', class: 'look__img', art: 'room' -%}
@@ -90,6 +100,22 @@
           {%- endfor -%}
         </ol>
         {%- endif -%}
+        {%- if s.add_all and look_ready > 1 -%}
+          {%- assign look_form = 'lookall-' | append: section.id -%}
+          <form id="{{ look_form }}" action="{{ routes.cart_add_url }}" method="post" class="look__addall" data-product-form>
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- assign lp = block.settings.product -%}
+              {%- if lp != blank and lp.available -%}
+                <input type="hidden" name="items[{{ n }}][id]" value="{{ lp.selected_or_first_available_variant.id }}">
+                <input type="hidden" name="items[{{ n }}][quantity]" value="1">
+                {%- assign n = n | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <button class="btn look__addall-btn" type="submit" name="add"><span>{{ s.add_all_label | escape }}{% if s.add_all_total %} — {{ look_total | money }}{% endif %}</span></button>
+            <p class="look__error" role="alert" data-form-error hidden></p>
+          </form>
+        {%- endif -%}
         {%- render 'button', label: s.button_label, url: s.button_link, style: 'outline' -%}
       </div>
     </look-book>
@@ -122,6 +148,31 @@
       "id": "show_list",
       "label": "t:sections.shop-the-look.settings.show_list.label",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_spots",
+      "label": "Show hotspots on the photo",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "add_all",
+      "label": "Show an \"add the whole look\" button",
+      "default": true,
+      "info": "Adds every available product to the cart in one tap, at their real prices."
+    },
+    {
+      "type": "text",
+      "id": "add_all_label",
+      "label": "Add-all button label",
+      "default": "Shop the look"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_all_total",
+      "label": "Show the total on the button",
+      "default": true
     },
     {
       "type": "select",

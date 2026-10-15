@@ -1,6 +1,7 @@
 {%- comment -%} Product spotlight for any page — same gallery, variant picker and buy box as the product page; prices update client-side. {%- endcomment -%}
 {{ 'component-product.css' | asset_url | stylesheet_tag }}
 {{ 'section-extras.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign product = s.product
@@ -16,6 +17,10 @@
         <media-gallery class="gallery" data-gallery>
           <div class="gallery__stage">
             {%- if s.sticker != blank -%}<span class="spotlight__sticker">{{ s.sticker | escape }}</span>{%- endif -%}
+            {%- for n in (1..3) -%}
+              {%- assign ck = 'callout_' | append: n -%}
+              {%- if s[ck] != blank -%}<span class="spotlight__callout spotlight__callout--{{ n }}">{{ s[ck] | escape }}</span>{%- endif -%}
+            {%- endfor -%}
             {%- if product.media.size > 1 -%}<span class="gallery__count" aria-hidden="true"><span data-gallery-index>1</span> / {{ product.media.size | at_most: 6 }}</span>{%- endif -%}
             <ul class="gallery__track" role="list" data-gallery-track>
               {%- if product.media.size > 0 -%}
@@ -83,6 +88,28 @@
       "id": "sticker",
       "label": "t:sections.featured-product.settings.sticker.label",
       "default": "Featured"
+    },
+    {
+      "type": "header",
+      "content": "Callouts on the photo"
+    },
+    {
+      "type": "text",
+      "id": "callout_1",
+      "label": "Callout 1 (top left)",
+      "default": "01 / Responsive cushioning"
+    },
+    {
+      "type": "text",
+      "id": "callout_2",
+      "label": "Callout 2 (right)",
+      "default": "02 / Locked-in fit"
+    },
+    {
+      "type": "text",
+      "id": "callout_3",
+      "label": "Callout 3 (bottom left)",
+      "default": "03 / High-traction sole"
     },
     {
       "type": "checkbox",

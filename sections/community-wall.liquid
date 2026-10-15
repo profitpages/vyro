@@ -1,13 +1,20 @@
 {%- comment -%}
-  Community wall — Canva home "In your element": a centred heading over four rounded, elevated photos at staggered
-  heights (2 columns on phones), then a pill button to your social profile. Photos can link to posts.
+  Community wall — Canva collection "The movement is yours": a volt eyebrow and capital heading on the left, an
+  outlined button to your social profile on the right, then four rounded photos (2 columns on phones), each with a
+  short caption under it. Photos can link to posts. Captions are the merchant's own words.
 {%- endcomment -%}
 {{ 'section-vyro-fit.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
 <section class="section color-{{ s.color_scheme }}">
   <div class="page-width">
-    {%- render 'section-heading', kicker: s.kicker, title: s.heading, align: 'center' -%}
-    <ul class="cwall" role="list">
+    <div class="cwall__head">
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, align: 'left' -%}
+      {%- if s.button_label != blank -%}
+        <a class="btn btn--outline cwall__btn" href="{{ s.button_link | default: settings.social_instagram }}" target="_blank" rel="noopener">{{ s.button_label | escape }} <span class="v-arrow" aria-hidden="true">↗</span></a>
+      {%- endif -%}
+    </div>
+    <ul class="cwall cwall--captions" role="list">
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
         <li class="cwall__item" {{ block.shopify_attributes }} data-reveal style="--i: {{ forloop.index0 }};">
@@ -24,12 +31,10 @@
             {%- endif -%}
             {%- if b.handle != blank -%}<span class="cwall__handle">{{ b.handle | escape }}</span>{%- endif -%}
           {%- if b.link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+          {%- if b.caption != blank -%}<p class="cwall__caption">{{ b.caption | escape }}</p>{%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
-    {%- if s.button_label != blank -%}
-      <div class="cwall__foot"><a class="btn" href="{{ s.button_link | default: settings.social_instagram }}" target="_blank" rel="noopener">{{ s.button_label | escape }}</a></div>
-    {%- endif -%}
   </div>
 </section>
 
@@ -43,7 +48,7 @@
       "type": "text",
       "id": "kicker",
       "label": "t:sections.community-wall.settings.kicker.label",
-      "default": "@lunaflex"
+      "default": "Join the community"
     },
     {
       "type": "text",
@@ -79,6 +84,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "t:sections.community-wall.blocks.photo.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "info": "A short line under the photo."
         },
         {
           "type": "text",

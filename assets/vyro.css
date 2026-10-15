@@ -112,16 +112,16 @@ a { text-underline-offset: 3px; }
 .card__swatch.is-active { border-color: var(--accent); border-width: 1.5px; }
 .card__row { order: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
 .card__row .card__swatches { margin-top: 0; }
-.card__row .card__foot { margin: 0 0 0 auto; padding: 0; }
+.card__row .card__foot { margin: 0; padding: 0; }
 .card__foot { order: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px; }
 .card__foot .card__form { display: contents; }
 .card__add { min-height: 40px; border-radius: var(--radius-btn); font: 500 .82rem/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; }
-.card__add--solid { width: 100%; border-color: var(--button); background: var(--button); color: var(--button-label); }
+.card__add--solid { width: 100%; border-color: var(--btn); background: var(--btn); color: var(--btn-label); }
 .card__add--solid:hover { border-color: var(--action); background: var(--action); color: var(--action-label); }
 .card__add--outline { width: 100%; border-color: color-mix(in srgb, var(--text) 70%, transparent); color: var(--text); font-weight: 700; }
 .card__add--outline:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
 .card__add--link { width: auto; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 700; font-size: .7rem; }
-.card__add--link::before { content: '+ '; }
+.card__add--link:not([disabled])::before { content: '+ a0'; }
 .card__add--link:hover { background: none; color: var(--accent); text-decoration: underline; }
 .card__add--link.is-added, .card__add.is-added { background: var(--accent); border-color: var(--accent); color: #0d0f10; }
 .card__add--link.is-added { background: none; color: var(--accent); }

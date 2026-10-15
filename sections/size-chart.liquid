@@ -1,0 +1,114 @@
+{%- comment -%}
+  Size chart — Canva product "Find your fit.": a short measuring note, an optional fit tag ("True to size"), unit tabs
+  (US / UK / EU …, one "Size system" block each) and a dark rounded table with the sizes as columns: the first system's
+  sizes on top, the chosen system's sizes below them, then any measurement rows ("Foot length (cm)" …).
+  The tabs are radio buttons (no JavaScript). Values are comma-separated and line up by position.
+  The figures are the merchant's own: the section starts hidden on new stores.
+{%- endcomment -%}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign systems = section.blocks | where: 'type', 'system'
+  assign rows = section.blocks | where: 'type', 'row'
+  assign base = systems.first
+  assign base_sizes = base.settings.sizes | split: ','
+  assign uid = 'Vsz-' | append: section.id
+-%}
+<section class="section vsz color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <div class="vsz__head" data-reveal>
+      <div class="vsz__intro">
+        {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<p class="vsz__text">{{ s.text | escape }}</p>{%- endif -%}
+      </div>
+      {%- if s.tag != blank -%}<p class="vsz__tag">{{ s.tag | escape }}</p>{%- endif -%}
+    </div>
+    {%- if base != blank -%}
+      <div class="vsz__box" data-reveal>
+        {%- if systems.size > 1 -%}
+          <div class="vsz__tabs" role="radiogroup" aria-label="{{ s.base_label | escape }}">
+            {%- for sys in systems -%}
+              <input class="vsz__radio visually-hidden" type="radio" name="{{ uid }}" id="{{ uid }}-{{ forloop.index }}" value="{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>
+              <label class="vsz__tab" for="{{ uid }}-{{ forloop.index }}" {{ sys.shopify_attributes }}>{{ sys.settings.name | escape }}</label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <div class="vsz__wrap">
+          <table class="vsz__table">
+            <caption class="visually-hidden">{{ s.heading | escape }}</caption>
+            <thead>
+              <tr>
+                <th scope="row">{{ s.base_label | default: base.settings.name | escape }}</th>
+                {%- for v in base_sizes -%}<th scope="col">{{ v | strip | escape }}</th>{%- endfor -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- if systems.size > 1 -%}
+                {%- for sys in systems -%}
+                  {%- assign vals = sys.settings.sizes | split: ',' -%}
+                  <tr class="vsz__unit" data-unit="{{ forloop.index }}">
+                    <th scope="row">{{ s.selected_label | escape }} <span class="vsz__unit-name">({{ sys.settings.name | escape }})</span></th>
+                    {%- for v in base_sizes -%}<td>{{ vals[forloop.index0] | strip | default: '—' | escape }}</td>{%- endfor -%}
+                  </tr>
+                {%- endfor -%}
+              {%- endif -%}
+              {%- for row in rows -%}
+                {%- assign vals = row.settings.values | split: ',' -%}
+                <tr {{ row.shopify_attributes }}>
+                  <th scope="row">{{ row.settings.label | escape }}</th>
+                  {%- for v in base_sizes -%}<td>{{ vals[forloop.index0] | strip | default: '—' | escape }}</td>{%- endfor -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {%- if s.note != blank -%}<p class="vsz__note">{{ s.note | escape }}</p>{%- endif -%}
+    {%- endif -%}
+  </div>
+  {%- if systems.size > 1 -%}
+    <style>
+      {%- for sys in systems -%}
+        #shopify-section-{{ section.id }} .vsz__box:has(#{{ uid }}-{{ forloop.index }}:checked) .vsz__unit[data-unit="{{ forloop.index }}"] { display: table-row; }
+      {%- endfor -%}
+    </style>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Size chart",
+  "tag": "div",
+  "class": "section-size-chart",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "Size + fit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your fit." },
+    { "type": "textarea", "id": "text", "label": "Measuring note", "default": "Measure from heel to longest toe while standing. If you're between sizes, choose the larger size." },
+    { "type": "text", "id": "tag", "label": "Fit tag", "default": "True to size", "info": "Leave empty to hide." },
+    { "type": "text", "id": "base_label", "label": "Top row label", "default": "US size" },
+    { "type": "text", "id": "selected_label", "label": "Chosen system row label", "default": "Size" },
+    { "type": "text", "id": "note", "label": "Note under the table" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "system", "name": "Size system", "limit": 4, "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "US" },
+      { "type": "text", "id": "sizes", "label": "Sizes", "default": "6, 7, 8, 9, 10, 11, 12, 13", "info": "Comma-separated, in the same order as the first system." }
+    ] },
+    { "type": "row", "name": "Measurement row", "limit": 6, "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Foot length (cm)" },
+      { "type": "text", "id": "values", "label": "Values", "default": "24, 25, 26, 27, 28, 29, 30, 31", "info": "Comma-separated, one per size." }
+    ] }
+  ],
+  "presets": [{
+    "name": "Size chart",
+    "blocks": [
+      { "type": "system", "settings": { "name": "US", "sizes": "6, 7, 8, 9, 10, 11, 12, 13" } },
+      { "type": "system", "settings": { "name": "UK", "sizes": "5, 6, 7, 8, 9, 10, 11, 12" } },
+      { "type": "system", "settings": { "name": "EU", "sizes": "39, 40, 41, 42, 43, 44, 45, 46" } },
+      { "type": "row", "settings": { "label": "Foot length (cm)", "values": "24, 25, 26, 27, 28, 29, 30, 31" } }
+    ]
+  }]
+}
+{% endschema %}

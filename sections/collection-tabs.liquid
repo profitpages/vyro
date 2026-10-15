@@ -2,18 +2,20 @@
   Tabs without a collection show products from the whole store until one is chosen. {%- endcomment -%}
 {{ 'section-content.css' | asset_url | stylesheet_tag }}
 {{ 'section-features.css' | asset_url | stylesheet_tag }}
+{{ 'section-vyro-plus.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign uid = 'CTabs-' | append: section.id
 -%}
 <section class="section color-{{ s.color_scheme }}" style="--cols: {{ s.columns }}; --cols-m: 2;">
   <div class="page-width">
-    <tab-set class="ctabs">
+    <tab-set class="ctabs ctabs--{{ s.layout | default: 'grid' }}">
       <div class="ctabs__head">
         <div class="sec-head__main">
           {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
           {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
         </div>
+        {%- if s.text != blank -%}<p class="sec-head__text ctabs__text">{{ s.text | escape }}</p>{%- endif -%}
         <div class="tabs__list ctabs__list" role="tablist" aria-label="{{ s.heading | escape }}">
           {%- for block in section.blocks -%}
             {%- assign c = block.settings.collection -%}
@@ -70,6 +72,27 @@
       "id": "heading",
       "label": "t:sections.collection-tabs.settings.heading.label",
       "default": "Find your category."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Even grid"
+        },
+        {
+          "value": "bento",
+          "label": "Bento: first product large"
+        }
+      ]
     },
     {
       "type": "range",

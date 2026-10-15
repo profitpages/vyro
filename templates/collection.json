@@ -3,114 +3,266 @@
     "banner": {
       "type": "collection-banner",
       "settings": {
-        "kicker": "Shop the range",
-        "heading": "Made for everyday.",
+        "kicker": "The new standard",
+        "heading": "Training essentials",
         "use_description": true,
         "show_breadcrumb": true,
-        "text": "<p>Thoughtful design, easy comfort and a little more room for the moments that matter.</p>",
-        "note": "Designed for every part of your day.",
-        "button_label": "",
+        "text": "<p>Engineered layers for every rep, run, and recovery.</p>",
+        "note": "",
+        "button_label": "Shop the drop",
+        "button_link": "#MainContent",
         "height": 560,
         "image_fit": "cover",
-        "color_scheme": "scheme-2",
+        "show_second": true,
+        "lines": true,
+        "color_scheme": "scheme-1",
         "section_scheme": "scheme-1"
       }
     },
-    "categories": {
-      "type": "category-bar",
+    "trust": {
+      "type": "trust-bar",
       "settings": {
-        "color_scheme": "scheme-1"
+        "show_icons": true,
+        "style": "inline",
+        "caps": true,
+        "full_width": false,
+        "color_scheme": "scheme-3"
       },
       "blocks": {
-        "link_1": {
-          "type": "link",
+        "item_1": {
+          "type": "item",
           "settings": {
-            "label": "All products"
+            "icon": "sparkle",
+            "title": "Performance tested",
+            "text": "",
+            "link": ""
           }
         },
-        "link_2": {
-          "type": "link",
+        "item_2": {
+          "type": "item",
           "settings": {
-            "label": "Headphones"
+            "icon": "truck",
+            "title": "Tracked shipping",
+            "text": "",
+            "link": ""
           }
         },
-        "link_3": {
-          "type": "link",
+        "item_3": {
+          "type": "item",
           "settings": {
-            "label": "Earbuds"
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "",
+            "link": ""
           }
         },
-        "link_4": {
-          "type": "link",
+        "item_4": {
+          "type": "item",
           "settings": {
-            "label": "Speakers"
-          }
-        },
-        "link_5": {
-          "type": "link",
-          "settings": {
-            "label": "Accessories"
+            "icon": "star",
+            "title": "Athlete approved",
+            "text": "",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "link_1",
-        "link_2",
-        "link_3",
-        "link_4",
-        "link_5"
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
+    },
+    "categories": {
+      "type": "collection-grid",
+      "settings": {
+        "kicker": "01 / The collection",
+        "heading": "Find your edge.",
+        "text": "<p>Built for every way you move.</p>",
+        "heading_align": "left",
+        "link_label": "",
+        "label_position": "overlay",
+        "tile_link_label": "Shop category",
+        "ratio": "portrait",
+        "columns": 4,
+        "columns_mobile": "2",
+        "show_count": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "title": "Men"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "title": "Women"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "title": "Training gear"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "title": "Recovery"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4"
       ]
     },
     "grid": {
       "type": "main-collection",
       "settings": {
-        "heading": "Everyday essentials",
+        "heading": "The lineup",
         "filter_layout": "drawer",
         "columns": 4,
         "columns_mobile": "2",
         "card_style": "plain",
         "image_ratio": "adapt",
-        "quick_add_position": "below",
+        "quick_add_position": "overlay",
         "card_button": "solid",
-        "details_link": true,
+        "details_link": false,
         "show_excerpt": true,
-        "media_tone": "mist",
+        "media_tone": "card",
         "per_page": 12,
         "load_more": true,
         "show_density": false,
         "open_filters": 2,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "story": {
       "type": "image-with-text",
       "settings": {
-        "layout": "inset",
-        "image_side": "right",
+        "layout": "split",
+        "image_side": "left",
         "image_ratio": "fill",
         "placeholder_art": "room",
-        "min_height": 560,
-        "kicker": "Listening, your way",
+        "min_height": 440,
+        "kicker": "Beyond the limit",
         "kicker_plain": false,
-        "heading": "Find your everyday favourite.",
-        "text": "<p>From the first moment of the morning to a quiet hour at night, make room for tech that feels like yours.</p>",
-        "button_label": "Explore the range",
+        "heading": "Every rep counts.",
+        "text": "<p>Purpose-built performance gear for the moments that ask for more.</p>",
+        "use_product_story": false,
+        "button_label": "Discover performance",
         "button_link": "/collections/all",
-        "button_style": "link",
+        "button_style": "solid",
         "color_scheme": "scheme-3",
-        "section_scheme": "scheme-2"
+        "section_scheme": "scheme-3"
       }
     },
-    "cta": {
-      "type": "cta-card",
+    "picks": {
+      "type": "featured-products",
       "settings": {
-        "style": "outline",
-        "kicker": "Make it yours",
-        "heading": "Not sure which one fits?",
-        "text": "<p>See the key details side by side and find the right match for your everyday.</p>",
-        "button_label": "Compare products",
-        "button_link": "/pages/compare",
-        "section_scheme": "scheme-1"
+        "kicker": "The people's picks",
+        "heading": "Built. Tested. Loved.",
+        "heading_align": "left",
+        "text": "",
+        "link_label": "",
+        "link": "/collections/all?sort_by=best-selling",
+        "limit": 8,
+        "columns": 4,
+        "layout": "carousel",
+        "card_style": "plain",
+        "image_ratio": "adapt",
+        "card_button": "link",
+        "show_quick_add": false,
+        "show_rating": true,
+        "show_badges": true,
+        "show_excerpt": false,
+        "media_tone": "card",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "compare": {
+      "type": "spec-compare",
+      "settings": {
+        "layout": "cols",
+        "kicker": "The right fit",
+        "heading": "Compare the edge.",
+        "text": "<p>Pick up to four products in the theme editor; their real prices and details fill the table.</p>",
+        "rows": "Use case\nSupport level\nWeight\nKey technology",
+        "show_price": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "settings": {
+        "button_link": "/pages/about"
+      }
+    },
+    "community": {
+      "type": "community-wall",
+      "settings": {
+        "kicker": "Join the community",
+        "heading": "The movement is yours.",
+        "button_label": "Follow the movement",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4"
+      ]
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "kicker": "Keep exploring",
+        "heading": "Recently viewed.",
+        "link_label": "",
+        "color_scheme": "scheme-3"
       }
     },
     "newsletter": {
@@ -118,22 +270,27 @@
       "settings": {
         "layout": "split",
         "field_style": "box",
-        "kicker": "Stay in the loop",
-        "heading": "A little more, now and then.",
-        "text": "<p>Get product notes, everyday inspiration and thoughtful offers in your inbox.</p>",
-        "placeholder": "Email address",
-        "button_label": "Sign up",
-        "consent": "By signing up you agree to receive our updates. Unsubscribe anytime.",
-        "color_scheme": "scheme-3"
+        "kicker": "Your next move starts here",
+        "heading": "Join the movement.",
+        "text": "<p>Product drops, training notes, and more.</p>",
+        "placeholder": "you@example.com",
+        "button_label": "Join",
+        "consent": "",
+        "color_scheme": "scheme-1"
       }
     }
   },
   "order": [
     "banner",
+    "trust",
     "categories",
     "grid",
     "story",
-    "cta",
+    "picks",
+    "compare",
+    "manifesto",
+    "community",
+    "recent",
     "newsletter"
   ]
 }

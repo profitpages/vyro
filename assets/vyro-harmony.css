@@ -88,6 +88,13 @@
 .coll__filter-btn:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
 .coll__sort-select { min-height: 44px; padding: 10px 40px 10px 14px; border-color: var(--border); border-radius: var(--radius-btn); background-color: var(--card); color: var(--text); font-size: .85rem; }
 .coll__tabs .coll__tab { color: var(--muted); font-size: .76rem; }
+@media (max-width: 749px) {
+  .coll__bar { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .coll__tools { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .coll__actions { flex: none; width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 8px; min-width: 0; }
+  .coll__sort-select { flex: 1 1 150px; min-width: 0; }
+  .coll__filter-btn { flex: 0 1 auto; min-width: 0; white-space: normal; }
+}
 .coll__tabs .coll__tab.is-active { color: var(--text); }
 .filters { border-radius: 0; background: var(--bg); }
 .filter__title { font: 700 .8rem/1.3 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
@@ -110,6 +117,18 @@
 .mcol__num { color: var(--accent); }
 .has-motion .mcol__item:hover .mcol__img { transform: scale(1.03); }
 .mrow__title { font-family: var(--font-display); font-weight: var(--font-display-weight); letter-spacing: .01em; text-transform: uppercase; line-height: .95; }
+
+/* ---------- Collection tiles (Canva "Built for your every move" / "Find your edge"): dark shade, volt count over
+   a condensed title, volt "Explore ↗" ---------- */
+.ctile { color: #f6f7f2; border: 1px solid var(--border); }
+.ctile__shade { background: linear-gradient(180deg, transparent 38%, rgba(13, 15, 16, .55) 62%, rgba(13, 15, 16, .94)); }
+.ctile__body { left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ctile__count { order: -1; color: var(--accent); font: 700 .7rem/1 var(--font-label); letter-spacing: .12em; text-transform: uppercase; opacity: 1; }
+.ctile__title { font: 600 1.35rem/1.05 var(--font-heading); letter-spacing: 0; text-transform: none; }
+.ctile__go { color: var(--accent); font-size: .74rem; }
+.ctile__go::after { content: ' ↗'; }
+.has-motion .ctile:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+@media (max-width: 749px) { .ctile__title { font-size: 1.1rem; } .ctile__go { font-size: .66rem; } }
 
 /* ---------- Rounded frames for the inherited media sections ---------- */
 .mrow__media, .collage__media, .ctile, .ctile__media, .post__media, .promo-card__media, .duo__item, .ecard__link,
@@ -169,3 +188,26 @@
 /* ---------- Product page leftovers from the light backbone ---------- */
 .gallery__badge .badge--new { color: #0d0f10; }
 .variants__input:checked + .variants__pill.is-unavailable { background: #4a5054; border-color: #4a5054; color: var(--text); }
+
+/* Trust bar styles live here (after the strip rules above) so they win. */
+/* ---------- Trust bar: rounded cards / compact ---------- */
+.trust-strip--cards { border: 0; }
+.trust-strip--cards .trust-strip__list { gap: 12px; padding-block: 28px; }
+.trust-strip--cards .trust-strip__item { flex-direction: row; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); }
+.trust-strip--cards .trust-strip__item + .trust-strip__item { border-left: 1px solid var(--border); }
+.trust-strip--cards .trust-strip__title { font: 500 .92rem/1.3 var(--font-body); letter-spacing: 0; text-transform: none; }
+.trust-strip--inline .trust-strip__item { padding-block: 22px; }
+.trust-strip--inline .trust-strip__item + .trust-strip__item { border-left: 0; }
+.trust-strip--inline .trust-strip__icon .icon { width: 16px; height: 16px; }
+.trust-strip--inline .trust-strip__title { font: 500 .88rem/1.3 var(--font-label); letter-spacing: .04em; }
+@media (max-width: 749px) {
+  .trust-strip--cards .trust-strip__list { grid-template-columns: minmax(0, 1fr); }
+  .trust-strip--cards .trust-strip__item:nth-child(n) { border: 1px solid var(--border); }
+}
+
+/* ---------- Key specs (Canva "Made to perform"): carbon cards, volt figures ---------- */
+.vkeys { gap: 12px; border: 0; }
+.vkeys__item { padding: 22px 20px 26px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); }
+.vkeys__item + .vkeys__item { border-left: 1px solid var(--border); }
+.vkeys__value { color: var(--accent); font: 600 1.05rem/1.2 var(--font-heading); letter-spacing: 0; }
+.vkeys__label { color: var(--muted); font: 500 .8rem/1.3 var(--font-label); letter-spacing: .06em; text-transform: uppercase; }

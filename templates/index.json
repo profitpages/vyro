@@ -3,59 +3,53 @@
     "hero": {
       "type": "vyro-hero",
       "settings": {
-        "kicker": "Everyday tech",
-        "heading": "Brilliant tech. Everyday.",
-        "text": "Discover your next everyday essential.",
-        "button_label": "Shop now",
         "button_link": "/collections/all",
-        "link_label": "Explore collections",
-        "link": "/collections",
-        "image_fit": "cover",
-        "shadow": true
+        "button_2_link": "/collections"
       }
     },
     "trust": {
       "type": "trust-bar",
       "settings": {
         "show_icons": true,
-        "caps": false,
-        "full_width": true,
-        "color_scheme": "scheme-1"
+        "style": "strip",
+        "caps": true,
+        "full_width": false,
+        "color_scheme": "scheme-3"
       },
       "blocks": {
         "item_1": {
           "type": "item",
           "settings": {
-            "icon": "truck",
-            "title": "Fast, tracked shipping",
-            "text": "",
+            "icon": "award",
+            "title": "Performance-tested",
+            "text": "Made to meet the moment",
             "link": ""
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "icon": "shield-check",
-            "title": "Secure checkout",
-            "text": "",
+            "icon": "truck",
+            "title": "Fast shipping",
+            "text": "Less waiting. More moving.",
             "link": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "icon": "award",
-            "title": "Warranty support",
-            "text": "",
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "Changed your mind? No stress.",
             "link": ""
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "icon": "return",
-            "title": "Easy returns",
-            "text": "",
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay your way, safely.",
             "link": ""
           }
         }
@@ -68,49 +62,44 @@
       ]
     },
     "categories": {
-      "type": "category-rail",
+      "type": "collection-grid",
       "settings": {
-        "kicker": "Browse with ease",
-        "heading": "Shop by category",
-        "columns": 6,
-        "show_arrows": false,
-        "color_scheme": "scheme-2"
+        "kicker": "Find your edge / 02",
+        "heading": "Built for your every move.",
+        "text": "<p>Purpose-built pieces for the pursuit, the recovery, and everything in between.</p>",
+        "heading_align": "left",
+        "link_label": "",
+        "label_position": "overlay",
+        "tile_link_label": "Explore",
+        "ratio": "portrait",
+        "columns": 4,
+        "columns_mobile": "2",
+        "show_count": false,
+        "color_scheme": "scheme-1"
       },
       "blocks": {
         "collection_1": {
           "type": "collection",
           "settings": {
-            "title": "Headphones"
+            "title": "Men"
           }
         },
         "collection_2": {
           "type": "collection",
           "settings": {
-            "title": "Earbuds"
+            "title": "Women"
           }
         },
         "collection_3": {
           "type": "collection",
           "settings": {
-            "title": "Smartwatches"
+            "title": "Training gear"
           }
         },
         "collection_4": {
           "type": "collection",
           "settings": {
-            "title": "Speakers"
-          }
-        },
-        "collection_5": {
-          "type": "collection",
-          "settings": {
-            "title": "Accessories"
-          }
-        },
-        "collection_6": {
-          "type": "collection",
-          "settings": {
-            "title": "Smart home"
+            "title": "Recovery"
           }
         }
       },
@@ -118,228 +107,111 @@
         "collection_1",
         "collection_2",
         "collection_3",
-        "collection_4",
-        "collection_5",
-        "collection_6"
+        "collection_4"
       ]
     },
-    "best_sellers": {
+    "essentials": {
       "type": "featured-products",
       "settings": {
-        "kicker": "Popular right now",
-        "heading": "Best sellers",
-        "text": "",
+        "kicker": "The essentials / 03",
+        "heading": "Gear that goes further.",
         "heading_align": "left",
+        "text": "<p>Your next session starts here. Meet the pieces designed to keep up.</p>",
         "link_label": "",
-        "link": "/collections/all?sort_by=best-selling",
+        "link": "/collections/all",
         "limit": 4,
         "columns": 4,
         "layout": "grid",
         "card_style": "bordered",
         "image_ratio": "adapt",
-        "card_button": "link",
+        "card_button": "solid",
         "quick_add_position": "below",
-        "show_rating": false,
-        "show_excerpt": true,
-        "media_tone": "mist",
-        "color_scheme": "scheme-1"
+        "show_rating": true,
+        "show_excerpt": false,
+        "show_badges": false,
+        "media_tone": "card",
+        "color_scheme": "scheme-2"
       }
     },
-    "spotlight": {
-      "type": "image-with-text",
+    "banner": {
+      "type": "vyro-hero",
       "settings": {
-        "layout": "panel",
-        "image_side": "left",
-        "image_ratio": "fill",
-        "placeholder_art": "lamp",
         "min_height": 460,
-        "kicker": "Designed for deep work",
-        "kicker_plain": false,
-        "heading": "More sound. More focus.",
-        "text": "<p>Comfortable, considered design that helps your busy moments feel calmer.</p>",
-        "button_label": "Shop the range",
-        "button_link": "/collections/all",
-        "button_style": "link",
-        "color_scheme": "scheme-2",
-        "section_scheme": "scheme-2"
+        "overlay": 60,
+        "focal": "70% 50%",
+        "chip": "",
+        "kicker": "The work never stops / 04",
+        "heading": "No limits.\nJust progress.",
+        "text": "Engineered for the work between limits.",
+        "button_label": "Shop now",
+        "button_2_label": "",
+        "button_link": "/collections/all"
       }
     },
-    "lifestyle": {
-      "type": "multicolumn",
-      "settings": {
-        "kicker": "Made for the moments that matter",
-        "heading": "Shop by lifestyle",
-        "text": "",
-        "heading_align": "left",
-        "link_label": "",
-        "style": "image",
-        "image_ratio": "square",
-        "columns": 3,
-        "align": "left",
-        "mobile_swipe": true,
-        "button_label": "",
-        "color_scheme": "scheme-1"
-      },
-      "blocks": {
-        "column_1": {
-          "type": "column",
-          "settings": {
-            "title": "Work smarter",
-            "text": "<p>Simple tools for clearer calls and better focus.</p>",
-            "link_label": ""
-          }
-        },
-        "column_2": {
-          "type": "column",
-          "settings": {
-            "title": "Move freely",
-            "text": "<p>Everyday gear that keeps your pace.</p>",
-            "link_label": ""
-          }
-        },
-        "column_3": {
-          "type": "column",
-          "settings": {
-            "title": "Make home connected",
-            "text": "<p>Bring more ease to the rooms you use most.</p>",
-            "link_label": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_1",
-        "column_2",
-        "column_3"
-      ]
-    },
-    "new_arrivals": {
+    "best_sellers": {
       "type": "featured-products",
       "settings": {
-        "kicker": "Just in",
-        "heading": "New arrivals",
-        "text": "",
+        "kicker": "The front runners / 05",
+        "heading": "Best sellers.",
         "heading_align": "left",
-        "link_label": "View all →",
-        "link": "/collections/all?sort_by=created-descending",
-        "link_position": "header",
-        "limit": 4,
+        "text": "",
+        "link_label": "",
+        "link": "/collections/all?sort_by=best-selling",
+        "limit": 8,
         "columns": 4,
-        "layout": "grid",
-        "card_style": "boxed",
+        "layout": "carousel",
+        "card_style": "bordered",
         "image_ratio": "adapt",
         "card_button": "link",
-        "show_quick_add": false,
-        "show_rating": false,
+        "quick_add_position": "below",
+        "show_rating": true,
+        "show_badges": true,
         "show_excerpt": false,
-        "media_tone": "mist",
-        "color_scheme": "scheme-2"
+        "media_tone": "card",
+        "color_scheme": "scheme-1"
       }
     },
-    "compare": {
-      "type": "spec-compare",
-      "settings": {
-        "layout": "cols",
-        "kicker": "Find your fit",
-        "heading": "Compare your options",
-        "text": "<p>A quick side-by-side look at three everyday favourites.</p>",
-        "rows": "Battery life\nNoise cancellation\nConnectivity",
-        "show_price": true,
-        "color_scheme": "scheme-1"
-      },
-      "blocks": {
-        "product_1": {
-          "type": "product",
-          "settings": {}
-        },
-        "product_2": {
-          "type": "product",
-          "settings": {}
-        },
-        "product_3": {
-          "type": "product",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "product_1",
-        "product_2",
-        "product_3"
-      ]
-    },
-    "bundle": {
-      "type": "bundle-panel",
-      "settings": {
-        "kicker": "The everyday set",
-        "heading": "Better together.",
-        "text": "<p>Three favourites chosen to keep your day moving smoothly. Add the whole set in one tap.</p>",
-        "price_label": "Together:",
-        "mode": "add_all",
-        "button_label": "Shop the bundle",
-        "button_link": "/collections/all",
-        "color_scheme": "scheme-3",
-        "section_scheme": "scheme-1"
-      },
-      "blocks": {
-        "item_1": {
-          "type": "item",
-          "settings": {}
-        },
-        "item_2": {
-          "type": "item",
-          "settings": {}
-        },
-        "item_3": {
-          "type": "item",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "item_1",
-        "item_2",
-        "item_3"
-      ]
-    },
-    "why": {
+    "standard": {
       "type": "icon-columns",
       "settings": {
-        "style": "plain",
+        "style": "cards",
         "align": "left",
         "bordered": false,
-        "kicker": "A better way to choose",
-        "heading": "Why shop with us",
+        "kicker": "Our standard / 06",
+        "heading": "Every detail earns its place.",
         "color_scheme": "scheme-2"
       },
       "blocks": {
         "column_1": {
           "type": "column",
           "settings": {
-            "icon": "scan-search",
-            "title": "Thoughtful selection",
-            "text": "Useful technology with a considered place in everyday life."
+            "icon": "gauge",
+            "title": "Engineered performance",
+            "text": "Considered construction that moves with you when the pace picks up."
           }
         },
         "column_2": {
           "type": "column",
           "settings": {
-            "icon": "sun",
-            "title": "Everyday usefulness",
-            "text": "Designed around the routines that keep your day moving."
+            "icon": "wind",
+            "title": "Breathable materials",
+            "text": "Lightweight fabrics designed for airflow through every session."
           }
         },
         "column_3": {
           "type": "column",
           "settings": {
-            "icon": "list-check",
-            "title": "Clear product information",
-            "text": "Straightforward details to help you make a confident choice."
+            "icon": "shield-check",
+            "title": "Durable construction",
+            "text": "Hard-wearing details built to show up, day after day."
           }
         },
         "column_4": {
           "type": "column",
           "settings": {
-            "icon": "chat-heart",
-            "title": "Helpful support",
-            "text": "Real people ready to help before and after you buy."
+            "icon": "award",
+            "title": "Athlete-approved quality",
+            "text": "Designed around real movement and refined through real feedback."
           }
         }
       },
@@ -350,13 +222,152 @@
         "column_4"
       ]
     },
-    "stories": {
+    "spotlight": {
+      "type": "featured-product",
+      "settings": {
+        "kicker": "Product spotlight / 07",
+        "heading": "",
+        "show_description": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "settings": {
+        "kicker": "Run ready / Edit 01",
+        "heading": "The look. The moment.",
+        "text": "<p>Tap the markers to explore a training look made to move.</p>",
+        "show_list": true,
+        "show_spots": true,
+        "add_all": true,
+        "add_all_label": "Shop the look",
+        "add_all_total": true,
+        "frame": "soft",
+        "image_right": false,
+        "button_label": "",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "hotspot_1": {
+          "type": "hotspot",
+          "settings": {}
+        },
+        "hotspot_2": {
+          "type": "hotspot",
+          "settings": {}
+        },
+        "hotspot_3": {
+          "type": "hotspot",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "hotspot_1",
+        "hotspot_2",
+        "hotspot_3"
+      ]
+    },
+    "arrivals": {
+      "type": "collection-tabs",
+      "settings": {
+        "kicker": "Fresh energy / 09",
+        "heading": "New arrivals.",
+        "text": "The next evolution of your everyday kit.",
+        "layout": "bento",
+        "limit": 4,
+        "columns": 3,
+        "card_style": "bordered",
+        "link_label": "Shop all",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "label": "All"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "label": "Men"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "label": "Women"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "label": "Equipment"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4"
+      ]
+    },
+    "community": {
+      "type": "social-gallery",
+      "settings": {
+        "kicker": "The people who move / 10",
+        "heading": "This is your element.",
+        "text": "<p>Every athlete. Every starting line.</p>",
+        "heading_align": "left",
+        "layout": "mosaic",
+        "link_label": "Follow the movement",
+        "link_style": "button",
+        "columns": 6,
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6"
+      ]
+    },
+    "voices": {
       "type": "testimonials",
       "settings": {
-        "layout": "cards",
-        "kicker": "From our community",
-        "heading": "Customer stories",
-        "text": "",
+        "layout": "split",
+        "kicker": "Voices of the movement / 11",
+        "heading": "Proven in motion.",
+        "text": "<p>Honest words from customers who put the work in.</p>",
         "color_scheme": "scheme-1"
       },
       "disabled": true,
@@ -365,9 +376,9 @@
           "type": "testimonial",
           "settings": {
             "stars": 5,
-            "quote": "Paste a real customer review here: what they bought and how it fits their day.",
+            "quote": "Paste a real customer review here: what they bought and how it held up.",
             "author": "Customer name",
-            "detail": ""
+            "detail": "Verified buyer"
           }
         },
         "testimonial_2": {
@@ -376,37 +387,27 @@
             "stars": 5,
             "quote": "Add a second genuine review. One or two sentences reads best.",
             "author": "Customer name",
-            "detail": ""
-          }
-        },
-        "testimonial_3": {
-          "type": "testimonial",
-          "settings": {
-            "stars": 5,
-            "quote": "A third customer voice rounds out the row.",
-            "author": "Customer name",
-            "detail": ""
+            "detail": "Verified buyer"
           }
         }
       },
       "block_order": [
         "testimonial_1",
-        "testimonial_2",
-        "testimonial_3"
+        "testimonial_2"
       ]
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "layout": "center",
+        "layout": "split",
         "field_style": "box",
-        "kicker": "Stay in the loop",
-        "heading": "Good things. In your inbox.",
-        "text": "<p>New releases, useful ideas and occasional notes from us.</p>",
-        "placeholder": "Email address",
-        "button_label": "Sign up",
-        "consent": "We only use your email to send updates. Unsubscribe anytime.",
-        "color_scheme": "scheme-1"
+        "kicker": "The next chapter starts here / 12",
+        "heading": "Join the movement.",
+        "text": "<p>New drops, training inspiration, and more.</p>",
+        "placeholder": "Your email address",
+        "button_label": "Join now",
+        "consent": "",
+        "color_scheme": "scheme-2"
       }
     }
   },
@@ -414,14 +415,15 @@
     "hero",
     "trust",
     "categories",
+    "essentials",
+    "banner",
     "best_sellers",
+    "standard",
     "spotlight",
-    "lifestyle",
-    "new_arrivals",
-    "compare",
-    "bundle",
-    "why",
-    "stories",
+    "look",
+    "arrivals",
+    "community",
+    "voices",
     "newsletter"
   ]
 }

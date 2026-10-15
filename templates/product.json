@@ -4,410 +4,520 @@
       "type": "main-product",
       "settings": {
         "show_breadcrumb": true,
-        "sticky_bar": true,
-        "thumbs_position": "left",
+        "thumbs_position": "below",
         "lifestyle_first": false,
-        "show_badge": false,
-        "show_wishlist": false,
         "enable_zoom": true,
-        "zoom_hint": "",
-        "stage_chip": "",
+        "zoom_hint": "Zoom",
+        "stage_chip": "01 / Product view",
         "stage_caption": "",
         "show_float": false,
+        "show_badge": false,
+        "show_wishlist": false,
+        "sticky_bar": true,
         "color_scheme": "scheme-1"
       },
       "blocks": {
         "kicker_1": {
           "type": "kicker",
           "settings": {
-            "source": "collection",
-            "text": ""
+            "source": "type",
+            "text": "",
+            "show_save": false
           }
         },
         "title_2": {
           "type": "title",
+          "settings": {
+            "show_vendor": false
+          }
+        },
+        "rating_3": {
+          "type": "rating",
           "settings": {}
         },
-        "description_3": {
+        "description_4": {
           "type": "description",
           "settings": {
             "text": "",
-            "words": 30
+            "words": 25
           }
         },
-        "price_4": {
+        "price_5": {
           "type": "price",
           "settings": {
             "show_stock": false,
-            "show_rating": true
+            "show_rating": false
           }
         },
-        "divider_5": {
+        "divider_6": {
           "type": "divider",
           "settings": {}
         },
-        "variant_picker_6": {
+        "variant_picker_7": {
           "type": "variant_picker",
           "settings": {
             "label_prefix": "",
             "size_guide_option": "Size",
             "size_guide_label": "Size guide",
             "size_guide_title": "Size guide",
-            "size_guide_text": "<p>Not sure which option to choose? Check the specifications below or contact us and we'll help.</p>"
+            "size_guide_text": "<p>Between sizes? Choose the larger one, or contact us and we'll help you find your fit.</p>"
           }
         },
-        "buy_buttons_7": {
+        "buy_buttons_8": {
           "type": "buy_buttons",
           "settings": {
             "show_qty": true,
-            "inline_qty": false,
+            "inline_qty": true,
             "show_buy_now": true,
             "show_wishlist": false,
             "qty_note": ""
           }
         },
-        "inventory_8": {
+        "inventory_9": {
           "type": "inventory",
           "settings": {
             "show_in_stock": true,
             "in_stock_text": "",
             "threshold": 5
           }
-        },
-        "quantity_breaks": {
-          "type": "quantity_breaks",
-          "settings": {
-            "heading": "Buy more, save more"
-          }
-        },
-        "bundle": {
-          "type": "bundle",
-          "settings": {
-            "heading": "Pairs well with"
-          }
         }
       },
       "block_order": [
         "kicker_1",
         "title_2",
-        "description_3",
-        "price_4",
-        "divider_5",
-        "variant_picker_6",
-        "quantity_breaks",
-        "buy_buttons_7",
-        "bundle",
-        "inventory_8"
+        "rating_3",
+        "description_4",
+        "price_5",
+        "divider_6",
+        "variant_picker_7",
+        "buy_buttons_8",
+        "inventory_9"
       ]
     },
-    "features": {
-      "type": "feature-cards",
+    "trust": {
+      "type": "trust-bar",
       "settings": {
-        "style": "joined",
-        "kicker": "",
-        "heading": "",
-        "color_scheme": "scheme-2"
+        "show_icons": true,
+        "style": "cards",
+        "caps": false,
+        "full_width": false,
+        "color_scheme": "scheme-1"
       },
       "blocks": {
-        "feature_1": {
-          "type": "feature",
+        "item_1": {
+          "type": "item",
           "settings": {
-            "icon": "waves",
-            "title": "Adaptive sound",
-            "text": "Tuning that adapts to your moment with a simple tap."
+            "icon": "truck",
+            "title": "Tracked shipping",
+            "text": "",
+            "link": ""
           }
         },
-        "feature_2": {
-          "type": "feature",
+        "item_2": {
+          "type": "item",
           "settings": {
-            "icon": "feather",
-            "title": "All-day comfort",
-            "text": "Light, soft-touch materials designed for everyday wear."
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "",
+            "link": ""
           }
         },
-        "feature_3": {
-          "type": "feature",
+        "item_3": {
+          "type": "item",
           "settings": {
-            "icon": "mic",
-            "title": "Clear calls",
-            "text": "A voice-focused setup for calls wherever you are."
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "",
+            "link": ""
           }
         },
-        "feature_4": {
-          "type": "feature",
+        "item_4": {
+          "type": "item",
           "settings": {
-            "icon": "bluetooth",
-            "title": "Seamless pairing",
-            "text": "Quick, simple pairing across your everyday devices."
+            "icon": "gauge",
+            "title": "Performance tested",
+            "text": "",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4"
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
       ]
     },
     "story": {
       "type": "image-with-text",
       "settings": {
         "layout": "split",
-        "image_side": "right",
-        "use_product_image": true,
-        "image_ratio": "fill",
-        "placeholder_art": "room",
-        "min_height": 480,
-        "kicker": "The story",
-        "kicker_plain": true,
-        "heading": "More sound. More focus.",
-        "use_product_story": true,
-        "text": "<p>Made for the moments when you want your space to feel a little quieter and your soundtrack a little closer.</p>",
-        "button_label": "",
-        "button_style": "link",
-        "color_scheme": "scheme-1",
-        "section_scheme": "scheme-1"
-      }
-    },
-    "detail": {
-      "type": "image-with-text",
-      "settings": {
-        "layout": "split",
         "image_side": "left",
-        "use_product_image": true,
-        "image_ratio": "square",
-        "placeholder_art": "lamp",
-        "min_height": 480,
-        "kicker": "Every detail",
-        "kicker_plain": true,
-        "heading": "A closer connection to every detail.",
-        "text": "<p>From the first note to the final fade-out, everything is tuned to feel considered rather than complicated.</p>",
-        "button_label": "",
-        "button_style": "link",
-        "color_scheme": "scheme-2",
-        "section_scheme": "scheme-2"
-      }
-    },
-    "comfort": {
-      "type": "image-with-text",
-      "settings": {
-        "layout": "split",
-        "image_side": "right",
         "use_product_image": false,
         "image_ratio": "fill",
-        "placeholder_art": "sofa",
-        "min_height": 440,
-        "kicker": "Comfort & fit",
-        "kicker_plain": true,
-        "heading": "Easy to use. Easy to love.",
-        "text": "<p>Light-feeling materials and thoughtful details make it an easy companion for work sessions, walks and your evening reset.</p>",
-        "button_label": "",
+        "placeholder_art": "room",
+        "min_height": 520,
+        "kicker": "05 / The story",
+        "kicker_plain": false,
+        "heading": "Engineered for explosive movement.",
+        "use_product_story": true,
+        "text": "<p>A stable platform when you plant. Responsive propulsion when you push. All-session comfort for the last rep, the next set, and everything beyond.</p>",
+        "button_label": "Built to go beyond",
+        "button_link": "/collections/all",
         "button_style": "link",
         "color_scheme": "scheme-1",
         "section_scheme": "scheme-1"
       }
     },
-    "modes": {
-      "type": "mode-picker",
+    "anatomy": {
+      "type": "feature-hotspots",
       "settings": {
-        "kicker": "Made for your day",
-        "heading": "Choose the mood, then press play.",
-        "color_scheme": "scheme-3"
+        "ratio": "1.78",
+        "kicker": "06 / Product anatomy",
+        "heading": "Every detail has a purpose.",
+        "text": "",
+        "heading_align": "left",
+        "show_list": false,
+        "color_scheme": "scheme-1"
       },
       "blocks": {
-        "mode_1": {
-          "type": "mode",
+        "spot_1": {
+          "type": "spot",
           "settings": {
-            "icon": "focus",
-            "title": "Focus",
-            "text": "A steady setting for deep work and quiet routines."
+            "x": 46,
+            "y": 72,
+            "title": "Energy-return foam",
+            "text": "Responsive cushioning supports quick transitions and repeated impact."
           }
         },
-        "mode_2": {
-          "type": "mode",
+        "spot_2": {
+          "type": "spot",
           "settings": {
-            "icon": "plane",
-            "title": "Travel",
-            "text": "A balanced setting made for trains, terminals and movement."
+            "x": 62,
+            "y": 36,
+            "title": "Locked-in upper",
+            "text": "A secure, adaptive hold through lateral moves."
           }
         },
-        "mode_3": {
-          "type": "mode",
+        "spot_3": {
+          "type": "spot",
           "settings": {
-            "icon": "coffee",
-            "title": "Relax",
-            "text": "A softer setting for unwinding with podcasts or playlists."
+            "x": 84,
+            "y": 42,
+            "title": "Breathable mesh",
+            "text": "Airflow where the work heats up."
+          }
+        },
+        "spot_4": {
+          "type": "spot",
+          "settings": {
+            "x": 27,
+            "y": 82,
+            "title": "High-traction sole",
+            "text": "Grip built for mixed training surfaces."
           }
         }
       },
       "block_order": [
-        "mode_1",
-        "mode_2",
-        "mode_3"
+        "spot_1",
+        "spot_2",
+        "spot_3",
+        "spot_4"
       ]
     },
     "specs": {
-      "type": "spec-list",
+      "type": "key-specs",
       "settings": {
-        "kicker": "Technical details",
-        "heading": "Specifications",
-        "layout": "accordion",
-        "open_first": true,
-        "specs": "Battery life: Up to 30 hours\nConnectivity: Bluetooth 5.3\nCharging: USB-C fast charging\nWeight: 250 g\nCompatibility: iOS, Android and laptops\nDimensions: 18 × 16 × 8 cm",
-        "color_scheme": "scheme-1"
-      }
-    },
-    "in_box": {
-      "type": "in-the-box",
-      "settings": {
-        "use_product_image": true,
-        "image_side": "left",
-        "kicker": "What's included",
-        "heading": "In the box",
-        "items": "The product\nProtective travel case\nUSB-C charging cable\nQuick-start guide",
-        "color_scheme": "scheme-2"
-      }
-    },
-    "compare": {
-      "type": "spec-compare",
-      "settings": {
-        "layout": "rows",
-        "kicker": "Compare",
-        "heading": "Find your perfect match.",
+        "source": "specs",
+        "limit": 4,
+        "kicker": "07 / Product specifications",
+        "heading": "Made to perform.",
         "text": "",
-        "rows": "Battery life\nConnectivity\nWeight",
-        "show_price": true,
-        "include_current": true,
-        "model_label": "Model",
         "color_scheme": "scheme-1"
       },
       "blocks": {
-        "product_1": {
-          "type": "product",
+        "figure_1": {
+          "type": "figure",
+          "settings": {
+            "icon": "none",
+            "value": "8 mm",
+            "label": "Heel-to-toe drop"
+          }
+        },
+        "figure_2": {
+          "type": "figure",
+          "settings": {
+            "icon": "none",
+            "value": "312 g",
+            "label": "Approx. weight"
+          }
+        },
+        "figure_3": {
+          "type": "figure",
+          "settings": {
+            "icon": "none",
+            "value": "High",
+            "label": "Rebound response"
+          }
+        },
+        "figure_4": {
+          "type": "figure",
+          "settings": {
+            "icon": "none",
+            "value": "360°",
+            "label": "All-surface traction"
+          }
+        }
+      },
+      "block_order": [
+        "figure_1",
+        "figure_2",
+        "figure_3",
+        "figure_4"
+      ]
+    },
+    "materials": {
+      "type": "icon-columns",
+      "settings": {
+        "style": "cards",
+        "align": "left",
+        "bordered": false,
+        "kicker": "08 / Materials + technology",
+        "heading": "Intentionally engineered.",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "wind",
+            "title": "Engineered mesh",
+            "text": "Airflow where the work heats up."
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "zap",
+            "title": "Responsive foam",
+            "text": "Spring in every transition."
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Heel cage",
+            "text": "A secure feel through lateral moves."
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "move",
+            "title": "Rubber outsole",
+            "text": "Grip built for mixed training."
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "size": {
+      "type": "size-chart",
+      "settings": {
+        "kicker": "09 / Size + fit"
+      },
+      "disabled": true,
+      "blocks": {
+        "system_1": {
+          "type": "system",
+          "settings": {
+            "name": "US",
+            "sizes": "6, 7, 8, 9, 10, 11, 12, 13"
+          }
+        },
+        "system_2": {
+          "type": "system",
+          "settings": {
+            "name": "UK",
+            "sizes": "5, 6, 7, 8, 9, 10, 11, 12"
+          }
+        },
+        "system_3": {
+          "type": "system",
+          "settings": {
+            "name": "EU",
+            "sizes": "39, 40, 41, 42, 43, 44, 45, 46"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Foot length (cm)",
+            "values": "24, 25, 26, 27, 28, 29, 30, 31"
+          }
+        }
+      },
+      "block_order": [
+        "system_1",
+        "system_2",
+        "system_3",
+        "row_4"
+      ]
+    },
+    "details": {
+      "type": "product-details",
+      "settings": {
+        "kicker": "10 / The details",
+        "heading": "The full breakdown.",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "heading": "Description",
+            "source": "description",
+            "open": false
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "heading": "Materials",
+            "source": "materials",
+            "open": false
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "heading": "Care instructions",
+            "source": "care",
+            "open": false
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "heading": "Shipping & returns",
+            "source": "shipping",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
+    "look": {
+      "type": "shop-the-look",
+      "settings": {
+        "kicker": "11 / The uniform",
+        "heading": "Shop the complete look.",
+        "text": "",
+        "show_list": true,
+        "show_spots": false,
+        "add_all": true,
+        "add_all_label": "Shop the look — add all",
+        "add_all_total": false,
+        "frame": "soft",
+        "image_right": false,
+        "button_label": "",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "hotspot_1": {
+          "type": "hotspot",
           "settings": {}
         },
-        "product_2": {
-          "type": "product",
+        "hotspot_2": {
+          "type": "hotspot",
+          "settings": {}
+        },
+        "hotspot_3": {
+          "type": "hotspot",
           "settings": {}
         }
       },
       "block_order": [
-        "product_1",
-        "product_2"
+        "hotspot_1",
+        "hotspot_2",
+        "hotspot_3"
       ]
     },
     "reviews": {
       "type": "reviews",
       "settings": {
-        "kicker": "Customer reviews",
-        "heading": "What customers say.",
+        "kicker": "12 / Community tested",
+        "heading": "The verdict is in.",
         "write_label": "Write a review",
-        "color_scheme": "scheme-2"
-      }
-    },
-    "faq": {
-      "type": "faq",
-      "settings": {
-        "kicker": "FAQ",
-        "heading": "Questions, answered.",
-        "text": "",
-        "layout": "side",
-        "style": "plus",
-        "align": "left",
-        "schema_markup": true,
         "color_scheme": "scheme-1"
-      },
-      "blocks": {
-        "question_1": {
-          "type": "question",
-          "settings": {
-            "question": "When will my order ship?",
-            "answer": "<p>Orders are usually packed within 1–2 business days. You'll get a tracking link as soon as yours is on its way.</p>",
-            "open": false
-          }
-        },
-        "question_2": {
-          "type": "question",
-          "settings": {
-            "question": "Can I return it?",
-            "answer": "<p>Yes. If it isn't right for you, contact us within the return window in our returns policy and we'll guide you through it.</p>",
-            "open": false
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Is there a warranty?",
-            "answer": "<p>Every product is covered by the warranty described in our warranty policy. Get in touch and we'll help with any issue.</p>",
-            "open": false
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Which devices does it work with?",
-            "answer": "<p>See the specifications above for compatibility details, or contact us before you order.</p>",
-            "open": false
-          }
-        },
-        "question_5": {
-          "type": "question",
-          "settings": {
-            "question": "How do I charge it?",
-            "answer": "<p>Use the included cable. The quick-start guide in the box covers charging and first setup.</p>",
-            "open": false
-          }
-        }
-      },
-      "block_order": [
-        "question_1",
-        "question_2",
-        "question_3",
-        "question_4",
-        "question_5"
-      ]
+      }
     },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
         "intent": "related",
-        "kicker": "Related products",
-        "heading": "You may also like",
-        "limit": 3,
-        "columns": 3,
-        "layout": "grid",
-        "card_style": "boxed",
+        "kicker": "13 / Keep moving",
+        "heading": "You may also like.",
+        "limit": 8,
+        "columns": 4,
+        "layout": "carousel",
+        "card_style": "bordered",
         "image_ratio": "adapt",
-        "card_button": "link",
-        "show_quick_add": false,
+        "card_button": "outline",
+        "show_quick_add": true,
         "show_excerpt": false,
-        "media_tone": "none",
-        "color_scheme": "scheme-2"
+        "media_tone": "card",
+        "color_scheme": "scheme-1"
       }
     },
     "recent": {
       "type": "recently-viewed",
       "settings": {
-        "kicker": "",
-        "heading": "Recently viewed",
+        "kicker": "14 / Recently viewed",
+        "heading": "Keep your momentum.",
         "link_label": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "split",
+        "field_style": "box",
+        "kicker": "15 / Stay in the loop",
+        "heading": "Join the movement.",
+        "text": "<p>New drops, training stories, and the drive to go further.</p>",
+        "placeholder": "you@example.com",
+        "button_label": "Join",
+        "consent": "",
         "color_scheme": "scheme-1"
       }
     }
   },
   "order": [
     "main",
-    "features",
+    "trust",
     "story",
-    "detail",
-    "comfort",
-    "modes",
+    "anatomy",
     "specs",
-    "in_box",
-    "compare",
+    "materials",
+    "size",
+    "details",
+    "look",
     "reviews",
-    "faq",
     "recommendations",
-    "recent"
+    "recent",
+    "newsletter"
   ]
 }
