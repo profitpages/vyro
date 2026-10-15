@@ -7992,6 +7992,307 @@
           "name": "Välkomstfönster"
         }
       }
+    },
+    "community-wall": {
+      "name": "Communityvägg",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk",
+          "info": "Använder som standard din Instagram-länk i temainställningarna."
+        },
+        "color_scheme": {
+          "label": "Färgschema"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "handle": {
+              "label": "Handtagsbricka",
+              "info": "t.ex. @maya.moves"
+            },
+            "link": {
+              "label": "Länk till inlägg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Communityvägg"
+        }
+      }
+    },
+    "fit-chart": {
+      "name": "Storlekstabell",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk",
+          "info": "Lämna tomt för att öppna mättipsen nedan i en dialogruta."
+        },
+        "dialog_title": {
+          "label": "Rubrik för dialogruta"
+        },
+        "dialog_text": {
+          "label": "Text i dialogruta"
+        },
+        "header__8": {
+          "content": "Tabellkolumner"
+        },
+        "col_1": {
+          "label": "Kolumn 1"
+        },
+        "col_2": {
+          "label": "Kolumn 2"
+        },
+        "col_3": {
+          "label": "Kolumn 3"
+        },
+        "col_4": {
+          "label": "Kolumn 4"
+        },
+        "color_scheme": {
+          "label": "Färgschema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Rad",
+          "settings": {
+            "v1": {
+              "label": "Kolumn 1"
+            },
+            "v2": {
+              "label": "Kolumn 2"
+            },
+            "v3": {
+              "label": "Kolumn 3"
+            },
+            "v4": {
+              "label": "Kolumn 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Storlekstabell"
+        }
+      }
+    },
+    "movement-tabs": {
+      "name": "Rörelseflikar",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text (höger)"
+        },
+        "color_scheme": {
+          "label": "Färgschema"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Flik",
+          "settings": {
+            "tab": {
+              "label": "Fliknamn"
+            },
+            "collection": {
+              "label": "Kollektion"
+            },
+            "image": {
+              "label": "Bild",
+              "info": "Standard är samlingsbilden."
+            },
+            "label": {
+              "label": "Kortets överrad",
+              "info": "Använder flikens etikett som standard."
+            },
+            "heading": {
+              "label": "Rubrik"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Länktext"
+            },
+            "link": {
+              "label": "Anpassad länk"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Rörelseflikar"
+        }
+      }
+    },
+    "shop-the-look": {
+      "name": "Handla stilen",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "scene_height": {
+          "label": "Bildhöjd (dator)"
+        },
+        "show_list": {
+          "label": "Visa produktlista bredvid bilden"
+        },
+        "frame": {
+          "label": "Bildram",
+          "options__1": {
+            "label": "Mjuka hörn"
+          },
+          "options__2": {
+            "label": "Rundat hörn"
+          },
+          "options__3": {
+            "label": "Båge med platta"
+          }
+        },
+        "image_right": {
+          "label": "Bild till höger"
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        },
+        "color_scheme": {
+          "label": "Färgschema"
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Markör",
+          "settings": {
+            "product": {
+              "label": "Produkt"
+            },
+            "x": {
+              "label": "Position från vänster"
+            },
+            "y": {
+              "label": "Position uppifrån"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Handla stilen"
+        }
+      }
+    },
+    "size-guide": {
+      "name": "Storleksguide",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "col_1": {
+          "label": "Rubrik för kolumn 1"
+        },
+        "col_2": {
+          "label": "Rubrik för kolumn 2"
+        },
+        "col_3": {
+          "label": "Rubrik för kolumn 3"
+        },
+        "col_4": {
+          "label": "Rubrik för kolumn 4 (valfritt)"
+        },
+        "tips_heading": {
+          "label": "Rubrik för tips"
+        },
+        "tips": {
+          "label": "Tips"
+        },
+        "link_label": {
+          "label": "Länktext"
+        },
+        "link": {
+          "label": "Länk",
+          "info": "T.ex. en PDF som laddats upp under Innehåll › Filer."
+        },
+        "color_scheme": {
+          "label": "Färgschema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Storleksrad",
+          "settings": {
+            "size": {
+              "label": "Kolumn 1"
+            },
+            "value_2": {
+              "label": "Kolumn 2"
+            },
+            "value_3": {
+              "label": "Kolumn 3"
+            },
+            "value_4": {
+              "label": "Kolumn 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Storleksguide"
+        }
+      }
     }
   },
   "settings_schema": {

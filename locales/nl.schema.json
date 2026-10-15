@@ -7992,6 +7992,307 @@
           "name": "Welkomstpop-up"
         }
       }
+    },
+    "community-wall": {
+      "name": "Communitymuur",
+      "settings": {
+        "kicker": {
+          "label": "Boventitel"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink",
+          "info": "Standaard je Instagram-link uit de theme-instellingen."
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Afbeelding"
+            },
+            "handle": {
+              "label": "Gebruikersnaamlabel",
+              "info": "bijv. @maya.moves"
+            },
+            "link": {
+              "label": "Link naar bericht"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Communitymuur"
+        }
+      }
+    },
+    "fit-chart": {
+      "name": "Maattabel",
+      "settings": {
+        "kicker": {
+          "label": "Boventitel"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink",
+          "info": "Laat leeg om de meettips hieronder in een dialoogvenster te openen."
+        },
+        "dialog_title": {
+          "label": "Titel dialoogvenster"
+        },
+        "dialog_text": {
+          "label": "Tekst dialoogvenster"
+        },
+        "header__8": {
+          "content": "Kolommen tabel"
+        },
+        "col_1": {
+          "label": "Kolom 1"
+        },
+        "col_2": {
+          "label": "Kolom 2"
+        },
+        "col_3": {
+          "label": "Kolom 3"
+        },
+        "col_4": {
+          "label": "Kolom 4"
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Rij",
+          "settings": {
+            "v1": {
+              "label": "Kolom 1"
+            },
+            "v2": {
+              "label": "Kolom 2"
+            },
+            "v3": {
+              "label": "Kolom 3"
+            },
+            "v4": {
+              "label": "Kolom 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Maattabel"
+        }
+      }
+    },
+    "movement-tabs": {
+      "name": "Bewegingstabbladen",
+      "settings": {
+        "kicker": {
+          "label": "Boventitel"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst (rechts)"
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tabblad",
+          "settings": {
+            "tab": {
+              "label": "Tabbladlabel"
+            },
+            "collection": {
+              "label": "Collectie"
+            },
+            "image": {
+              "label": "Afbeelding",
+              "info": "Standaard wordt de collectieafbeelding gebruikt."
+            },
+            "label": {
+              "label": "Kaartlabel",
+              "info": "Standaard de tabnaam."
+            },
+            "heading": {
+              "label": "Kop"
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "link_label": {
+              "label": "Linktekst"
+            },
+            "link": {
+              "label": "Aangepaste link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Bewegingstabbladen"
+        }
+      }
+    },
+    "shop-the-look": {
+      "name": "Shop de look",
+      "settings": {
+        "image": {
+          "label": "Afbeelding"
+        },
+        "scene_height": {
+          "label": "Afbeeldingshoogte (desktop)"
+        },
+        "show_list": {
+          "label": "Productlijst naast afbeelding tonen"
+        },
+        "frame": {
+          "label": "Afbeeldingskader",
+          "options__1": {
+            "label": "Afgeronde hoeken"
+          },
+          "options__2": {
+            "label": "Afgeronde hoek"
+          },
+          "options__3": {
+            "label": "Boog met vlak"
+          }
+        },
+        "image_right": {
+          "label": "Afbeelding rechts"
+        },
+        "kicker": {
+          "label": "Introductie"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knoptekst"
+        },
+        "button_link": {
+          "label": "Knoplink"
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Hotspot",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "x": {
+              "label": "Positie vanaf links"
+            },
+            "y": {
+              "label": "Positie vanaf boven"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Shop de look"
+        }
+      }
+    },
+    "size-guide": {
+      "name": "Maattabel",
+      "settings": {
+        "kicker": {
+          "label": "Boventitel"
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "col_1": {
+          "label": "Kop kolom 1"
+        },
+        "col_2": {
+          "label": "Kop kolom 2"
+        },
+        "col_3": {
+          "label": "Kop kolom 3"
+        },
+        "col_4": {
+          "label": "Kop kolom 4 (optioneel)"
+        },
+        "tips_heading": {
+          "label": "Kop tips"
+        },
+        "tips": {
+          "label": "Tips"
+        },
+        "link_label": {
+          "label": "Linktekst"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Bijv. een pdf die je hebt geüpload naar Content › Bestanden."
+        },
+        "color_scheme": {
+          "label": "Kleurenschema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Maatrij",
+          "settings": {
+            "size": {
+              "label": "Kolom 1"
+            },
+            "value_2": {
+              "label": "Kolom 2"
+            },
+            "value_3": {
+              "label": "Kolom 3"
+            },
+            "value_4": {
+              "label": "Kolom 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Maattabel"
+        }
+      }
     }
   },
   "settings_schema": {

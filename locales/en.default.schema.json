@@ -8141,8 +8141,43 @@
             "caption": {
               "label": "Caption",
               "info": "A short line under the photo."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "handle": {
+              "label": "Handle chip",
+              "info": "e.g. @maya.moves"
+            },
+            "link": {
+              "label": "Link to post"
             }
-          }
+          },
+          "name": "Photo"
+        }
+      },
+      "name": "Community wall",
+      "settings": {
+        "kicker": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Defaults to your Instagram link in theme settings."
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Community wall"
         }
       }
     },
@@ -8218,6 +8253,70 @@
         },
         "add_all_total": {
           "label": "Show the total on the button"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "scene_height": {
+          "label": "Image height (desktop)"
+        },
+        "show_list": {
+          "label": "Show product list beside the image"
+        },
+        "frame": {
+          "label": "Image frame",
+          "options__1": {
+            "label": "Soft corners"
+          },
+          "options__2": {
+            "label": "Curved corner"
+          },
+          "options__3": {
+            "label": "Arch with slab"
+          }
+        },
+        "image_right": {
+          "label": "Image on the right"
+        },
+        "kicker": {
+          "label": "Kicker"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "name": "Shop the look",
+      "blocks": {
+        "hotspot": {
+          "name": "Hotspot",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "x": {
+              "label": "Position from left"
+            },
+            "y": {
+              "label": "Position from top"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Shop the look"
         }
       }
     },
@@ -8279,6 +8378,196 @@
       "presets": {
         "presets__1": {
           "name": "Size chart"
+        }
+      }
+    },
+    "fit-chart": {
+      "name": "Fit chart",
+      "settings": {
+        "kicker": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Leave blank to open the measuring tips below in a dialog."
+        },
+        "dialog_title": {
+          "label": "Dialog title"
+        },
+        "dialog_text": {
+          "label": "Dialog text"
+        },
+        "header__8": {
+          "content": "Table columns"
+        },
+        "col_1": {
+          "label": "Column 1"
+        },
+        "col_2": {
+          "label": "Column 2"
+        },
+        "col_3": {
+          "label": "Column 3"
+        },
+        "col_4": {
+          "label": "Column 4"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "v1": {
+              "label": "Column 1"
+            },
+            "v2": {
+              "label": "Column 2"
+            },
+            "v3": {
+              "label": "Column 3"
+            },
+            "v4": {
+              "label": "Column 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Fit chart"
+        }
+      }
+    },
+    "movement-tabs": {
+      "name": "Movement tabs",
+      "settings": {
+        "kicker": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text (right)"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "tab": {
+              "label": "Tab label"
+            },
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "label": "Image",
+              "info": "Defaults to the collection image."
+            },
+            "label": {
+              "label": "Card eyebrow",
+              "info": "Defaults to the tab label."
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Custom link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Movement tabs"
+        }
+      }
+    },
+    "size-guide": {
+      "name": "Size guide",
+      "settings": {
+        "kicker": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "col_1": {
+          "label": "Column 1 heading"
+        },
+        "col_2": {
+          "label": "Column 2 heading"
+        },
+        "col_3": {
+          "label": "Column 3 heading"
+        },
+        "col_4": {
+          "label": "Column 4 heading (optional)"
+        },
+        "tips_heading": {
+          "label": "Tips heading"
+        },
+        "tips": {
+          "label": "Tips"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "link": {
+          "label": "Link",
+          "info": "E.g. a PDF uploaded in Content › Files."
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Size row",
+          "settings": {
+            "size": {
+              "label": "Column 1"
+            },
+            "value_2": {
+              "label": "Column 2"
+            },
+            "value_3": {
+              "label": "Column 3"
+            },
+            "value_4": {
+              "label": "Column 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Size guide"
         }
       }
     }

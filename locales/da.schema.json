@@ -7992,6 +7992,307 @@
           "name": "Velkomstpop op"
         }
       }
+    },
+    "community-wall": {
+      "name": "Fællesskabsvæg",
+      "settings": {
+        "kicker": {
+          "label": "Overlinje"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "button_label": {
+          "label": "Knaptekst"
+        },
+        "button_link": {
+          "label": "Knaplink",
+          "info": "Bruger som standard dit Instagram-link i temaindstillingerne."
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Billede"
+            },
+            "handle": {
+              "label": "Brugeretiket",
+              "info": "f.eks. @maya.moves"
+            },
+            "link": {
+              "label": "Link til opslag"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Fællesskabsvæg"
+        }
+      }
+    },
+    "fit-chart": {
+      "name": "Størrelsesskema",
+      "settings": {
+        "kicker": {
+          "label": "Overlinje"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knaptekst"
+        },
+        "button_link": {
+          "label": "Knaplink",
+          "info": "Lad feltet være tomt for at åbne måletipsene nedenfor i en dialog."
+        },
+        "dialog_title": {
+          "label": "Dialogoverskrift"
+        },
+        "dialog_text": {
+          "label": "Dialogtekst"
+        },
+        "header__8": {
+          "content": "Tabelkolonner"
+        },
+        "col_1": {
+          "label": "Kolonne 1"
+        },
+        "col_2": {
+          "label": "Kolonne 2"
+        },
+        "col_3": {
+          "label": "Kolonne 3"
+        },
+        "col_4": {
+          "label": "Kolonne 4"
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Række",
+          "settings": {
+            "v1": {
+              "label": "Kolonne 1"
+            },
+            "v2": {
+              "label": "Kolonne 2"
+            },
+            "v3": {
+              "label": "Kolonne 3"
+            },
+            "v4": {
+              "label": "Kolonne 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Størrelsesskema"
+        }
+      }
+    },
+    "movement-tabs": {
+      "name": "Bevægelsesfaner",
+      "settings": {
+        "kicker": {
+          "label": "Overlinje"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "text": {
+          "label": "Tekst (højre)"
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Fane",
+          "settings": {
+            "tab": {
+              "label": "Faneetiket"
+            },
+            "collection": {
+              "label": "Kollektion"
+            },
+            "image": {
+              "label": "Billede",
+              "info": "Bruger som standard kollektionsbilledet."
+            },
+            "label": {
+              "label": "Kort overtekst",
+              "info": "Bruger som standard fanens navn."
+            },
+            "heading": {
+              "label": "Overskrift"
+            },
+            "text": {
+              "label": "Tekst"
+            },
+            "link_label": {
+              "label": "Linktekst"
+            },
+            "link": {
+              "label": "Tilpasset link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Bevægelsesfaner"
+        }
+      }
+    },
+    "shop-the-look": {
+      "name": "Shop looket",
+      "settings": {
+        "image": {
+          "label": "Billede"
+        },
+        "scene_height": {
+          "label": "Billedhøjde (computer)"
+        },
+        "show_list": {
+          "label": "Vis produktliste ved siden af billedet"
+        },
+        "frame": {
+          "label": "Billedramme",
+          "options__1": {
+            "label": "Bløde hjørner"
+          },
+          "options__2": {
+            "label": "Afrundet hjørne"
+          },
+          "options__3": {
+            "label": "Bue med plade"
+          }
+        },
+        "image_right": {
+          "label": "Billede til højre"
+        },
+        "kicker": {
+          "label": "Indledning"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "button_label": {
+          "label": "Knaptekst"
+        },
+        "button_link": {
+          "label": "Knaplink"
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Interaktivt punkt",
+          "settings": {
+            "product": {
+              "label": "Produkt"
+            },
+            "x": {
+              "label": "Placering fra venstre"
+            },
+            "y": {
+              "label": "Placering fra toppen"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Shop looket"
+        }
+      }
+    },
+    "size-guide": {
+      "name": "Størrelsesguide",
+      "settings": {
+        "kicker": {
+          "label": "Overlinje"
+        },
+        "heading": {
+          "label": "Overskrift"
+        },
+        "text": {
+          "label": "Tekst"
+        },
+        "col_1": {
+          "label": "Overskrift til kolonne 1"
+        },
+        "col_2": {
+          "label": "Overskrift til kolonne 2"
+        },
+        "col_3": {
+          "label": "Overskrift til kolonne 3"
+        },
+        "col_4": {
+          "label": "Overskrift til kolonne 4 (valgfri)"
+        },
+        "tips_heading": {
+          "label": "Overskrift til tips"
+        },
+        "tips": {
+          "label": "Tips"
+        },
+        "link_label": {
+          "label": "Linktekst"
+        },
+        "link": {
+          "label": "Link",
+          "info": "F.eks. en PDF, der er uploadet under Indhold › Filer."
+        },
+        "color_scheme": {
+          "label": "Farveskema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Størrelsesrække",
+          "settings": {
+            "size": {
+              "label": "Kolonne 1"
+            },
+            "value_2": {
+              "label": "Kolonne 2"
+            },
+            "value_3": {
+              "label": "Kolonne 3"
+            },
+            "value_4": {
+              "label": "Kolonne 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Størrelsesguide"
+        }
+      }
     }
   },
   "settings_schema": {

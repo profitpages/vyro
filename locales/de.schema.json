@@ -7992,6 +7992,307 @@
           "name": "Willkommens-Popup"
         }
       }
+    },
+    "community-wall": {
+      "name": "Community-Pinnwand",
+      "settings": {
+        "kicker": {
+          "label": "Dachzeile"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link",
+          "info": "Standardmäßig wird dein Instagram-Link aus den Theme-Einstellungen verwendet."
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "handle": {
+              "label": "Handle-Chip",
+              "info": "z. B. @maya.moves"
+            },
+            "link": {
+              "label": "Link zum Beitrag"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Community-Pinnwand"
+        }
+      }
+    },
+    "fit-chart": {
+      "name": "Größentabelle",
+      "settings": {
+        "kicker": {
+          "label": "Dachzeile"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link",
+          "info": "Leer lassen, um die folgenden Maßtipps in einem Dialog zu öffnen."
+        },
+        "dialog_title": {
+          "label": "Dialogtitel"
+        },
+        "dialog_text": {
+          "label": "Dialogtext"
+        },
+        "header__8": {
+          "content": "Tabellenspalten"
+        },
+        "col_1": {
+          "label": "Spalte 1"
+        },
+        "col_2": {
+          "label": "Spalte 2"
+        },
+        "col_3": {
+          "label": "Spalte 3"
+        },
+        "col_4": {
+          "label": "Spalte 4"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Zeile",
+          "settings": {
+            "v1": {
+              "label": "Spalte 1"
+            },
+            "v2": {
+              "label": "Spalte 2"
+            },
+            "v3": {
+              "label": "Spalte 3"
+            },
+            "v4": {
+              "label": "Spalte 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Größentabelle"
+        }
+      }
+    },
+    "movement-tabs": {
+      "name": "Bewegungs-Tabs",
+      "settings": {
+        "kicker": {
+          "label": "Dachzeile"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text (rechts)"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "tab": {
+              "label": "Tab-Beschriftung"
+            },
+            "collection": {
+              "label": "Kollektion"
+            },
+            "image": {
+              "label": "Bild",
+              "info": "Standardmäßig wird das Kollektionsbild verwendet."
+            },
+            "label": {
+              "label": "Kartenzeile",
+              "info": "Standardmäßig wird die Tab-Bezeichnung verwendet."
+            },
+            "heading": {
+              "label": "Überschrift"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Linktext"
+            },
+            "link": {
+              "label": "Benutzerdefinierter Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Bewegungs-Tabs"
+        }
+      }
+    },
+    "shop-the-look": {
+      "name": "Look shoppen",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "scene_height": {
+          "label": "Bildhöhe (Desktop)"
+        },
+        "show_list": {
+          "label": "Produktliste neben dem Bild anzeigen"
+        },
+        "frame": {
+          "label": "Bildrahmen",
+          "options__1": {
+            "label": "Abgerundete Ecken"
+          },
+          "options__2": {
+            "label": "Abgerundete Ecke"
+          },
+          "options__3": {
+            "label": "Bogen mit Fläche"
+          }
+        },
+        "image_right": {
+          "label": "Bild rechts"
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link"
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Hotspot",
+          "settings": {
+            "product": {
+              "label": "Produkt"
+            },
+            "x": {
+              "label": "Position von links"
+            },
+            "y": {
+              "label": "Position von oben"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Look shoppen"
+        }
+      }
+    },
+    "size-guide": {
+      "name": "Größentabelle",
+      "settings": {
+        "kicker": {
+          "label": "Dachzeile"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "col_1": {
+          "label": "Überschrift für Spalte 1"
+        },
+        "col_2": {
+          "label": "Überschrift für Spalte 2"
+        },
+        "col_3": {
+          "label": "Überschrift für Spalte 3"
+        },
+        "col_4": {
+          "label": "Überschrift für Spalte 4 (optional)"
+        },
+        "tips_heading": {
+          "label": "Überschrift für Tipps"
+        },
+        "tips": {
+          "label": "Tipps"
+        },
+        "link_label": {
+          "label": "Linktext"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Z. B. ein PDF, das unter Inhalt › Dateien hochgeladen wurde."
+        },
+        "color_scheme": {
+          "label": "Farbschema"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Größentabelle",
+          "settings": {
+            "size": {
+              "label": "Spalte 1"
+            },
+            "value_2": {
+              "label": "Spalte 2"
+            },
+            "value_3": {
+              "label": "Spalte 3"
+            },
+            "value_4": {
+              "label": "Spalte 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Größentabelle"
+        }
+      }
     }
   },
   "settings_schema": {

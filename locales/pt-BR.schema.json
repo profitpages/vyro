@@ -7992,6 +7992,307 @@
           "name": "Janela de boas-vindas"
         }
       }
+    },
+    "community-wall": {
+      "name": "Mural da comunidade",
+      "settings": {
+        "kicker": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "button_label": {
+          "label": "Texto do botão"
+        },
+        "button_link": {
+          "label": "Link do botão",
+          "info": "Por padrão, usa o link do Instagram nas configurações do tema."
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Imagem"
+            },
+            "handle": {
+              "label": "Etiqueta do identificador",
+              "info": "Por exemplo, @maya.moves"
+            },
+            "link": {
+              "label": "Link da publicação"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Mural da comunidade"
+        }
+      }
+    },
+    "fit-chart": {
+      "name": "Tabela de caimento",
+      "settings": {
+        "kicker": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "button_label": {
+          "label": "Texto do botão"
+        },
+        "button_link": {
+          "label": "Link do botão",
+          "info": "Deixe em branco para abrir as dicas de medidas abaixo em uma janela de diálogo."
+        },
+        "dialog_title": {
+          "label": "Título da janela"
+        },
+        "dialog_text": {
+          "label": "Texto da janela"
+        },
+        "header__8": {
+          "content": "Colunas da tabela"
+        },
+        "col_1": {
+          "label": "Coluna 1"
+        },
+        "col_2": {
+          "label": "Coluna 2"
+        },
+        "col_3": {
+          "label": "Coluna 3"
+        },
+        "col_4": {
+          "label": "Coluna 4"
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Linha",
+          "settings": {
+            "v1": {
+              "label": "Coluna 1"
+            },
+            "v2": {
+              "label": "Coluna 2"
+            },
+            "v3": {
+              "label": "Coluna 3"
+            },
+            "v4": {
+              "label": "Coluna 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Tabela de caimento"
+        }
+      }
+    },
+    "movement-tabs": {
+      "name": "Abas de movimento",
+      "settings": {
+        "kicker": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto (à direita)"
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Guia",
+          "settings": {
+            "tab": {
+              "label": "Nome da guia"
+            },
+            "collection": {
+              "label": "Coleção"
+            },
+            "image": {
+              "label": "Imagem",
+              "info": "Usa a imagem da coleção por padrão."
+            },
+            "label": {
+              "label": "Antetítulo do cartão",
+              "info": "Usa o rótulo da aba como padrão."
+            },
+            "heading": {
+              "label": "Título"
+            },
+            "text": {
+              "label": "Texto"
+            },
+            "link_label": {
+              "label": "Texto do link"
+            },
+            "link": {
+              "label": "Link personalizado"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Abas de movimento"
+        }
+      }
+    },
+    "shop-the-look": {
+      "name": "Compre o visual",
+      "settings": {
+        "image": {
+          "label": "Imagem"
+        },
+        "scene_height": {
+          "label": "Altura da imagem (desktop)"
+        },
+        "show_list": {
+          "label": "Mostrar lista de produtos ao lado da imagem"
+        },
+        "frame": {
+          "label": "Moldura da imagem",
+          "options__1": {
+            "label": "Cantos suaves"
+          },
+          "options__2": {
+            "label": "Canto curvo"
+          },
+          "options__3": {
+            "label": "Arco com placa"
+          }
+        },
+        "image_right": {
+          "label": "Imagem à direita"
+        },
+        "kicker": {
+          "label": "Chamada"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "button_label": {
+          "label": "Texto do botão"
+        },
+        "button_link": {
+          "label": "Link do botão"
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Ponto interativo",
+          "settings": {
+            "product": {
+              "label": "Produto"
+            },
+            "x": {
+              "label": "Posição a partir da esquerda"
+            },
+            "y": {
+              "label": "Posição a partir do topo"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Compre o visual"
+        }
+      }
+    },
+    "size-guide": {
+      "name": "Guia de tamanhos",
+      "settings": {
+        "kicker": {
+          "label": "Antetítulo"
+        },
+        "heading": {
+          "label": "Título"
+        },
+        "text": {
+          "label": "Texto"
+        },
+        "col_1": {
+          "label": "Título da coluna 1"
+        },
+        "col_2": {
+          "label": "Título da coluna 2"
+        },
+        "col_3": {
+          "label": "Título da coluna 3"
+        },
+        "col_4": {
+          "label": "Título da coluna 4 (opcional)"
+        },
+        "tips_heading": {
+          "label": "Título das dicas"
+        },
+        "tips": {
+          "label": "Dicas"
+        },
+        "link_label": {
+          "label": "Texto do link"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Ex.: um PDF enviado em Conteúdo › Arquivos."
+        },
+        "color_scheme": {
+          "label": "Esquema de cores"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Linha de tamanhos",
+          "settings": {
+            "size": {
+              "label": "Coluna 1"
+            },
+            "value_2": {
+              "label": "Coluna 2"
+            },
+            "value_3": {
+              "label": "Coluna 3"
+            },
+            "value_4": {
+              "label": "Coluna 4"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Guia de tamanhos"
+        }
+      }
     }
   },
   "settings_schema": {
