@@ -1,0 +1,30 @@
+{%- comment -%}
+  One selectable card in the Bundle builder: photo, title, price, and a size select when the product has options.
+  Usage: {% render 'bundle-item', product: p, attrs: block.shopify_attributes, uid: section.id %}
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<li class="bundle__item{% unless product.available %} is-sold{% endunless %}" {{ attrs }}>
+  <input class="visually-hidden bundle__check" type="checkbox" id="bundle-{{ uid }}-{{ product.id }}" data-bundle-check data-title="{{ product.title | escape }}" {% unless product.available %}disabled{% endunless %}>
+  <label class="bundle__card" for="bundle-{{ uid }}-{{ product.id }}">
+    <span class="bundle__media">
+      {%- if product.featured_media -%}
+        {{ product.featured_media.preview_image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 375, 500', sizes: '(min-width: 990px) 16vw, 45vw', alt: '', class: 'bundle__img' }}
+      {%- else -%}
+        <span class="art-fallback bundle__img">{%- render 'cosmetic-art', name: 'bottom' -%}</span>
+      {%- endif -%}
+      <span class="bundle__tick" aria-hidden="true">{% render 'icon', name: 'check', size: 14 %}</span>
+    </span>
+    <span class="bundle__name">{{ product.title | escape }}</span>
+    <span class="bundle__price" data-bundle-price>{{ v.price | money }}</span>
+    {%- unless product.available -%}<span class="bundle__sold">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+  </label>
+  {%- if product.has_only_default_variant -%}
+    <input type="hidden" data-bundle-variant value="{{ v.id }}" data-price="{{ v.price }}" data-compare="{{ v.compare_at_price | default: v.price }}">
+  {%- else -%}
+    <select class="select bundle__variant" data-bundle-variant aria-label="{{ product.title | escape }}">
+      {%- for variant in product.variants -%}
+        <option value="{{ variant.id }}" data-price="{{ variant.price }}" {% unless variant.available %}disabled{% endunless %}{% if variant.id == v.id %} selected{% endif %}>{{ variant.title | escape }}</option>
+      {%- endfor -%}
+    </select>
+  {%- endif -%}
+</li>

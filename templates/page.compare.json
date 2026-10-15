@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": true,
+        "kicker": "Compare"
+      }
+    },
+    "compare": {
+      "type": "spec-compare",
+      "settings": {
+        "layout": "cols",
+        "kicker": "",
+        "heading": "Side by side",
+        "text": "<p>Pick up to four products in the theme editor; their real prices and specs fill the table.</p>",
+        "rows": "Battery life\nConnectivity\nCharging\nWeight\nCompatibility\nDimensions",
+        "show_price": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "help": {
+      "type": "cta-card",
+      "settings": {
+        "style": "filled",
+        "kicker": "Still deciding?",
+        "heading": "We're happy to help.",
+        "text": "<p>Tell us how you'll use it and we'll point you to the right product.</p>",
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "color_scheme": "scheme-3",
+        "section_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "compare",
+    "help"
+  ]
+}

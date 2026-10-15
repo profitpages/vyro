@@ -1,0 +1,137 @@
+{%- comment -%} Collection mosaic — one large feature tile beside four smaller collection tiles (2 × 2). {%- endcomment -%}
+{{ 'section-more.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign arts = 'room,sofa,lamp,table,vase' | split: ','
+-%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: 'center' -%}
+    <ul class="mosaic{% if s.large_right %} mosaic--right{% endif %}" role="list">
+      {%- for block in section.blocks limit: 5 -%}
+        {%- assign b = block.settings -%}
+        {%- assign i = forloop.index0 -%}
+        <li class="mosaic__item{% if forloop.first %} mosaic__item--large{% endif %}" {{ block.shopify_attributes }}>
+          {%- render 'collection-tile', collection: b.collection, image: b.image, title: b.title, url: b.link, link_label: s.link_label, art: arts[i], show_count: s.show_count, ratio: 1, sizes: '(min-width: 990px) 33vw, 50vw' -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collection-mosaic.name",
+  "class": "section-collection-mosaic",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.collection-mosaic.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection-mosaic.settings.heading.label",
+      "default": "Shop the collections"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.collection-mosaic.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.collection-mosaic.settings.link_label.label",
+      "default": "Explore →"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.collection-mosaic.settings.show_count.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "large_right",
+      "label": "t:sections.collection-mosaic.settings.large_right.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collection-mosaic.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.collection-mosaic.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-mosaic.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection-mosaic.blocks.collection.settings.image.label",
+          "info": "t:sections.collection-mosaic.blocks.collection.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.collection-mosaic.blocks.collection.settings.title.label",
+          "info": "t:sections.collection-mosaic.blocks.collection.settings.title.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.collection-mosaic.blocks.collection.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection-mosaic.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "title": "New arrivals"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Best sellers"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Bundles"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

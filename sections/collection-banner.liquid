@@ -1,0 +1,146 @@
+{%- comment -%}
+  Collection banner — Canva collection "Audio, made for everyday.": breadcrumb, then a full-width mist band split in
+  two: blue eyebrow, the collection's title, its description and one darker supporting line on the left; the
+  collection photo filling the right half. Falls back to the first product's photo, then to placeholder art.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign title = s.heading
+  assign desc = s.text
+  assign img = s.image
+  if collection
+    assign title = collection.title
+    if collection.description != blank and s.use_description
+      assign desc = collection.description | strip_html | truncatewords: 34 | prepend: '<p>' | append: '</p>'
+    endif
+    if img == blank
+      assign img = collection.image | default: collection.products.first.featured_media.preview_image
+    endif
+  endif
+-%}
+<section class="vcban color-{{ s.section_scheme }}">
+  {%- if s.show_breadcrumb -%}
+    <div class="page-width vcban__crumbs">{%- render 'breadcrumb' -%}</div>
+  {%- endif -%}
+  <div class="vcban__band color-{{ s.color_scheme }}" style="--vcban-h: {{ s.height }}px;">
+    <div class="vcban__grid">
+      <div class="vcban__copy" data-reveal>
+        {%- if s.kicker != blank -%}<p class="kicker vcban__kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        <h1 class="vcban__title">{{ title | escape }}</h1>
+        {%- if desc != blank -%}<div class="vcban__text rte">{{ desc }}</div>{%- endif -%}
+        {%- if s.note != blank -%}<p class="vcban__note">{{ s.note | escape }}</p>{%- endif -%}
+        {%- if s.button_label != blank -%}<div class="vcban__actions">{%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}</div>{%- endif -%}
+      </div>
+      <div class="vcban__media vcban__media--{{ s.image_fit }}">
+        {%- render 'responsive-image', image: img, max: 1600, sizes: '(min-width: 990px) 50vw, 100vw', class: 'vcban__img', eager: true, art: 'collection', tone: 'light' -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collection-banner.name",
+  "class": "section-collection-banner",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.collection-banner.settings.image.label",
+      "info": "t:sections.collection-banner.settings.image.info"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "t:sections.collection-banner.settings.image_fit.label",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:sections.collection-banner.settings.image_fit.options__1.label"
+        },
+        {
+          "value": "contain",
+          "label": "t:sections.collection-banner.settings.image_fit.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:sections.collection-banner.settings.height.label",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "t:sections.collection-banner.settings.show_breadcrumb.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_description",
+      "label": "t:sections.collection-banner.settings.use_description.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.collection-banner.settings.kicker.label",
+      "default": "Shop the range"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection-banner.settings.heading.label",
+      "default": "Made for everyday.",
+      "info": "t:sections.collection-banner.settings.heading.info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.collection-banner.settings.text.label",
+      "default": "<p>Thoughtful design, easy comfort and a little more room for the moments that matter.</p>"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:sections.collection-banner.settings.note.label",
+      "default": "Designed for every part of your day."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.collection-banner.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.collection-banner.settings.button_link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.collection-banner.settings.color_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_scheme",
+      "label": "t:sections.collection-banner.settings.section_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection-banner.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

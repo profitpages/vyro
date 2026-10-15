@@ -1,0 +1,23 @@
+{%- comment -%}
+  One product in "Frequently bought together". Usage: {% render 'fbt-item', product: p, variant: v, index: 1, current: false %}
+{%- endcomment -%}
+{%- assign v = variant | default: product.selected_or_first_available_variant -%}
+<li class="fbt__item{% if current %} fbt__item--current{% endif %}" data-fbt-item>
+  <a class="fbt__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '(min-width: 990px) 200px, 40vw', alt: '', class: 'fbt__img' }}
+    {%- else -%}
+      <span class="art-fallback fbt__img">{%- render 'cosmetic-art', name: 'dress' -%}</span>
+    {%- endif -%}
+  </a>
+  <label class="fbt__check{% unless v.available %} is-disabled{% endunless %}">
+    <input type="checkbox" value="{{ v.id }}" data-price="{{ v.price }}" data-compare="{{ v.compare_at_price | default: v.price }}" data-fbt-check{% if v.available %} checked{% else %} disabled{% endif %}>
+    <span class="check__box" aria-hidden="true">{% render 'icon', name: 'check', size: 12 %}</span>
+    <span class="fbt__info">
+      <span class="fbt__label">{%- if current -%}{{ 'sections.fbt_this_item' | t }}{%- else -%}{{ product.title | escape }}{%- endif -%}</span>
+      {%- if current -%}<span class="fbt__sub">{{ product.title | escape }}{% unless product.has_only_default_variant %} · {{ v.title | escape }}{% endunless %}</span>{%- endif -%}
+      <span class="fbt__price">{%- render 'price', product: product, variant: v -%}</span>
+      {%- unless v.available -%}<span class="fbt__sub">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+    </span>
+  </label>
+</li>

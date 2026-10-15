@@ -1,0 +1,88 @@
+{%- comment -%}
+  Brand story — Canva home "Made for your real life, beautifully.": a centred statement with a round portrait
+  between two hairlines, an italic signature and a link.
+{%- endcomment -%}
+{{ 'section-signature.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <div class="story" data-reveal>
+      {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2 story__title">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="story__text rte">{{ s.text }}</div>{%- endif -%}
+      <div class="story__rule">
+        <span aria-hidden="true"></span>
+        <div class="story__portrait">
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 400 | image_tag: loading: 'lazy', width: 170, height: 170, alt: s.image.alt | default: '' }}
+          {%- else -%}
+            <div class="art-fallback">{%- render 'cosmetic-art', name: 'story' -%}</div>
+          {%- endif -%}
+        </div>
+        <span aria-hidden="true"></span>
+      </div>
+      {%- if s.signature != blank -%}<p class="story__signature">{{ s.signature | escape }}</p>{%- endif -%}
+      {%- if s.link_label != blank -%}<a class="link-underline" href="{{ s.link | default: routes.root_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brand-story.name",
+  "class": "section-brand-story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.brand-story.settings.kicker.label",
+      "default": "Our point of view"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.brand-story.settings.heading.label",
+      "default": "Made for your real life, beautifully."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.brand-story.settings.text.label",
+      "default": "<p>We choose products that earn their place in everyday life: thoughtfully designed, clearly explained and built to last.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.brand-story.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "t:sections.brand-story.settings.signature.label",
+      "default": "The team"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.brand-story.settings.link_label.label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.brand-story.settings.link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.brand-story.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brand-story.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

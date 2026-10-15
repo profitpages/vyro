@@ -1,0 +1,139 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner",
+      "settings": {
+        "kicker": "Shop the range",
+        "heading": "Made for everyday.",
+        "use_description": true,
+        "show_breadcrumb": true,
+        "text": "<p>Thoughtful design, easy comfort and a little more room for the moments that matter.</p>",
+        "note": "Designed for every part of your day.",
+        "button_label": "",
+        "height": 560,
+        "image_fit": "cover",
+        "color_scheme": "scheme-2",
+        "section_scheme": "scheme-1"
+      }
+    },
+    "categories": {
+      "type": "category-bar",
+      "settings": {
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "All products"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Headphones"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Earbuds"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Speakers"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "label": "Accessories"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ]
+    },
+    "grid": {
+      "type": "main-collection",
+      "settings": {
+        "heading": "Everyday essentials",
+        "filter_layout": "drawer",
+        "columns": 4,
+        "columns_mobile": "2",
+        "card_style": "plain",
+        "image_ratio": "adapt",
+        "quick_add_position": "below",
+        "card_button": "solid",
+        "details_link": true,
+        "show_excerpt": true,
+        "media_tone": "mist",
+        "per_page": 12,
+        "load_more": true,
+        "show_density": false,
+        "open_filters": 2,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "inset",
+        "image_side": "right",
+        "image_ratio": "fill",
+        "placeholder_art": "room",
+        "min_height": 560,
+        "kicker": "Listening, your way",
+        "kicker_plain": false,
+        "heading": "Find your everyday favourite.",
+        "text": "<p>From the first moment of the morning to a quiet hour at night, make room for tech that feels like yours.</p>",
+        "button_label": "Explore the range",
+        "button_link": "/collections/all",
+        "button_style": "link",
+        "color_scheme": "scheme-3",
+        "section_scheme": "scheme-2"
+      }
+    },
+    "cta": {
+      "type": "cta-card",
+      "settings": {
+        "style": "outline",
+        "kicker": "Make it yours",
+        "heading": "Not sure which one fits?",
+        "text": "<p>See the key details side by side and find the right match for your everyday.</p>",
+        "button_label": "Compare products",
+        "button_link": "/pages/compare",
+        "section_scheme": "scheme-1"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "split",
+        "field_style": "box",
+        "kicker": "Stay in the loop",
+        "heading": "A little more, now and then.",
+        "text": "<p>Get product notes, everyday inspiration and thoughtful offers in your inbox.</p>",
+        "placeholder": "Email address",
+        "button_label": "Sign up",
+        "consent": "By signing up you agree to receive our updates. Unsubscribe anytime.",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "categories",
+    "grid",
+    "story",
+    "cta",
+    "newsletter"
+  ]
+}

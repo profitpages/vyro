@@ -1,0 +1,199 @@
+{%- comment -%}
+  Bundle panel — Canva home "Better together.": a rounded tint panel with the set's story on the left and a loose
+  collage of up to three product photos on the right. Pick the products and the panel shows their real combined
+  price and adds all of them to the cart in one tap (items[] on /cart/add, so it works without JavaScript too).
+  The theme never invents a bundle discount: the optional note is merchant text, and the cart shows the real price.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign total = 0
+  assign ready = 0
+  for block in section.blocks
+    assign p = block.settings.product
+    if p != blank and p.available
+      assign total = total | plus: p.selected_or_first_available_variant.price
+      assign ready = ready | plus: 1
+    endif
+  endfor
+  assign form_id = 'bundle-' | append: section.id
+-%}
+<section class="section color-{{ s.section_scheme }}">
+  <div class="page-width">
+    <div class="vbundle color-{{ s.color_scheme }}" data-reveal>
+      <div class="vbundle__copy">
+        {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="vbundle__text rte">{{ s.text }}</div>{%- endif -%}
+        {%- if ready > 0 -%}
+          <p class="vbundle__price">
+            <span>{{ s.price_label | escape }}</span>
+            <strong>{{ total | money }}</strong>
+          </p>
+        {%- endif -%}
+        {%- if s.note != blank -%}<p class="vbundle__note">{{ s.note | escape }}</p>{%- endif -%}
+        <div class="vbundle__actions">
+          {%- if s.mode == 'add_all' and ready > 1 -%}
+            <form id="{{ form_id }}" action="{{ routes.cart_add_url }}" method="post" class="vbundle__form" data-product-form>
+              {%- assign n = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- assign p = block.settings.product -%}
+                {%- if p != blank and p.available -%}
+                  <input type="hidden" name="items[{{ n }}][id]" value="{{ p.selected_or_first_available_variant.id }}">
+                  <input type="hidden" name="items[{{ n }}][quantity]" value="1">
+                  {%- assign n = n | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <button class="btn btn--solid" type="submit" name="add"><span>{%- if s.button_label != blank -%}{{ s.button_label | escape }}{%- else -%}{{ 'products.add_to_cart' | t }}{%- endif -%}</span></button>
+              <p class="vbundle__error" role="alert" data-form-error hidden></p>
+            </form>
+          {%- elsif s.button_label != blank -%}
+            {%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}
+          {%- endif -%}
+          {%- if s.link_label != blank -%}<a class="vlink" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+        </div>
+      </div>
+      <ul class="vbundle__collage vbundle__collage--{{ section.blocks.size }}" role="list">
+        {%- for block in section.blocks limit: 3 -%}
+          {%- liquid
+            assign b = block.settings
+            assign img = b.image | default: b.product.featured_media.preview_image
+            assign arts = 'product,jar,gift' | split: ','
+          -%}
+          <li class="vbundle__item" {{ block.shopify_attributes }}>
+            {%- if b.product != blank -%}<a href="{{ b.product.url }}" class="vbundle__link" aria-label="{{ b.product.title | escape }}">{%- endif -%}
+            {%- render 'responsive-image', image: img, max: 700, sizes: '(min-width: 990px) 16vw, 30vw', class: 'vbundle__img', art: arts[forloop.index0], tone: 'light' -%}
+            {%- if b.product != blank -%}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bundle-panel.name",
+  "class": "section-bundle-panel",
+  "tag": "div",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.bundle-panel.settings.kicker.label",
+      "default": "The everyday set"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.bundle-panel.settings.heading.label",
+      "default": "Better together."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.bundle-panel.settings.text.label",
+      "default": "<p>Three favourites chosen to work as one. Add the whole set in a single tap.</p>"
+    },
+    {
+      "type": "text",
+      "id": "price_label",
+      "label": "t:sections.bundle-panel.settings.price_label.label",
+      "default": "Together:",
+      "info": "t:sections.bundle-panel.settings.price_label.info"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:sections.bundle-panel.settings.note.label",
+      "info": "t:sections.bundle-panel.settings.note.info"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "t:sections.bundle-panel.settings.mode.label",
+      "default": "add_all",
+      "options": [
+        {
+          "value": "add_all",
+          "label": "t:sections.bundle-panel.settings.mode.options__1.label"
+        },
+        {
+          "value": "link",
+          "label": "t:sections.bundle-panel.settings.mode.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.bundle-panel.settings.button_label.label",
+      "default": "Add the set to cart"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.bundle-panel.settings.button_link.label",
+      "info": "t:sections.bundle-panel.settings.button_link.info"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.bundle-panel.settings.link_label.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.bundle-panel.settings.link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.bundle-panel.settings.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_scheme",
+      "label": "t:sections.bundle-panel.settings.section_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.bundle-panel.blocks.item.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.bundle-panel.blocks.item.settings.product.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.bundle-panel.blocks.item.settings.image.label",
+          "info": "t:sections.bundle-panel.blocks.item.settings.image.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.bundle-panel.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

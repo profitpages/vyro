@@ -1,0 +1,397 @@
+{%- comment -%}
+  Product grid / carousel. Source: a collection OR a hand-picked product list.
+  Covers Best-loved essentials, Bestsellers rail, New arrivals, Trending.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection.products
+  assign source_count = s.collection.products_count
+  if s.products.size > 0
+    assign source = s.products
+    assign source_count = s.products.size
+  elsif s.collection == blank
+    assign source = collections.all.products
+    assign source_count = collections.all.products_count
+  endif
+  assign view_link = s.link | default: s.collection.url | default: routes.all_products_collection_url
+  assign is_rail = false
+  if s.layout == 'carousel'
+    assign is_rail = true
+  endif
+-%}
+<section class="section color-{{ s.color_scheme }}{% if s.panel %} section--panel-wrap{% endif %}" style="--cols: {{ s.columns }}; --cols-m: {{ s.columns_mobile }};">
+  <div class="page-width">
+    <div class="{% if s.panel %}panel{% endif %}">
+      {%- liquid
+        assign head_link = s.link_label
+        if s.link_position == 'bottom'
+          assign head_link = ''
+        endif
+      -%}
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, link_label: head_link, link: view_link, arrows: is_rail, align: s.heading_align -%}
+      <rail-slider class="{% if is_rail %}rail{% else %}grid-wrap{% endif %}">
+        <ul class="{% if is_rail %}rail__track{% else %}product-grid{% endif %}" role="list" data-rail-track>
+          {%- if source_count > 0 -%}
+            {%- for product in source limit: s.limit -%}
+              {%- assign lazy = true -%}
+              {%- if section.index <= 2 and forloop.index <= 4 -%}{%- assign lazy = false -%}{%- endif -%}
+              <li class="product-grid__item">
+                {%- render 'product-card',
+                  product: product,
+                  style: s.card_style,
+                  ratio: s.image_ratio,
+                  button: s.card_button,
+                  quick_add_position: s.quick_add_position,
+                  show_vendor: s.show_vendor,
+                  show_rating: s.show_rating,
+                  show_badges: s.show_badges,
+                  show_quick_add: s.show_quick_add,
+                  show_secondary: s.show_secondary,
+                  show_excerpt: s.show_excerpt,
+                  media_tone: s.media_tone,
+                  lazy: lazy,
+                  section_id: section.id
+                -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              <li class="product-grid__item">{%- render 'product-card', product: blank, style: s.card_style, ratio: s.image_ratio -%}</li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </rail-slider>
+      {%- if s.link_position == 'bottom' and s.link_label != blank -%}<div class="section-link"><a class="link-underline" href="{{ view_link }}">{{ s.link_label | escape | replace: ' →', '&nbsp;→' }}</a></div>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured-products.name",
+  "class": "section-featured-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.featured-products.settings.kicker.label",
+      "default": "Cult favourites"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.featured-products.settings.heading_align.label",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.featured-products.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.featured-products.settings.heading_align.options__2.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured-products.settings.heading.label",
+      "default": "Our point of view"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.featured-products.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.featured-products.settings.link_label.label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.featured-products.settings.link.label",
+      "info": "t:sections.featured-products.settings.link.info"
+    },
+    {
+      "type": "select",
+      "id": "link_position",
+      "label": "t:sections.featured-products.settings.link_position.label",
+      "options": [
+        {
+          "value": "header",
+          "label": "t:sections.featured-products.settings.link_position.options__1.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.featured-products.settings.link_position.options__2.label"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-products.settings.header__8.content"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured-products.settings.collection.label"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "t:sections.featured-products.settings.products.label",
+      "limit": 12,
+      "info": "t:sections.featured-products.settings.products.info"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.featured-products.settings.limit.label",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-products.settings.header__12.content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured-products.settings.layout.label",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.featured-products.settings.layout.options__1.label"
+        },
+        {
+          "value": "carousel",
+          "label": "t:sections.featured-products.settings.layout.options__2.label"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.featured-products.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.featured-products.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.featured-products.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.featured-products.settings.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "panel",
+      "label": "t:sections.featured-products.settings.panel.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.featured-products.settings.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-products.settings.header__18.content"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:sections.featured-products.settings.card_style.label",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "t:sections.featured-products.settings.card_style.options__1.label"
+        },
+        {
+          "value": "bordered",
+          "label": "t:sections.featured-products.settings.card_style.options__2.label"
+        },
+        {
+          "value": "plain",
+          "label": "t:sections.featured-products.settings.card_style.options__3.label"
+        }
+      ],
+      "default": "boxed"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.featured-products.settings.image_ratio.label",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.featured-products.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait34",
+          "label": "t:sections.featured-products.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.featured-products.settings.image_ratio.options__3.label"
+        },
+        {
+          "value": "jewel",
+          "label": "t:sections.featured-products.settings.image_ratio.options__4.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.featured-products.settings.image_ratio.options__5.label"
+        },
+        {
+          "value": "tall",
+          "label": "t:sections.featured-products.settings.image_ratio.options__6.label"
+        }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "select",
+      "id": "card_button",
+      "label": "t:sections.featured-products.settings.card_button.label",
+      "options": [
+        {
+          "value": "outline",
+          "label": "t:sections.featured-products.settings.card_button.options__1.label"
+        },
+        {
+          "value": "solid",
+          "label": "t:sections.featured-products.settings.card_button.options__2.label"
+        },
+        {
+          "value": "link",
+          "label": "t:sections.featured-products.settings.card_button.options__3.label"
+        }
+      ],
+      "default": "outline"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:sections.featured-products.settings.show_excerpt.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "media_tone",
+      "label": "t:sections.featured-products.settings.media_tone.label",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:sections.featured-products.settings.media_tone.options__1.label"
+        },
+        {
+          "value": "mist",
+          "label": "t:sections.featured-products.settings.media_tone.options__2.label"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.featured-products.settings.media_tone.options__3.label"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.featured-products.settings.media_tone.options__4.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "quick_add_position",
+      "label": "t:sections.featured-products.settings.quick_add_position.label",
+      "options": [
+        {
+          "value": "below",
+          "label": "t:sections.featured-products.settings.quick_add_position.options__1.label"
+        },
+        {
+          "value": "overlay",
+          "label": "t:sections.featured-products.settings.quick_add_position.options__2.label"
+        }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.featured-products.settings.show_vendor.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "t:sections.featured-products.settings.show_rating.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "t:sections.featured-products.settings.show_badges.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "t:sections.featured-products.settings.show_quick_add.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary",
+      "label": "t:sections.featured-products.settings.show_secondary.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured-products.presets.presets__1.name"
+    },
+    {
+      "name": "t:sections.featured-products.presets.presets__2.name",
+      "settings": {
+        "kicker": "A little something lovely",
+        "heading": "Gift sets & limited editions",
+        "link_label": "",
+        "limit": 3,
+        "card_style": "bordered",
+        "color_scheme": "scheme-2"
+      }
+    },
+    {
+      "name": "t:sections.featured-products.presets.presets__3.name",
+      "settings": {
+        "kicker": "Cult favourites",
+        "heading": "Bestsellers, on repeat.",
+        "link_label": "",
+        "layout": "carousel",
+        "limit": 8
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,97 @@
+{%- comment -%}
+  Variant picker (Canva product page): colour options as round swatches with the chosen colour named on the right of
+  the "COLOUR" label; other options (size…) as equal square boxes under "SELECT SIZE" with the size-guide link on the right.
+  Swatch colours come from Shopify's swatch data when set, otherwise from Theme settings › Colour swatches
+  ("Name: #hex" lines), otherwise from the variant's own photo, otherwise from the colour name itself as a CSS colour (black, navy, ivory…;
+  an unknown name falls back to a neutral grey in the stylesheet).
+  Usage: {% render 'variant-picker', product: product, form_id: 'x', uid: section.id, label_prefix: 'Select',
+            guide_id: 'SizeGuide-x', guide_option: 'Size', guide_label: 'Size guide', has_guide: html %}
+{%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  {%- liquid
+    assign swatch_lines = settings.swatch_map | newline_to_br | split: '<br />'
+  -%}
+  <variant-picker class="variants" data-variant-picker data-form="{{ form_id }}">
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign opt_down = option.name | downcase
+        assign is_colour = false
+        if settings.swatch_enable
+          if opt_down contains 'colo' or opt_down contains 'shade'
+            assign is_colour = true
+          endif
+        endif
+        for value in option.values
+          if value.swatch.color or value.swatch.image
+            assign is_colour = true
+          endif
+        endfor
+        assign show_guide = false
+        if has_guide != blank and guide_option != blank and is_colour == false
+          assign guide_down = guide_option | downcase
+          if opt_down contains guide_down
+            assign show_guide = true
+          endif
+        endif
+      -%}
+      <fieldset class="variants__group{% if is_colour %} variants__group--colour{% else %} variants__group--boxes{% endif %}">
+        <legend class="variants__legend">
+          <span class="variants__name">{% if label_prefix != blank and is_colour == false %}{{ label_prefix | escape }} {% endif %}{{ option.name | escape }}</span>
+          {%- if is_colour -%}
+            <span class="variants__selected" data-selected-value>{{ option.selected_value | escape }}</span>
+          {%- else -%}
+            <span class="visually-hidden" data-selected-value>{{ option.selected_value | escape }}</span>
+            {%- if show_guide -%}<button class="variants__guide" type="button" data-dialog-open="{{ guide_id }}" aria-haspopup="dialog">{{ guide_label | escape }}</button>{%- endif -%}
+          {%- endif -%}
+        </legend>
+        <div class="variants__list{% if is_colour %} variants__list--swatch{% else %} variants__list--boxes{% endif %}" style="--n: {{ option.values.size | at_most: 5 }};">
+          {%- for value in option.values -%}
+            {%- liquid
+              assign input_id = uid | append: '-' | append: option.position | append: '-' | append: forloop.index
+              assign sw = ''
+              assign sw_img = nil
+              if is_colour
+                if value.swatch.color
+                  assign sw = value.swatch.color
+                else
+                  assign vdown = value | downcase | strip
+                  for line in swatch_lines
+                    assign pair = line | split: ':'
+                    assign pname = pair[0] | downcase | strip
+                    if pname == vdown and pair.size > 1
+                      assign sw = pair[1] | strip
+                      break
+                    endif
+                  endfor
+                  if sw == '' and value.variant.featured_media
+                    assign sw_img = value.variant.featured_media.preview_image
+                  endif
+                  if sw == ''
+                    assign sw = vdown | remove: ' ' | remove: '-'
+                  endif
+                endif
+              endif
+            -%}
+            <input class="visually-hidden variants__input" type="radio" id="{{ input_id }}" name="{{ option.name | escape }}-{{ uid }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}>
+            <label class="variants__pill{% unless value.available %} is-unavailable{% endunless %}{% if is_colour %} variants__pill--swatch{% endif %}" for="{{ input_id }}"{% if is_colour %} title="{{ value | escape }}"{% endif %}>
+              {%- if is_colour -%}
+                {%- if value.swatch.image -%}
+                  <span class="swatch swatch--image" style="background: url({{ value.swatch.image | image_url: width: 80 }}) center / cover;" aria-hidden="true"></span>
+                {%- elsif sw_img -%}
+                  <span class="swatch swatch--image swatch--photo" style="background: url({{ sw_img | image_url: width: 120 }}) center / cover;" aria-hidden="true"></span>
+                {%- else -%}
+                  <span class="swatch swatch--colour" style="--swatch: {{ sw }};" aria-hidden="true"></span>
+                {%- endif -%}
+                <span class="visually-hidden">{{ value | escape }}</span>
+              {%- else -%}
+                <span class="variants__value">{{ value | escape }}</span>
+              {%- endif -%}
+              {%- unless value.available -%}<span class="visually-hidden"> — {{ 'products.unavailable' | t }}</span>{%- endunless -%}
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  </variant-picker>
+{%- endunless -%}

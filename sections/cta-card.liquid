@@ -1,0 +1,94 @@
+{%- comment -%}
+  CTA card — Canva collection "Not sure which sound fits?": a hairline-bordered rounded card with eyebrow, heading
+  and one line on the left and a blue pill on the right (stacked on phones). Pick a filled panel instead of the
+  outline for a stronger band.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.section_scheme }}">
+  <div class="page-width">
+    <div class="vcta vcta--{{ s.style }}{% if s.style == 'filled' %} color-{{ s.color_scheme }}{% endif %}" data-reveal>
+      <div class="vcta__copy">
+        {%- if s.kicker != blank -%}<p class="kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="vcta__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="vcta__text rte">{{ s.text }}</div>{%- endif -%}
+      </div>
+      {%- if s.button_label != blank -%}
+        <div class="vcta__actions">{%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.cta-card.name",
+  "class": "section-cta-card",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.cta-card.settings.style.label",
+      "default": "outline",
+      "options": [
+        {
+          "value": "outline",
+          "label": "t:sections.cta-card.settings.style.options__1.label"
+        },
+        {
+          "value": "filled",
+          "label": "t:sections.cta-card.settings.style.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.cta-card.settings.kicker.label",
+      "default": "Make it yours"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.cta-card.settings.heading.label",
+      "default": "Not sure which one fits?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.cta-card.settings.text.label",
+      "default": "<p>See the key details side by side and find the right match for your everyday.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.cta-card.settings.button_label.label",
+      "default": "Compare products"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cta-card.settings.button_link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.cta-card.settings.color_scheme.label",
+      "default": "scheme-3",
+      "info": "t:sections.cta-card.settings.color_scheme.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_scheme",
+      "label": "t:sections.cta-card.settings.section_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cta-card.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

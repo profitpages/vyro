@@ -1,0 +1,169 @@
+{%- comment -%}
+  Build your setup (Vyro addition) — up to six products as tickable cards; the running total updates as items are
+  ticked and one button adds everything ticked to the cart. Ticked boxes are the real form fields (items[n][id]),
+  so it works without JavaScript too. Prices are the live Shopify prices; the theme never invents a discount.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign total = 0
+  for block in section.blocks
+    assign p = block.settings.product
+    if p != blank and p.available and block.settings.preselect
+      assign total = total | plus: p.selected_or_first_available_variant.price
+    endif
+  endfor
+-%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: 'left' -%}
+    <setup-builder class="vsetup">
+      <form action="{{ routes.cart_add_url }}" method="post" class="vsetup__form" data-product-form data-setup-form>
+        <ul class="vsetup__grid" role="list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign b = block.settings
+              assign p = b.product
+              assign v = p.selected_or_first_available_variant
+              assign cid = 'Setup-' | append: block.id
+            -%}
+            <li class="vsetup__item" {{ block.shopify_attributes }}>
+              {%- if p != blank and p.available -%}
+                <input class="vsetup__check visually-hidden" type="checkbox" id="{{ cid }}" name="items[{{ forloop.index0 }}][id]" value="{{ v.id }}" data-setup-price="{{ v.price }}"{% if b.preselect %} checked{% endif %}>
+              {%- endif -%}
+              <label class="vsetup__card{% if p == blank or p.available == false %} is-disabled{% endif %}" {% if p != blank and p.available %}for="{{ cid }}"{% endif %}>
+                <span class="vsetup__tick" aria-hidden="true">{%- render 'icon', name: 'check', size: 14 -%}</span>
+                <span class="vsetup__media">
+                  {%- assign img = b.image | default: p.featured_media.preview_image -%}
+                  {%- render 'responsive-image', image: img, max: 600, sizes: '(min-width: 990px) 16vw, 40vw', class: 'vsetup__img', art: 'image', tone: 'light' -%}
+                </span>
+                <span class="vsetup__name">{%- if p != blank -%}{{ p.title | escape }}{%- else -%}{{ 'products.placeholder_title' | t }}{%- endif -%}</span>
+                <span class="vsetup__price">
+                  {%- if p != blank -%}
+                    {%- if p.available -%}{{ v.price | money }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                  {%- else -%}—{%- endif -%}
+                </span>
+                {%- if b.note != blank -%}<span class="vsetup__note">{{ b.note | escape }}</span>{%- endif -%}
+              </label>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="vsetup__bar">
+          <p class="vsetup__total">
+            <span>{{ s.total_label | escape }}</span>
+            <strong data-setup-total data-money-format="{{ shop.money_format | escape }}">{{ total | money }}</strong>
+          </p>
+          {%- if s.note != blank -%}<p class="vsetup__offer">{{ s.note | escape }}</p>{%- endif -%}
+          <button class="btn btn--solid" type="submit" name="add" data-setup-add>{{ s.button_label | escape }}</button>
+          <p class="vsetup__error" role="alert" data-form-error hidden></p>
+        </div>
+      </form>
+    </setup-builder>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.setup-builder.name",
+  "class": "section-setup-builder",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.setup-builder.settings.kicker.label",
+      "default": "Make it yours"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.setup-builder.settings.heading.label",
+      "default": "Build your setup."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.setup-builder.settings.text.label",
+      "default": "<p>Tick what you need and add it all in one go.</p>"
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "t:sections.setup-builder.settings.total_label.label",
+      "default": "Your setup:"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:sections.setup-builder.settings.note.label",
+      "info": "t:sections.setup-builder.settings.note.info"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.setup-builder.settings.button_label.label",
+      "default": "Add selected to cart"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.setup-builder.settings.color_scheme.label",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.setup-builder.blocks.item.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.setup-builder.blocks.item.settings.product.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.setup-builder.blocks.item.settings.image.label",
+          "info": "t:sections.setup-builder.blocks.item.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.setup-builder.blocks.item.settings.note.label",
+          "info": "t:sections.setup-builder.blocks.item.settings.note.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "preselect",
+          "label": "t:sections.setup-builder.blocks.item.settings.preselect.label",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.setup-builder.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item",
+          "settings": {
+            "preselect": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

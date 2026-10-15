@@ -1,0 +1,9 @@
+{%- comment -%} One "Us vs others" cell: true/yes → tick, false/no → dash, anything else as text. {%- endcomment -%}
+{%- assign vd = value | append: '' | strip | downcase -%}
+{%- if vd == 'true' or vd == 'yes' -%}
+  <span class="vvs__yes">{%- render 'icon', name: 'check', size: 16 -%}<span class="visually-hidden">{{ 'sections.yes' | t }}</span></span>
+{%- elsif vd == 'false' or vd == 'no' -%}
+  <span class="vvs__no">—<span class="visually-hidden">{{ 'sections.no' | t }}</span></span>
+{%- else -%}
+  {{ value | escape }}
+{%- endif -%}

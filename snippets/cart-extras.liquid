@@ -1,0 +1,27 @@
+{%- comment -%}
+  Order note and gift option, shared by the cart drawer and cart page. Gift details are saved as cart attributes
+  ("Gift" and "Gift message"), which appear on the order in Shopify admin.
+  Usage: {% render 'cart-extras', prefix: 'Drawer' %}
+{%- endcomment -%}
+{%- if settings.cart_gift -%}
+  {%- assign is_gift = false -%}
+  {%- if cart.attributes['Gift'] == 'Yes' -%}{%- assign is_gift = true -%}{%- endif -%}
+  <div class="cart-gift" data-cart-gift>
+    <label class="check cart-gift__toggle">
+      <input type="checkbox" data-cart-attr="Gift" data-on="Yes" data-off=""{% if is_gift %} checked{% endif %}>
+      <span class="check__box" aria-hidden="true">{% render 'icon', name: 'check', size: 12 %}</span>
+      <span class="check__label">{%- render 'icon', name: 'gift', size: 16 -%} {{ settings.cart_gift_label | escape }}</span>
+    </label>
+    <div class="cart-gift__message"{% unless is_gift %} hidden{% endunless %} data-gift-message>
+      <label class="label" for="GiftMessage-{{ prefix }}">{{ 'cart.gift_message' | t }}</label>
+      <textarea class="input" id="GiftMessage-{{ prefix }}" rows="2" maxlength="250" data-cart-attr="Gift message">{{ cart.attributes['Gift message'] }}</textarea>
+    </div>
+  </div>
+{%- endif -%}
+{%- if settings.cart_note -%}
+  <details class="cart-note">
+    <summary>{{ 'cart.note_label' | t }}</summary>
+    <label class="visually-hidden" for="CartNote-{{ prefix }}">{{ 'cart.note_label' | t }}</label>
+    <textarea class="input" id="CartNote-{{ prefix }}" name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
+  </details>
+{%- endif -%}

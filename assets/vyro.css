@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Vyro skin — loaded after theme.css. Canva "Vyro Athletics": dark performance look.
+   Black #0d0f10 and carbon #14181a / #1a1e20 bands, bone #f6f7f2 type, steel #899195 copy, hairline #2a3033,
+   one volt-lime accent (#c7ff35) for eyebrows, stars, badges and solid buttons, ember #ff6536 for sale.
+   Bebas Neue for big condensed headlines (--font-display), Space Grotesk bold capitals for section titles
+   and labels, Inter for copy. 8px buttons, 14px cards, faint diagonal "speed lines" on hero bands.
+   Section-stylesheet overrides live in vyro-harmony.css (loaded last).
+   ========================================================================== */
+:root {
+  --v-ring: 0 0 0 3px color-mix(in srgb, #c7ff35 35%, transparent);
+  --v-lift: 0 22px 44px -24px rgba(0, 0, 0, .7);
+  --v-lines: repeating-linear-gradient(-32deg, transparent 0 46px, rgba(246, 247, 242, .045) 46px 47px);
+  --font-label: var(--font-heading);
+}
+body { font-size: calc(1rem * var(--body-scale)); line-height: 1.55; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, h4, .h2 { letter-spacing: .005em; line-height: 1.06; word-spacing: 0; }
+.h2 { font-size: calc(clamp(1.55rem, 2.3vw, 2rem) * var(--heading-scale)); text-transform: var(--title-case); }
+.display, .v-display { font-family: var(--font-display); font-weight: var(--font-display-weight); letter-spacing: .01em; line-height: .92; text-transform: uppercase; }
+.kicker { font: 600 .78rem/1.3 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.sec-head { margin-bottom: clamp(28px, 3vw, 40px); }
+.sec-head__main { gap: 12px; }
+.sec-head__text { max-width: 30ch; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.link-underline { padding: 0; background: none; color: var(--accent); font: 700 .78rem/1.2 var(--font-label); letter-spacing: .08em; text-transform: uppercase; }
+.link-underline:hover { background: none; text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: #c7ff35; color: #0d0f10; }
+a { text-underline-offset: 3px; }
+
+/* Speed lines: faint diagonal strokes over hero and banner bands */
+.v-lines { position: relative; isolation: isolate; }
+.v-lines::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--v-lines); pointer-events: none; }
+
+/* Buttons: volt solid / bone outline, 8px corners, small bold capitals, optional ↗ */
+.btn { min-height: 46px; padding: 0 22px; gap: 10px; font: var(--btn-weight) .8rem/1 var(--font-label); letter-spacing: .07em; text-transform: uppercase; box-shadow: none; }
+.btn--sm { min-height: 38px; padding: 0 16px; font-size: .74rem; }
+.btn--link { color: var(--accent); }
+.btn--outline { --_bg: transparent; --_fg: var(--text); --_bd: color-mix(in srgb, var(--text) 70%, transparent); }
+.btn--outline:hover { --_bg: var(--text); --_fg: var(--bg); --_bd: var(--text); }
+.btn--accent:hover, .btn--light:hover { filter: brightness(1.06); }
+.btn.is-added { --_bg: var(--accent); --_bd: var(--accent); --_fg: var(--bg); }
+.btn--ghost-light:hover { --_fg: #0d0f10; }
+.btn .v-arrow, .v-arrow { display: inline-block; font-size: 1.05em; line-height: 1; }
+.circle-btn { border-radius: 50%; border-color: color-mix(in srgb, var(--text) 30%, transparent); background: transparent; color: var(--text); }
+.circle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Header: volt hairline on top, dark bar, bold capital menu, circled icons */
+.announce { font: 600 .74rem/1.4 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
+.header { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.header__inner { min-height: 70px; }
+.wordmark { gap: 10px; }
+.wordmark__tile { display: inline-grid; place-items: center; flex: 0 0 auto; width: auto; height: auto; min-width: 22px; border-radius: 0; background: none; color: var(--accent); font: 400 2rem/.8 var(--font-display); transform: skewX(-8deg); }
+.wordmark__tile .icon { width: 26px; height: 26px; stroke-width: 2.2; }
+.wordmark__dot { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+.wordmark__text { font: 700 1.05rem/1 var(--font-heading); letter-spacing: .02em; text-transform: uppercase; }
+.wordmark__text--spaced { letter-spacing: .14em; }
+.footer .wordmark__tile { background: none; color: var(--accent); }
+.nav__link, .nav--plain .nav__link { font: 700 .76rem/1.2 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.nav__link:hover, .nav__link.is-active { color: var(--accent); }
+.nav__link--sale, .sheet__link--sale { color: var(--sale); }
+.mega, .dropdown__panel, .nav__panel { border-radius: 0 0 14px 14px; border-color: var(--border); }
+.header .icon-btn { border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 50%; }
+.header .icon-btn:hover { border-color: var(--accent); background: transparent; color: var(--accent); }
+.icon-btn:hover { background: var(--card); border-radius: 50%; }
+.count-badge { top: -3px; right: -3px; background: var(--accent); color: #0d0f10; font: 700 .62rem/1 var(--font-label); }
+
+/* Breadcrumb: tracked capitals, slashes, volt current page */
+.breadcrumb ol { padding: 18px 0 14px; font: 600 .72rem/1.4 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.breadcrumb li:last-child { color: var(--accent); }
+.breadcrumb li + li::before { opacity: 1; }
+
+/* Placeholder artwork: Shopify's neutral illustrations, steel on carbon */
+.cosmo--ph { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 1; }
+.cosmo--ph .cosmo-ph { width: 100%; height: 100%; fill: rgba(246, 247, 242, .16); background: var(--linen); }
+.cosmo-tone--light .cosmo-ph { fill: rgba(246, 247, 242, .12); }
+.art-fallback { background: var(--linen); }
+.art-fallback:has(.cosmo--ph) { position: relative; min-height: 120px; }
+
+/* Product cards (Canva): carbon card, hairline, photo filling the top, stars above the name, swatches,
+   full-width volt "Quick add"; "+ Quick add" text link on best-seller rails; overlay buttons on the collection grid */
+.card { border-radius: var(--radius-card); }
+.card__media { background: var(--linen); }
+.card--tone-mist .card__media { background: var(--linen); }
+.card--tone-card .card__media { background: var(--card); }
+.card--plain .card__media { border-radius: var(--radius-card); }
+.card--bordered { overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.card--bordered .card__media { border-radius: 0; }
+.card--boxed { overflow: hidden; background: var(--card); }
+.card__img { object-fit: cover; }
+.card--boxed .card__info, .card--bordered .card__info { padding: 16px 18px 18px; }
+.card__info { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; }
+.card__meta { display: contents; }
+.card__meta .rating { order: -1; }
+.card__title { order: 0; font: 600 1rem/1.3 var(--font-body); letter-spacing: 0; text-transform: none; }
+.card--plain .card__title { font: 700 1.02rem/1.25 var(--font-heading); }
+.card__title a { color: inherit; text-decoration: none; }
+.card__title a:hover { color: var(--accent); }
+.card__excerpt { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .price { order: 1; font-size: .95rem; font-weight: 600; color: var(--text); }
+.card .rating { color: var(--muted); font-size: .78rem; }
+.card .rating__stars { color: var(--stars); letter-spacing: .08em; }
+.price__was { color: var(--muted); }
+.price--sale .price__now { color: var(--sale); }
+.card__badges { left: 12px; top: 12px; }
+.card__badges .badge, .badge { padding: 5px 9px; border-radius: 4px; background: var(--accent); color: #0d0f10; font: 600 .7rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; box-shadow: none; }
+.card__badges .badge--sale, .badge--sale { background: var(--sale); color: var(--sale-text); }
+.card__badges .badge--soldout, .badge--soldout { background: var(--sale); color: var(--sale-text); }
+.badge--new { background: var(--badge-new); color: #0d0f10; }
+.wish { border-radius: 50%; background: rgba(13, 15, 16, .72); color: #f6f7f2; }
+.wish:hover { color: var(--accent); }
+.card__swatches { order: 2; gap: 4px; margin-top: 4px; }
+.card__swatch { width: 22px; height: 22px; padding: 3px; border-color: color-mix(in srgb, var(--text) 40%, transparent); }
+.card__swatch.is-active { border-color: var(--accent); border-width: 1.5px; }
+.card__row { order: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; }
+.card__row .card__swatches { margin-top: 0; }
+.card__row .card__foot { margin: 0 0 0 auto; padding: 0; }
+.card__foot { order: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px; }
+.card__foot .card__form { display: contents; }
+.card__add { min-height: 40px; border-radius: var(--radius-btn); font: 500 .82rem/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; }
+.card__add--solid { width: 100%; border-color: var(--button); background: var(--button); color: var(--button-label); }
+.card__add--solid:hover { border-color: var(--action); background: var(--action); color: var(--action-label); }
+.card__add--outline { width: 100%; border-color: color-mix(in srgb, var(--text) 70%, transparent); color: var(--text); font-weight: 700; }
+.card__add--outline:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.card__add--link { width: auto; min-height: 28px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 700; font-size: .7rem; }
+.card__add--link::before { content: '+ '; }
+.card__add--link:hover { background: none; color: var(--accent); text-decoration: underline; }
+.card__add--link.is-added, .card__add.is-added { background: var(--accent); border-color: var(--accent); color: #0d0f10; }
+.card__add--link.is-added { background: none; color: var(--accent); }
+.card__details { color: var(--accent); font: 700 .74rem/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.card__overlay .card__add { width: 100%; border-color: rgba(246, 247, 242, .92); background: rgba(246, 247, 242, .94); color: #0d0f10; font-weight: 700; }
+.card__overlay .card__add:hover { border-color: var(--accent); background: var(--accent); }
+.card__overlay .card__add--link::before { content: ''; }
+.has-motion .card--bordered:hover, .has-motion .card--boxed:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: var(--v-lift); }
+.rating__stars { --stars: var(--stars); }
+.rail__track { gap: 16px; padding-bottom: 20px; }
+.product-grid { gap: 22px 16px; }
+
+/* Testimonials: carbon cards, volt stars, mono-feel quote */
+.quotes { gap: 16px; background: none; border: 0; }
+.quote figure { padding: clamp(24px, 3vw, 32px); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); }
+.quote__text { font: 500 1rem/1.6 var(--font-heading); letter-spacing: 0; }
+.quote__by { color: var(--muted); font-size: .9rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.quote__stars { color: var(--stars); }
+
+/* Newsletter: dark field + volt button */
+.nl-form .input, .newsletter .input { border-radius: var(--radius-btn); padding-inline: 16px; }
+
+/* Footer (Canva: carbon band, letter-spaced column titles, steel links, volt wordmark line) */
+.footer__title { margin-bottom: 14px; font: 600 .95rem/1.3 var(--font-label); letter-spacing: .12em; text-transform: uppercase; }
+.footer__links a { font-size: .88rem; letter-spacing: 0; color: var(--muted); text-decoration: none; }
+.footer__links a:hover { color: var(--accent); }
+.footer__blurb { font: 600 .9rem/1.5 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.footer__brand .wordmark__text { font-size: 1.15rem; }
+.footer__bottom, .footer__legal, .footer__legal a { font-size: .8rem; color: var(--muted); }
+
+/* Inputs, pills, chips */
+.input, .select, select.input { border-color: var(--border); border-radius: var(--radius-btn); background-color: var(--card); color: var(--text); }
+.input::placeholder { color: color-mix(in srgb, var(--muted) 85%, transparent); }
+.input:focus, .select:focus { border-color: var(--accent); box-shadow: var(--v-ring); }
+.chip, .pill-btn { border-radius: var(--radius-btn); font: 700 .72rem/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; }
+.price .badge--sale { font-size: .66rem; padding: 3px 7px; }
+.qty { height: 46px; border-color: color-mix(in srgb, var(--text) 50%, transparent); border-radius: var(--radius-btn); }
+.qty__btn { color: var(--text); }
+
+/* Long shop names wrap in the footer instead of being cut off; badges shrink on phones */
+.footer .wordmark__text { white-space: normal; overflow: visible; text-overflow: clip; }
+@media (max-width: 749px) {
+  .card__badges { left: 10px; top: 10px; }
+  .card__badges .badge { padding: 4px 7px; font-size: .64rem; }
+  .card--boxed .card__info, .card--bordered .card__info { padding: 14px; }
+}
+
+/* Volt text link with an arrow, used across Vyro sections (global so any page has it) */
+.vlink { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font: 700 .78rem/1.2 var(--font-label); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.vlink::after { content: '↗'; transition: translate .25s var(--ease); }
+.vlink:hover::after { translate: 2px -2px; }
+.vlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.color-scheme-4 .vlink, .color-scheme-5 .vlink { color: var(--text); }
+
+/* Vyro custom elements are blocks */
+mode-picker, scroll-story, feature-hotspots, image-compare, colour-showcase, feature-tabs, compat-checker, setup-builder, video-spotlight, look-book, tab-set, size-chart, arrival-tabs { display: block; }

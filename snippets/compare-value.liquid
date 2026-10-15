@@ -1,0 +1,28 @@
+{%- comment -%}
+  One spec-compare cell: the typed value, else the product's custom.specs line whose label matches, else a dash.
+  "yes" / "no" become a tick / dash. Usage: {% render 'compare-value', typed: vlist[r], specs: specs, label: 'Battery life' %}
+{%- endcomment -%}
+{%- liquid
+  assign v = typed | strip
+  if v == blank
+    assign want = label | strip | downcase
+    for line in specs
+      assign key = line | split: ':' | first
+      assign k = key | strip | downcase
+      if k == want
+        assign v = line | remove_first: key | remove_first: ':' | strip
+        break
+      endif
+    endfor
+  endif
+  assign vd = v | downcase
+-%}
+{%- if vd == 'yes' or vd == 'true' -%}
+  <span class="vcmp__yes">{%- render 'icon', name: 'check', size: 16 -%}<span class="visually-hidden">{{ 'sections.yes' | t }}</span></span>
+{%- elsif vd == 'no' or vd == 'false' -%}
+  <span class="vcmp__no">—<span class="visually-hidden">{{ 'sections.no' | t }}</span></span>
+{%- elsif v == blank -%}
+  <span class="vcmp__no" aria-hidden="true">—</span>
+{%- else -%}
+  {{ v | escape }}
+{%- endif -%}

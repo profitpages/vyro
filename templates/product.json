@@ -1,0 +1,413 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_breadcrumb": true,
+        "sticky_bar": true,
+        "thumbs_position": "left",
+        "lifestyle_first": false,
+        "show_badge": false,
+        "show_wishlist": false,
+        "enable_zoom": true,
+        "zoom_hint": "",
+        "stage_chip": "",
+        "stage_caption": "",
+        "show_float": false,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "kicker_1": {
+          "type": "kicker",
+          "settings": {
+            "source": "collection",
+            "text": ""
+          }
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {}
+        },
+        "description_3": {
+          "type": "description",
+          "settings": {
+            "text": "",
+            "words": 30
+          }
+        },
+        "price_4": {
+          "type": "price",
+          "settings": {
+            "show_stock": false,
+            "show_rating": true
+          }
+        },
+        "divider_5": {
+          "type": "divider",
+          "settings": {}
+        },
+        "variant_picker_6": {
+          "type": "variant_picker",
+          "settings": {
+            "label_prefix": "",
+            "size_guide_option": "Size",
+            "size_guide_label": "Size guide",
+            "size_guide_title": "Size guide",
+            "size_guide_text": "<p>Not sure which option to choose? Check the specifications below or contact us and we'll help.</p>"
+          }
+        },
+        "buy_buttons_7": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_qty": true,
+            "inline_qty": false,
+            "show_buy_now": true,
+            "show_wishlist": false,
+            "qty_note": ""
+          }
+        },
+        "inventory_8": {
+          "type": "inventory",
+          "settings": {
+            "show_in_stock": true,
+            "in_stock_text": "",
+            "threshold": 5
+          }
+        },
+        "quantity_breaks": {
+          "type": "quantity_breaks",
+          "settings": {
+            "heading": "Buy more, save more"
+          }
+        },
+        "bundle": {
+          "type": "bundle",
+          "settings": {
+            "heading": "Pairs well with"
+          }
+        }
+      },
+      "block_order": [
+        "kicker_1",
+        "title_2",
+        "description_3",
+        "price_4",
+        "divider_5",
+        "variant_picker_6",
+        "quantity_breaks",
+        "buy_buttons_7",
+        "bundle",
+        "inventory_8"
+      ]
+    },
+    "features": {
+      "type": "feature-cards",
+      "settings": {
+        "style": "joined",
+        "kicker": "",
+        "heading": "",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "waves",
+            "title": "Adaptive sound",
+            "text": "Tuning that adapts to your moment with a simple tap."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "feather",
+            "title": "All-day comfort",
+            "text": "Light, soft-touch materials designed for everyday wear."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "mic",
+            "title": "Clear calls",
+            "text": "A voice-focused setup for calls wherever you are."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "bluetooth",
+            "title": "Seamless pairing",
+            "text": "Quick, simple pairing across your everyday devices."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ]
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "split",
+        "image_side": "right",
+        "use_product_image": true,
+        "image_ratio": "fill",
+        "placeholder_art": "room",
+        "min_height": 480,
+        "kicker": "The story",
+        "kicker_plain": true,
+        "heading": "More sound. More focus.",
+        "use_product_story": true,
+        "text": "<p>Made for the moments when you want your space to feel a little quieter and your soundtrack a little closer.</p>",
+        "button_label": "",
+        "button_style": "link",
+        "color_scheme": "scheme-1",
+        "section_scheme": "scheme-1"
+      }
+    },
+    "detail": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "split",
+        "image_side": "left",
+        "use_product_image": true,
+        "image_ratio": "square",
+        "placeholder_art": "lamp",
+        "min_height": 480,
+        "kicker": "Every detail",
+        "kicker_plain": true,
+        "heading": "A closer connection to every detail.",
+        "text": "<p>From the first note to the final fade-out, everything is tuned to feel considered rather than complicated.</p>",
+        "button_label": "",
+        "button_style": "link",
+        "color_scheme": "scheme-2",
+        "section_scheme": "scheme-2"
+      }
+    },
+    "comfort": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "split",
+        "image_side": "right",
+        "use_product_image": false,
+        "image_ratio": "fill",
+        "placeholder_art": "sofa",
+        "min_height": 440,
+        "kicker": "Comfort & fit",
+        "kicker_plain": true,
+        "heading": "Easy to use. Easy to love.",
+        "text": "<p>Light-feeling materials and thoughtful details make it an easy companion for work sessions, walks and your evening reset.</p>",
+        "button_label": "",
+        "button_style": "link",
+        "color_scheme": "scheme-1",
+        "section_scheme": "scheme-1"
+      }
+    },
+    "modes": {
+      "type": "mode-picker",
+      "settings": {
+        "kicker": "Made for your day",
+        "heading": "Choose the mood, then press play.",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": {
+        "mode_1": {
+          "type": "mode",
+          "settings": {
+            "icon": "focus",
+            "title": "Focus",
+            "text": "A steady setting for deep work and quiet routines."
+          }
+        },
+        "mode_2": {
+          "type": "mode",
+          "settings": {
+            "icon": "plane",
+            "title": "Travel",
+            "text": "A balanced setting made for trains, terminals and movement."
+          }
+        },
+        "mode_3": {
+          "type": "mode",
+          "settings": {
+            "icon": "coffee",
+            "title": "Relax",
+            "text": "A softer setting for unwinding with podcasts or playlists."
+          }
+        }
+      },
+      "block_order": [
+        "mode_1",
+        "mode_2",
+        "mode_3"
+      ]
+    },
+    "specs": {
+      "type": "spec-list",
+      "settings": {
+        "kicker": "Technical details",
+        "heading": "Specifications",
+        "layout": "accordion",
+        "open_first": true,
+        "specs": "Battery life: Up to 30 hours\nConnectivity: Bluetooth 5.3\nCharging: USB-C fast charging\nWeight: 250 g\nCompatibility: iOS, Android and laptops\nDimensions: 18 × 16 × 8 cm",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "in_box": {
+      "type": "in-the-box",
+      "settings": {
+        "use_product_image": true,
+        "image_side": "left",
+        "kicker": "What's included",
+        "heading": "In the box",
+        "items": "The product\nProtective travel case\nUSB-C charging cable\nQuick-start guide",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "compare": {
+      "type": "spec-compare",
+      "settings": {
+        "layout": "rows",
+        "kicker": "Compare",
+        "heading": "Find your perfect match.",
+        "text": "",
+        "rows": "Battery life\nConnectivity\nWeight",
+        "show_price": true,
+        "include_current": true,
+        "model_label": "Model",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "kicker": "Customer reviews",
+        "heading": "What customers say.",
+        "write_label": "Write a review",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "kicker": "FAQ",
+        "heading": "Questions, answered.",
+        "text": "",
+        "layout": "side",
+        "style": "plus",
+        "align": "left",
+        "schema_markup": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>Orders are usually packed within 1–2 business days. You'll get a tracking link as soon as yours is on its way.</p>",
+            "open": false
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>Yes. If it isn't right for you, contact us within the return window in our returns policy and we'll guide you through it.</p>",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a warranty?",
+            "answer": "<p>Every product is covered by the warranty described in our warranty policy. Get in touch and we'll help with any issue.</p>",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Which devices does it work with?",
+            "answer": "<p>See the specifications above for compatibility details, or contact us before you order.</p>",
+            "open": false
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I charge it?",
+            "answer": "<p>Use the included cable. The quick-start guide in the box covers charging and first setup.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ]
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "related",
+        "kicker": "Related products",
+        "heading": "You may also like",
+        "limit": 3,
+        "columns": 3,
+        "layout": "grid",
+        "card_style": "boxed",
+        "image_ratio": "adapt",
+        "card_button": "link",
+        "show_quick_add": false,
+        "show_excerpt": false,
+        "media_tone": "none",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "kicker": "",
+        "heading": "Recently viewed",
+        "link_label": "",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "features",
+    "story",
+    "detail",
+    "comfort",
+    "modes",
+    "specs",
+    "in_box",
+    "compare",
+    "reviews",
+    "faq",
+    "recommendations",
+    "recent"
+  ]
+}

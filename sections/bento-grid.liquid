@@ -1,0 +1,219 @@
+{%- comment -%}
+  Bento grid (Vyro addition) — a mosaic of rounded tiles in four sizes (small, wide, tall, large). A tile can hold a
+  photo (fill or float), a big figure, an eyebrow, a title, a line and a link; each tile picks its own colour scheme,
+  so mist, tint and ink tiles mix like the Canva bands. Whole tile is the link.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: 'left' -%}
+    <ul class="vbento" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="vbento__tile vbento__tile--{{ b.size }} vbento__tile--{{ b.align }}{% if b.image != blank %} vbento__tile--has-img vbento__tile--{{ b.image_fit }}{% endif %} color-{{ b.color_scheme }}" {{ block.shopify_attributes }} data-reveal>
+          {%- if b.image != blank -%}
+            <span class="vbento__media">{%- render 'responsive-image', image: b.image, max: 1400, sizes: '(min-width: 990px) 50vw, 92vw', class: 'vbento__img' -%}</span>
+          {%- endif -%}
+          <div class="vbento__copy">
+            {%- if b.kicker != blank -%}<p class="kicker">{{ b.kicker | escape }}</p>{%- endif -%}
+            {%- if b.figure != blank -%}<p class="vbento__figure">{{ b.figure | escape }}</p>{%- endif -%}
+            {%- if b.title != blank -%}<h3 class="vbento__title">{{ b.title | escape }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<p class="vbento__text">{{ b.text | escape }}</p>{%- endif -%}
+            {%- if b.link_label != blank -%}<span class="vlink vbento__link">{{ b.link_label | escape }}</span>{%- endif -%}
+          </div>
+          {%- if b.link != blank -%}<a class="vbento__hit" href="{{ b.link }}" aria-label="{{ b.title | default: b.link_label | escape }}"></a>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.bento-grid.name",
+  "class": "section-bento-grid",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.bento-grid.settings.kicker.label",
+      "default": "Why it works"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.bento-grid.settings.heading.label",
+      "default": "Everything, in its place."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.bento-grid.settings.text.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.bento-grid.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "t:sections.bento-grid.blocks.tile.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "size",
+          "label": "t:sections.bento-grid.blocks.tile.settings.size.label",
+          "default": "small",
+          "options": [
+            {
+              "value": "small",
+              "label": "t:sections.bento-grid.blocks.tile.settings.size.options__1.label"
+            },
+            {
+              "value": "wide",
+              "label": "t:sections.bento-grid.blocks.tile.settings.size.options__2.label"
+            },
+            {
+              "value": "tall",
+              "label": "t:sections.bento-grid.blocks.tile.settings.size.options__3.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.bento-grid.blocks.tile.settings.size.options__4.label"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.bento-grid.blocks.tile.settings.image.label"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "t:sections.bento-grid.blocks.tile.settings.image_fit.label",
+          "default": "cover",
+          "options": [
+            {
+              "value": "cover",
+              "label": "t:sections.bento-grid.blocks.tile.settings.image_fit.options__1.label"
+            },
+            {
+              "value": "contain",
+              "label": "t:sections.bento-grid.blocks.tile.settings.image_fit.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "align",
+          "label": "t:sections.bento-grid.blocks.tile.settings.align.label",
+          "default": "top",
+          "options": [
+            {
+              "value": "top",
+              "label": "t:sections.bento-grid.blocks.tile.settings.align.options__1.label"
+            },
+            {
+              "value": "bottom",
+              "label": "t:sections.bento-grid.blocks.tile.settings.align.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "t:sections.bento-grid.blocks.tile.settings.kicker.label"
+        },
+        {
+          "type": "text",
+          "id": "figure",
+          "label": "t:sections.bento-grid.blocks.tile.settings.figure.label",
+          "info": "t:sections.bento-grid.blocks.tile.settings.figure.info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.bento-grid.blocks.tile.settings.title.label",
+          "default": "Tile title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:sections.bento-grid.blocks.tile.settings.text.label",
+          "default": "One short line for this tile."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.bento-grid.blocks.tile.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.bento-grid.blocks.tile.settings.link.label"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.bento-grid.blocks.tile.settings.color_scheme.label",
+          "default": "scheme-2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.bento-grid.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "size": "large",
+            "align": "top",
+            "kicker": "Design",
+            "title": "Made to be used every day",
+            "text": "Clean lines, quality materials and nothing you don't need.",
+            "link_label": "Shop now",
+            "color_scheme": "scheme-2"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "size": "small",
+            "title": "Quick to set up",
+            "text": "Out of the box and ready in minutes.",
+            "color_scheme": "scheme-3"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "size": "small",
+            "title": "Easy returns",
+            "text": "Changed your mind? We make it simple.",
+            "color_scheme": "scheme-2"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "size": "wide",
+            "align": "bottom",
+            "title": "Support that answers",
+            "text": "Real people, ready to help before and after you buy.",
+            "color_scheme": "scheme-4"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

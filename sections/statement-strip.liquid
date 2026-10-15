@@ -1,0 +1,46 @@
+{%- comment -%} Statement strip — one serif line with a quiet link, between hairlines (Canva collection intro). {%- endcomment -%}
+{{ 'section-core.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="statement color-{{ s.color_scheme }}">
+  <div class="statement__inner page-width">
+    {%- if s.text != blank -%}<p class="statement__text">{{ s.text | escape }}</p>{%- endif -%}
+    {%- if s.link_label != blank -%}<a class="statement__link" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.statement-strip.name",
+  "class": "section-statement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.statement-strip.settings.text.label",
+      "default": "Designed to be used, relied on and loved every day."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.statement-strip.settings.link_label.label",
+      "default": "Discover our story →"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.statement-strip.settings.link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.statement-strip.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.statement-strip.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

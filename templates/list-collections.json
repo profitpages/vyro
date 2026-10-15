@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "kicker": "Browse",
+        "heading": "All collections",
+        "tile_link_label": "Explore →"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

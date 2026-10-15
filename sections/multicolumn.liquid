@@ -1,0 +1,546 @@
+{%- comment -%}
+  Multicolumn — image cards, line icons, numbered steps or plain text columns in the Vyro style.
+  Mobile: stacks, or becomes a swipe row ("Swipe on mobile").
+{%- endcomment -%}
+{{ 'section-more.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign arts = 'sofa,chair,lamp,table,vase,plant' | split: ','
+  case s.image_ratio
+    when 'square'
+      assign ratio = '1'
+    when 'landscape'
+      assign ratio = '4 / 3'
+    else
+      assign ratio = '4 / 5'
+  endcase
+-%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align, link_label: s.link_label, link: s.link -%}
+    <ul class="mcol mcol--{{ s.style }} mcol--{{ s.align }}{% if s.mobile_swipe %} mcol--swipe{% endif %}" role="list" style="--cols: {{ s.columns }}; --ratio: {{ ratio }};">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign i = forloop.index0 | modulo: 6 -%}
+        {%- assign url = b.link -%}
+        <li class="mcol__item" data-reveal {{ block.shopify_attributes }}>
+          {%- case s.style -%}
+            {%- when 'image' -%}
+              <div class="mcol__media">
+                {%- if url != blank -%}<a href="{{ url }}" tabindex="-1" aria-hidden="true">{%- endif -%}
+                {%- render 'responsive-image', image: b.image, max: 900, sizes: '(min-width: 990px) 25vw, 80vw', class: 'mcol__img', art: arts[i], alt: b.image.alt -%}
+                {%- if url != blank -%}</a>{%- endif -%}
+              </div>
+            {%- when 'icon' -%}
+              {%- if b.image != blank -%}
+                <span class="mcol__icon">{{ b.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 36, height: 36 }}</span>
+              {%- else -%}
+                <span class="mcol__icon">{%- render 'icon', name: b.icon, size: 26 -%}</span>
+              {%- endif -%}
+            {%- when 'numbered' -%}
+              <span class="mcol__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          {%- endcase -%}
+          <div class="mcol__body">
+            {%- if b.title != blank -%}<h3 class="mcol__title">{{ b.title | escape }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<div class="rte mcol__text">{{ b.text }}</div>{%- endif -%}
+            {%- if url != blank and b.link_label != blank -%}<a class="link-underline mcol__link" href="{{ url }}">{{ b.link_label | escape }}</a>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.button_label != blank -%}<div class="section-link">{%- render 'button', label: s.button_label, url: s.button_link, style: 'outline' -%}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn.name",
+  "class": "section-multicolumn",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.multicolumn.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.multicolumn.settings.heading.label",
+      "default": "Made for every day"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.multicolumn.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.multicolumn.settings.heading_align.label",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.multicolumn.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.multicolumn.settings.heading_align.options__2.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.multicolumn.settings.link_label.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.multicolumn.settings.link.label"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.multicolumn.settings.style.label",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:sections.multicolumn.settings.style.options__1.label"
+        },
+        {
+          "value": "icon",
+          "label": "t:sections.multicolumn.settings.style.options__2.label"
+        },
+        {
+          "value": "numbered",
+          "label": "t:sections.multicolumn.settings.style.options__3.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.multicolumn.settings.style.options__4.label"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.multicolumn.settings.image_ratio.label",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.multicolumn.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.multicolumn.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "t:sections.multicolumn.settings.align.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.multicolumn.settings.align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.multicolumn.settings.align.options__2.label"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_swipe",
+      "label": "t:sections.multicolumn.settings.mobile_swipe.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.multicolumn.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.multicolumn.settings.button_link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.multicolumn.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.multicolumn.blocks.column.settings.image.label",
+          "info": "t:sections.multicolumn.blocks.column.settings.image.info"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.multicolumn.blocks.column.settings.icon.label",
+          "options": [
+            {
+              "value": "sparkle",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__1.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__2.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__3.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__4.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__5.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__6.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__7.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__8.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__9.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__10.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__11.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__12.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__13.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__14.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__15.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__16.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__17.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__18.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__19.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__20.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__21.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__22.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__23.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__24.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__25.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__26.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__27.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__28.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__29.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__30.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__31.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__32.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__33.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__34.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__35.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__36.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__37.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__38.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__39.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__40.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__41.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__42.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__43.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__44.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__45.label"
+            },
+            {
+              "value": "handshake",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__46.label"
+            },
+            {
+              "value": "heart-hand",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__47.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__48.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.multicolumn.blocks.column.settings.icon.options__49.label"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.multicolumn.blocks.column.settings.title.label",
+          "default": "New arrivals"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.multicolumn.blocks.column.settings.text.label",
+          "default": "<p>Everyday essentials for every kind of day.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.multicolumn.blocks.column.settings.link_label.label",
+          "default": "Explore"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Best sellers",
+            "text": "<p>Our most-loved essentials, ready for any day.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Accessories",
+            "text": "<p>Accessories and the finishing touches.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "t:sections.multicolumn.presets.presets__2.name",
+      "settings": {
+        "style": "icon",
+        "columns": 4,
+        "heading": "Why shop with us",
+        "align": "center",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping over $75",
+            "text": "<p>Carefully packed and dispatched in 1–2 business days.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Free returns",
+            "text": "<p>Ask us anything before you order.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "<p>Easy returns on unused items.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Built to last",
+            "text": "<p>Quality materials and careful construction.</p>",
+            "link_label": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "t:sections.multicolumn.presets.presets__3.name",
+      "settings": {
+        "style": "numbered",
+        "columns": 3,
+        "kicker": "How it works",
+        "heading": "Getting started, in three steps",
+        "align": "left",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "title": "Find the right one",
+            "text": "<p>Use the specifications and dimensions on every product page.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Ask an expert",
+            "text": "<p>Check the specifications and what's in the box on every product page.</p>",
+            "link_label": ""
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "We deliver to your door",
+            "text": "<p>Free returns within 30 days if it isn’t quite right.</p>",
+            "link_label": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

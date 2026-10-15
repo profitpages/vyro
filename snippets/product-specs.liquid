@@ -1,0 +1,34 @@
+{%- comment -%}
+  Product specs table from metafields (rows without values are skipped).
+  Keys: custom.width, custom.depth, custom.height, custom.seat_height, custom.weight, custom.material, custom.finish, custom.dimensions
+  Usage: {% render 'product-specs', product: product, compact: false, extra_rows: blank %}
+{%- endcomment -%}
+{%- liquid
+  assign keys = 'width,depth,height,seat_height,weight,material,finish,dimensions' | split: ','
+  assign rows = 0
+  for k in keys
+    if product.metafields.custom[k].value != blank
+      assign rows = rows | plus: 1
+    endif
+  endfor
+-%}
+{%- if rows > 0 -%}
+  <dl class="specs{% if compact %} specs--compact{% endif %}">
+    {%- for k in keys -%}
+      {%- assign mf = product.metafields.custom[k] -%}
+      {%- if mf.value != blank -%}
+        {%- assign label_key = 'products.specs.' | append: k -%}
+        <div class="specs__row">
+          <dt>{{ label_key | t }}</dt>
+          <dd>
+            {%- case mf.type -%}
+              {%- when 'boolean' -%}{%- if mf.value -%}{{ 'sections.yes' | t }}{%- else -%}{{ 'sections.no' | t }}{%- endif -%}
+              {%- when 'weight', 'dimension', 'volume' -%}{{ mf.value }}
+              {%- else -%}{{ mf | metafield_text }}
+            {%- endcase -%}
+          </dd>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </dl>
+{%- endif -%}

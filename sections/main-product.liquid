@@ -1,0 +1,2359 @@
+{{ 'pp-product-blocks.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pp-product-blocks.js' | asset_url }}" defer="defer"></script>
+{{ 'component-product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign media_count = product.media.size
+  assign ordered_media = product.media
+  if s.lifestyle_first and media_count > 1
+    assign m_second = product.media | slice: 1, 1
+    assign m_first = product.media | slice: 0, 1
+    assign m_rest = product.media | slice: 2, 250
+    assign ordered_media = m_second | concat: m_first | concat: m_rest
+  endif
+  assign first_media_id = current_variant.featured_media.id | default: ordered_media.first.id
+  if s.lifestyle_first and current_variant.featured_media.id == product.featured_media.id
+    assign first_media_id = ordered_media.first.id
+  endif
+  assign model = product.media | where: 'media_type', 'model' | first
+-%}
+<script src="{{ 'product-extras.js' | asset_url }}" defer="defer"></script>
+<product-info class="pdp color-{{ s.color_scheme }}" data-section="{{ section.id }}" data-url="{{ product.url }}" data-product-handle="{{ product.handle }}" data-recent {% if s.sticky_bar %}data-sticky{% endif %}>
+  <div class="page-width">
+    {%- if s.show_breadcrumb -%}{%- render 'breadcrumb' -%}{%- endif -%}
+
+    <div class="pdp__grid">
+      {%- comment -%} ── Gallery ── {%- endcomment -%}
+      <media-gallery class="gallery gallery--thumbs-{{ s.thumbs_position }}" data-gallery>
+        <div class="gallery__stage">
+          {%- if s.show_badge -%}<div class="gallery__badge" data-media-badge>{%- render 'badge', product: product -%}</div>{%- endif -%}
+          {%- if s.show_wishlist -%}{%- render 'wishlist-button', product: product, class: 'gallery__wish' -%}{%- endif -%}
+          {%- if media_count > 1 -%}<span class="gallery__count" aria-hidden="true"><span data-gallery-index>1</span> / {{ media_count }}</span>{%- endif -%}
+
+          <ul class="gallery__track" role="list" data-gallery-track>
+            {%- if media_count > 0 -%}
+              {%- for media in ordered_media -%}
+                <li class="gallery__slide" data-media-id="{{ media.id }}" aria-label="{{ 'products.gallery_slide' | t: index: forloop.index, count: media_count }}"{% if media.media_type == 'image' %} data-product-image-fit="{{ settings.product_image_fit | default: 'contain' }}" style="--product-image-ratio: {{ media.preview_image.aspect_ratio | default: media.aspect_ratio | default: 1 }}"{% endif %}>
+                  {%- case media.media_type -%}
+                    {%- when 'image' -%}
+                      {%- liquid
+                        assign media_alt = media.alt | default: product.title
+                        assign media_load = 'lazy'
+                        if media.id == first_media_id or forloop.first
+                          assign media_load = 'eager'
+                        endif
+                      -%}
+                      {{ media | image_url: width: 1800 | image_tag: loading: media_load, widths: '480, 720, 960, 1200, 1500, 1800', sizes: '(min-width: 990px) 52vw, 100vw', alt: media_alt, class: 'gallery__img' }}
+                      {%- if s.enable_zoom -%}<button class="gallery__zoom-hit" type="button" data-zoom="{{ media.id }}" aria-label="{{ 'products.zoom' | t }}"></button>{%- endif -%}
+                    {%- when 'video', 'external_video' -%}
+                      <div class="gallery__video">{{ media | media_tag: image_size: '1500x', autoplay: false, loop: false, controls: true, preload: 'none' }}</div>
+                    {%- when 'model' -%}
+                      <div class="gallery__video">{{ media | model_viewer_tag: image_size: '1500x', reveal: 'interaction', toggleable: true }}</div>
+                  {%- endcase -%}
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              <li class="gallery__slide gallery__slide--art">{%- render 'cosmetic-art', name: 'chair' -%}</li>
+            {%- endif -%}
+          </ul>
+
+          {%- if s.stage_chip != blank -%}<span class="gallery__chip">{{ s.stage_chip | escape }}</span>{%- endif -%}
+          {%- liquid
+            assign cap = product.metafields.custom.gallery_caption.value | default: s.stage_caption
+            assign float_media = nil
+            if s.show_float and media_count > 2
+              assign float_media = product.media[2]
+            endif
+          -%}
+          {%- if float_media != nil and float_media.preview_image != blank -%}
+            <span class="gallery__float" aria-hidden="true">{{ float_media.preview_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: '' }}</span>
+          {%- endif -%}
+          {%- if cap != blank -%}<p class="gallery__caption">{{ cap | escape }}</p>{%- endif -%}
+          {%- if s.enable_zoom and s.zoom_hint != blank and media_count > 0 -%}<span class="gallery__hint" aria-hidden="true">{{ s.zoom_hint | escape }}</span>{%- endif -%}
+          <div class="gallery__controls">
+            {%- if media_count > 1 -%}
+              <button class="circle-btn circle-btn--glass" type="button" data-gallery-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+              <button class="circle-btn circle-btn--glass" type="button" data-gallery-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+            {%- endif -%}
+            {%- if s.enable_zoom and media_count > 0 -%}
+              <button class="pill-btn pill-btn--glass" type="button" data-zoom>{% render 'icon', name: 'expand', size: 16 %}<span>{{ 'products.zoom_short' | t }}</span></button>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if model -%}
+          <button class="btn btn--outline btn--sm gallery__xr" type="button" data-shopify-xr data-shopify-model3d-id="{{ model.id }}" data-shopify-title="{{ product.title | escape }}" data-shopify-xr-hidden>
+            {%- render 'icon', name: 'cube', size: 16 -%}<span>{{ 'products.view_in_room' | t }}</span>
+          </button>
+          <script type="application/json" data-product-models>{{ product.media | where: 'media_type', 'model' | json }}</script>
+        {%- endif -%}
+        {%- if media_count > 1 -%}
+          <ul class="gallery__thumbs" role="list">
+            {%- for media in ordered_media -%}
+              <li>
+                <button class="gallery__thumb{% if media.id == first_media_id %} is-active{% endif %}" type="button" data-thumb="{{ media.id }}" aria-label="{{ 'products.gallery_slide' | t: index: forloop.index, count: media_count }}"{% if media.id == first_media_id %} aria-current="true"{% endif %}>
+                  {{ media.preview_image | image_url: width: 220 | image_tag: loading: 'lazy', alt: '', widths: '110, 220' }}
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}<span class="gallery__thumb-play">{% render 'icon', name: 'play', size: 14 %}</span>{%- endif -%}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if s.enable_zoom and media_count > 0 -%}
+          <dialog class="zoom" data-zoom-dialog aria-label="{{ 'products.zoom' | t }}">
+            <button class="icon-btn icon-btn--ring zoom__close" type="button" data-zoom-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
+            <div class="zoom__list">
+              {%- for media in ordered_media -%}
+                {%- if media.media_type == 'image' -%}
+                  {%- assign zoom_alt = media.alt | default: product.title -%}
+                  <div class="zoom__item" data-zoom-item="{{ media.id }}">{{ media | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '1000, 1600, 2400', sizes: '100vw', alt: zoom_alt }}</div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </dialog>
+        {%- endif -%}
+      </media-gallery>
+
+      {%- comment -%} ── Info ── {%- endcomment -%}
+      <div class="pdp__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'kicker' -%}
+              {%- liquid
+                assign kicker_text = product.metafields.custom.collection_label.value | default: block.settings.text
+                if kicker_text == blank and block.settings.source == 'type'
+                  assign kicker_text = product.type
+                endif
+                if kicker_text == blank and block.settings.source == 'collection'
+                  for c in product.collections
+                    if c.handle != 'all' and c.handle != 'frontpage'
+                      assign kicker_text = c.title
+                      break
+                    endif
+                  endfor
+                endif
+                if kicker_text == blank
+                  assign kicker_text = product.type
+                endif
+              -%}
+              <div class="pdp__top" {{ block.shopify_attributes }}>
+                {%- if kicker_text != blank -%}<p class="kicker">{{ kicker_text | escape }}</p>{%- endif -%}
+                {%- if block.settings.show_save -%}{%- render 'wishlist-button', product: product, class: 'wish--text', label: true -%}{%- endif -%}
+              </div>
+
+            {%- when 'title' -%}
+              <h1 class="pdp__title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+              {%- if block.settings.show_vendor and product.vendor != blank -%}<p class="pdp__vendor">{{ product.vendor | escape }}</p>{%- endif -%}
+
+            {%- when 'description' -%}
+              <div class="pdp__lead rte" {{ block.shopify_attributes }}>
+                {%- if block.settings.text != blank -%}{{ block.settings.text }}{%- else -%}<p>{{ product.description | strip_html | truncatewords: block.settings.words }}</p>{%- endif -%}
+              </div>
+
+            {%- when 'rating' -%}
+              <div {{ block.shopify_attributes }}>{%- render 'rating', product: product, show_count: true, link: '#reviews' -%}</div>
+
+            {%- when 'divider' -%}
+              <hr class="pdp__rule" {{ block.shopify_attributes }}>
+
+            {%- when 'price' -%}
+              <div class="pdp__price-row" {{ block.shopify_attributes }}>
+                <div class="pdp__price" data-product-price>
+                  {%- render 'price', product: product, variant: current_variant, size: 'lg', show_save: true -%}
+                </div>
+                {%- if block.settings.show_rating -%}{%- render 'rating', product: product, show_count: true, link: '#reviews' -%}{%- endif -%}
+                {%- if block.settings.show_stock -%}
+                  <p class="pdp__stock pdp__stock--inline" data-inventory>
+                    {%- if current_variant.available -%}{{ 'products.in_stock' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                  </p>
+                {%- endif -%}
+              </div>
+              {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+                <p class="pdp__tax">
+                  {%- if cart.taxes_included -%}{{ 'products.taxes_included' | t }} {% endif -%}
+                  {%- if shop.shipping_policy.body != blank -%}{{ 'products.shipping_at_checkout_html' | t: link: shop.shipping_policy.url }}{%- endif -%}
+                </p>
+              {%- endif -%}
+
+            {%- when 'inventory' -%}
+              <p class="pdp__stock" data-inventory {{ block.shopify_attributes }}>
+                {%- if current_variant.available -%}
+                  {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= block.settings.threshold -%}
+                    {%- if product.has_only_default_variant -%}
+                      <span class="pdp__low">{{ 'products.low_stock_note' | t: count: current_variant.inventory_quantity }}</span>
+                    {%- else -%}
+                      <span class="pdp__low">{{ 'products.low_stock_variant' | t: count: current_variant.inventory_quantity, variant: current_variant.title | replace: ' / ', ', ' }}</span>
+                    {%- endif -%}
+                  {%- elsif block.settings.show_in_stock -%}
+                    {%- render 'icon', name: 'package', size: 18 -%}<span>{%- if block.settings.in_stock_text != blank -%}{{ block.settings.in_stock_text | escape }}{%- else -%}{{ 'products.in_stock' | t }}{%- endif -%}</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </p>
+
+            {%- when 'highlights' -%}
+              {%- liquid
+                assign pills = product.metafields.custom.highlights.value
+                if pills == blank
+                  assign pills = block.settings.items | newline_to_br | split: '<br />'
+                endif
+              -%}
+              <ul class="pills" role="list" {{ block.shopify_attributes }}>
+                {%- for p in pills -%}{%- assign pt = p | strip -%}{%- if pt != blank -%}<li class="pill">{{ pt | escape }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+
+            {%- when 'gift_line' -%}
+              {%- assign gift_text = product.metafields.custom.gift_note.value | default: block.settings.text -%}
+              {%- if gift_text != blank -%}<p class="pdp__gift" {{ block.shopify_attributes }}>{{ gift_text | escape }}</p>{%- endif -%}
+
+            {%- when 'fit_note' -%}
+              {%- assign fit_note = product.metafields.custom.fit_note.value | default: product.metafields.custom.model_info.value | default: block.settings.text -%}
+              {%- if fit_note != blank -%}<p class="pdp__fitnote" {{ block.shopify_attributes }}>{{ fit_note | escape }}</p>{%- endif -%}
+
+            {%- when 'material_line' -%}
+              {%- liquid
+                assign mparts = ''
+                assign m1 = product.metafields.custom.material.value
+                if m1 != blank
+                  assign mparts = mparts | append: m1 | append: '|'
+                endif
+                if product.metafields.custom.finish.value != blank
+                  assign mparts = mparts | append: product.metafields.custom.finish.value | append: '|'
+                endif
+                assign mlist = mparts | split: '|'
+                if mlist.size == 0 and block.settings.text != blank
+                  assign mlist = block.settings.text | split: '·'
+                endif
+              -%}
+              {%- if mlist.size > 0 -%}
+                <p class="pdp__materials" {{ block.shopify_attributes }}>
+                  {%- for m in mlist -%}{{ m | strip | escape }}{%- unless forloop.last %} · {% endunless -%}{%- endfor -%}
+                </p>
+              {%- endif -%}
+
+            {%- when 'delivery' -%}
+              {%- liquid
+                assign d_min = product.metafields.custom.lead_time_min.value | default: settings.delivery_min_days
+                assign d_max = product.metafields.custom.lead_time_max.value | default: settings.delivery_max_days
+                assign white_glove = false
+                if product.metafields.custom.white_glove.value == true or product.tags contains settings.delivery_white_glove_tag
+                  assign white_glove = true
+                endif
+              -%}
+              <div class="pdp-delivery" {{ block.shopify_attributes }}>
+              {%- if block.settings.card_title != blank -%}<h2 class="pdp-delivery__title">{{ block.settings.card_title | escape }}</h2>{%- endif -%}
+              <ul class="pdp-trust" role="list">
+                {%- if block.settings.shipping_text != blank -%}
+                  <li class="pdp-trust__row">{%- render 'icon', name: 'truck', size: 18 -%}<div><strong>{{ block.settings.shipping_title | escape }}</strong><span>{{ block.settings.shipping_text | escape }}</span></div></li>
+                {%- endif -%}
+                <li class="pdp-trust__row">{%- render 'icon', name: 'clock', size: 18 -%}
+                  <div>
+                    <strong>{{ block.settings.delivery_title | escape }}</strong>
+                    <span data-delivery-estimate data-min="{{ d_min }}" data-max="{{ d_max }}" data-template="{{ 'products.delivery_estimate' | t | escape }}">{{ 'products.delivery_days' | t: min: d_min, max: d_max }}</span>
+                    {%- if white_glove and block.settings.white_glove_text != blank -%}<span class="pdp-trust__note">{{ block.settings.white_glove_text | escape }}</span>{%- endif -%}
+                  </div>
+                </li>
+                {%- if block.settings.returns_text != blank -%}
+                  <li class="pdp-trust__row">{%- render 'icon', name: 'return', size: 18 -%}<div><strong>{{ block.settings.returns_title | escape }}</strong><span>{{ block.settings.returns_text | escape }}</span></div></li>
+                {%- endif -%}
+              </ul>
+              {%- if block.settings.details_label != blank and block.settings.details_text != blank -%}
+                <details class="pdp-delivery__more"><summary>{{ block.settings.details_label | escape }}</summary><div class="rte">{{ block.settings.details_text }}</div></details>
+              {%- endif -%}
+              </div>
+
+            {%- when 'payment' -%}
+              <div class="pdp-pay" {{ block.shopify_attributes }}>
+                <span>{%- render 'icon', name: 'shield-check', size: 16 -%} {{ block.settings.text | escape }}</span>
+                {%- if shop.enabled_payment_types.size > 0 -%}
+                  <ul class="pdp-pay__icons" role="list">
+                    {%- for type in shop.enabled_payment_types limit: 6 -%}<li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+
+            {%- when 'dimensions' -%}
+              {%- liquid
+                assign dw = product.metafields.custom.width.value
+                assign dd = product.metafields.custom.depth.value
+                assign dh = product.metafields.custom.height.value
+                assign fits = product.metafields.custom.fits_space.value | default: block.settings.fits_text
+              -%}
+              {%- if dw != blank or dd != blank or dh != blank or fits != blank -%}
+                <div class="pdp-dims" {{ block.shopify_attributes }}>
+                  {%- render 'icon', name: 'ruler', size: 18 -%}
+                  <div>
+                    {%- if dw != blank or dd != blank or dh != blank -%}
+                      <p class="pdp-dims__size">
+                        {%- if dw != blank -%}<span>{{ 'products.dim_w' | t }} {{ dw }}</span>{%- endif -%}
+                        {%- if dd != blank -%}<span>{{ 'products.dim_d' | t }} {{ dd }}</span>{%- endif -%}
+                        {%- if dh != blank -%}<span>{{ 'products.dim_h' | t }} {{ dh }}</span>{%- endif -%}
+                      </p>
+                    {%- endif -%}
+                    {%- if fits != blank -%}<p class="pdp-dims__fits">{{ fits | escape }}</p>{%- endif -%}
+                  </div>
+                  {%- if block.settings.show_guide_link -%}<button class="pdp-dims__link" type="button" data-dialog-open="SizeGuide-{{ section.id }}" aria-haspopup="dialog">{{ block.settings.guide_label | escape }}</button>{%- endif -%}
+                </div>
+              {%- endif -%}
+
+            {%- when 'sample' -%}
+              {%- assign sample = block.settings.sample_product -%}
+              {%- if sample != blank and sample.available -%}
+                {%- assign sample_form = 'sample-' | append: section.id -%}
+                <div class="pdp-sample" {{ block.shopify_attributes }}>
+                  {%- render 'icon', name: 'sofa', size: 18 -%}
+                  <div class="pdp-sample__copy">
+                    <strong>{{ block.settings.heading | escape }}</strong>
+                    {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+                  </div>
+                  {%- form 'product', sample, id: sample_form, class: 'pdp-sample__form', data-product-form: '', novalidate: 'novalidate' -%}
+                    <input type="hidden" name="id" value="{{ sample.selected_or_first_available_variant.id }}">
+                    <input type="hidden" name="properties[{{ 'products.sample_for' | t }}]" value="{{ product.title | escape }}">
+                    <input type="hidden" name="properties[{{ 'products.sample_option' | t }}]" value="{{ current_variant.title | escape }}" data-sample-option>
+                    <button class="btn btn--outline btn--sm" type="submit" name="add"><span>{{ block.settings.button_label | escape }}</span></button>
+                  {%- endform -%}
+                </div>
+              {%- elsif request.design_mode -%}
+                <p class="setup-hint" {{ block.shopify_attributes }}>{{ 'products.sample_hint' | t }}</p>
+              {%- endif -%}
+
+            {%- when 'benefit_list', 'urgency', 'discount_code', 'checkpoints' -%}
+              {%- render 'pp-product-block', block: block, product: product, btn_class: 'btn btn--sm' -%}
+
+            {%- when 'quantity' -%}
+              <div class="ppb ppb-qty" {{ block.shopify_attributes }}>
+                {%- if block.settings.label != blank -%}<p class="ppb-qty__label" aria-hidden="true">{{ block.settings.label | escape }}</p>{%- endif -%}
+                {%- assign ppb_qty_id = 'QtyBlock-' | append: section.id -%}
+                <div class="buy__row ppb-qty__row">{%- render 'quantity-input', id: ppb_qty_id, value: 1, min: 1, label: product.title, form: form_id -%}</div>
+              </div>
+
+            {%- when 'variant_picker' -%}
+              {%- liquid
+                assign guide_html = block.settings.size_guide_page.content | default: block.settings.size_guide_text
+                assign guide_id = 'SizeGuide-' | append: section.id
+              -%}
+              <div {{ block.shopify_attributes }}>
+                {%- render 'variant-picker', product: product, form_id: form_id, uid: section.id, guide_id: guide_id, guide_option: block.settings.size_guide_option, guide_label: block.settings.size_guide_label, has_guide: guide_html, label_prefix: block.settings.label_prefix -%}
+              </div>
+              {%- if guide_html != blank -%}
+                <dialog class="modal modal--drawer" id="{{ guide_id }}" aria-labelledby="{{ guide_id }}-title">
+                  <div class="modal__card">
+                    <button class="icon-btn modal__close" type="button" data-dialog-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 20 %}</button>
+                    <h2 class="h3 modal__title" id="{{ guide_id }}-title">{{ block.settings.size_guide_title | default: block.settings.size_guide_page.title | escape }}</h2>
+                    <div class="rte modal__body">{{ guide_html }}</div>
+                    {%- render 'product-specs', product: product, compact: true -%}
+                  </div>
+                </dialog>
+              {%- endif -%}
+
+            {%- when 'quantity_breaks' -%}
+              <div class="pdp__qb" {{ block.shopify_attributes }}>
+                {%- render 'pp-quantity-breaks', product: product, variant: current_variant, form_id: form_id, heading: block.settings.heading, uid: section.id -%}
+              </div>
+
+            {%- when 'bundle' -%}
+              <div class="pdp__bundle" {{ block.shopify_attributes }}>
+                {%- render 'pp-bundle', product: product, variant: current_variant, heading: block.settings.heading -%}
+              </div>
+
+            {%- when 'buy_buttons' -%}
+              <div class="pdp__buy" {{ block.shopify_attributes }}>
+                {%- assign qty_note = block.settings.qty_note -%}
+                {%- liquid
+                  assign ppb_show_qty = block.settings.show_qty
+                  for qb in section.blocks
+                    if qb.type == 'quantity'
+                      assign ppb_show_qty = false
+                    endif
+                  endfor
+                -%}
+                {%- render 'product-form', product: product, form_id: form_id, variant: current_variant, show_qty: ppb_show_qty, inline_qty: block.settings.inline_qty, show_buy_now: block.settings.show_buy_now, show_wishlist: block.settings.show_wishlist, qty_note: qty_note -%}
+              </div>
+
+            {%- when 'reassurance' -%}
+              <ul class="reassure color-{{ block.settings.color_scheme }}" role="list" {{ block.shopify_attributes }}>
+                {%- for i in (1..4) -%}
+                  {%- assign key = 'text_' | append: i -%}
+                  {%- assign ikey = 'icon_' | append: i -%}
+                  {%- if block.settings[key] != blank -%}
+                    <li>{%- if block.settings[ikey] != 'none' -%}{%- render 'icon', name: block.settings[ikey], size: 18 -%}{%- endif -%}<span>{{ block.settings[key] | escape }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'shipping_note' -%}
+              {%- if block.settings.text != blank -%}<p class="ship-note color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>{%- render 'icon', name: block.settings.icon, size: 18 -%}<span>{{ block.settings.text | escape }}</span></p>{%- endif -%}
+
+            {%- when 'collapsible' -%}
+              {%- render 'detail-row', block: block, product: product, compact: true -%}
+
+            {%- when 'share' -%}
+              <button class="link-underline pdp__share" type="button" data-share data-url="{{ request.origin }}{{ product.url }}" data-title="{{ product.title | escape }}" {{ block.shopify_attributes }}>{% render 'icon', name: 'arrow-right', size: 16 %} {{ 'products.share' | t }}</button>
+
+            {%- when 'custom_liquid' -%}
+              <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if s.sticky_bar and product.available -%}
+    <div class="sticky-buy color-{{ s.color_scheme }}" data-sticky-bar aria-hidden="true">
+      <div class="sticky-buy__media">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</div>
+      <div class="sticky-buy__info">
+        <p class="sticky-buy__title">{{ product.title | escape }}</p>
+        <div class="sticky-buy__meta" data-sticky-price>{%- render 'price', product: product, variant: current_variant -%}</div>
+      </div>
+      <button class="btn btn--solid btn--sm" type="submit" form="{{ form_id }}" name="add" tabindex="-1" data-sticky-add>{{ 'products.add_to_cart' | t }}</button>
+    </div>
+  {%- endif -%}
+</product-info>
+
+{%- comment -%} Product structured data {%- endcomment -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if product.featured_media -%}"image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+    "description": {{ product.description | strip_html | json }},
+    {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
+    {%- if current_variant.barcode != blank -%}"gtin": {{ current_variant.barcode | json }},{%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    {%- assign r = product.metafields.reviews.rating.value -%}
+    {%- if r != blank -%}
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{ r.rating | json }}, "bestRating": {{ r.scale_max | json }}, "reviewCount": {{ product.metafields.reviews.rating_count.value | default: 1 | json }} },
+    {%- endif -%}
+    "offers": [
+      {%- for variant in product.variants -%}
+        { "@type": "Offer", {% if variant.sku != blank %}"sku": {{ variant.sku | json }},{% endif %} "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}", "price": {{ variant.price | divided_by: 100.00 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }}, "url": {{ request.origin | append: variant.url | json }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "t:sections.main-product.settings.show_breadcrumb.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "thumbs_position",
+      "label": "t:sections.main-product.settings.thumbs_position.label",
+      "options": [
+        {
+          "value": "below",
+          "label": "t:sections.main-product.settings.thumbs_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.main-product.settings.thumbs_position.options__2.label"
+        }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "checkbox",
+      "id": "lifestyle_first",
+      "label": "t:sections.main-product.settings.lifestyle_first.label",
+      "default": true,
+      "info": "t:sections.main-product.settings.lifestyle_first.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "t:sections.main-product.settings.enable_zoom.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "zoom_hint",
+      "label": "t:sections.main-product.settings.zoom_hint.label"
+    },
+    {
+      "type": "text",
+      "id": "stage_chip",
+      "label": "t:sections.main-product.settings.stage_chip.label",
+      "default": "Just in"
+    },
+    {
+      "type": "text",
+      "id": "stage_caption",
+      "label": "t:sections.main-product.settings.stage_caption.label",
+      "info": "t:sections.main-product.settings.stage_caption.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_float",
+      "label": "t:sections.main-product.settings.show_float.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "t:sections.main-product.settings.show_badge.label",
+      "default": false,
+      "info": "t:sections.main-product.settings.show_badge.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "t:sections.main-product.settings.show_wishlist.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_bar",
+      "label": "t:sections.main-product.settings.sticky_bar.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.main-product.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "kicker",
+      "name": "t:sections.main-product.blocks.kicker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main-product.blocks.kicker.settings.source.label",
+          "options": [
+            {
+              "value": "type",
+              "label": "t:sections.main-product.blocks.kicker.settings.source.options__1.label"
+            },
+            {
+              "value": "collection",
+              "label": "t:sections.main-product.blocks.kicker.settings.source.options__2.label"
+            },
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.kicker.settings.source.options__3.label"
+            }
+          ],
+          "default": "type"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.kicker.settings.text.label",
+          "info": "t:sections.main-product.blocks.kicker.settings.text.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_save",
+          "label": "t:sections.main-product.blocks.kicker.settings.show_save.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main-product.blocks.title.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "t:sections.main-product.blocks.title.settings.show_vendor.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main-product.blocks.description.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.description.settings.text.label",
+          "info": "t:sections.main-product.blocks.description.settings.text.info"
+        },
+        {
+          "type": "range",
+          "id": "words",
+          "label": "t:sections.main-product.blocks.description.settings.words.label",
+          "min": 10,
+          "max": 60,
+          "step": 5,
+          "default": 25
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "t:sections.main-product.blocks.rating.name",
+      "limit": 1
+    },
+    {
+      "type": "divider",
+      "name": "t:sections.main-product.blocks.divider.name"
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main-product.blocks.price.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_stock",
+          "label": "t:sections.main-product.blocks.price.settings.show_stock.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rating",
+          "label": "t:sections.main-product.blocks.price.settings.show_rating.label",
+          "default": true,
+          "info": "t:sections.main-product.blocks.price.settings.show_rating.info"
+        }
+      ]
+    },
+    {
+      "type": "gift_line",
+      "name": "t:sections.main-product.blocks.gift_line.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.gift_line.settings.text.label",
+          "default": "Friendly support on every order.",
+          "info": "t:sections.main-product.blocks.gift_line.settings.text.info"
+        }
+      ]
+    },
+    {
+      "type": "fit_note",
+      "name": "t:sections.main-product.blocks.fit_note.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.fit_note.settings.text.label",
+          "default": "True to size with adjustable ties.",
+          "info": "t:sections.main-product.blocks.fit_note.settings.text.info"
+        }
+      ]
+    },
+    {
+      "type": "material_line",
+      "name": "t:sections.main-product.blocks.material_line.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.material_line.settings.text.label",
+          "placeholder": "t:sections.main-product.blocks.material_line.settings.text.placeholder",
+          "info": "t:sections.main-product.blocks.material_line.settings.text.info"
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "t:sections.main-product.blocks.inventory.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_in_stock",
+          "label": "t:sections.main-product.blocks.inventory.settings.show_in_stock.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "in_stock_text",
+          "label": "t:sections.main-product.blocks.inventory.settings.in_stock_text.label",
+          "default": "In stock — ships within 24 hours"
+        },
+        {
+          "type": "range",
+          "id": "threshold",
+          "label": "t:sections.main-product.blocks.inventory.settings.threshold.label",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    },
+    {
+      "type": "highlights",
+      "name": "t:sections.main-product.blocks.highlights.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "t:sections.main-product.blocks.highlights.settings.items.label",
+          "default": "Fast charging\nLong battery life\nEasy pairing",
+          "info": "t:sections.main-product.blocks.highlights.settings.items.info"
+        }
+      ]
+    },
+    {
+      "type": "benefit_list",
+      "name": "t:sections.main-product.blocks.benefit_list.name_2",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main-product.blocks.benefit_list.settings.source.label",
+          "default": "product",
+          "options": [
+            {
+              "value": "product",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.source.options__1.label_2"
+            },
+            {
+              "value": "block",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.source.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "t:sections.main-product.blocks.benefit_list.settings.items.label",
+          "default": "✨ Thoughtfully made\n📦 Carefully packed\n💬 Here to help",
+          "info": "t:sections.main-product.blocks.benefit_list.settings.items.info_2"
+        },
+        {
+          "type": "select",
+          "id": "marker",
+          "label": "t:sections.main-product.blocks.benefit_list.settings.marker.label",
+          "default": "emoji",
+          "options": [
+            {
+              "value": "emoji",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.marker.options__1.label_2"
+            },
+            {
+              "value": "check",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.marker.options__2.label_2"
+            },
+            {
+              "value": "dot",
+              "label": "t:sections.main-product.blocks.benefit_list.settings.marker.options__3.label_2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "urgency",
+      "name": "t:sections.main-product.blocks.urgency.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.urgency.settings.paragraph__1.content"
+        },
+        {
+          "type": "select",
+          "id": "mode",
+          "label": "t:sections.main-product.blocks.urgency.settings.mode.label",
+          "default": "cutoff",
+          "options": [
+            {
+              "value": "cutoff",
+              "label": "t:sections.main-product.blocks.urgency.settings.mode.options__1.label"
+            },
+            {
+              "value": "text",
+              "label": "t:sections.main-product.blocks.urgency.settings.mode.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "cutoff_hour",
+          "label": "t:sections.main-product.blocks.urgency.settings.cutoff_hour.label",
+          "min": 8,
+          "max": 23,
+          "step": 1,
+          "default": 14
+        },
+        {
+          "type": "checkbox",
+          "id": "weekdays_only",
+          "label": "t:sections.main-product.blocks.urgency.settings.weekdays_only.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "before_text",
+          "label": "t:sections.main-product.blocks.urgency.settings.before_text.label",
+          "default": "Order within [time] to ship today",
+          "info": "t:sections.main-product.blocks.urgency.settings.before_text.info"
+        },
+        {
+          "type": "text",
+          "id": "after_text",
+          "label": "t:sections.main-product.blocks.urgency.settings.after_text.label",
+          "default": "Order now to ship on the next dispatch day"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.urgency.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.main-product.blocks.urgency.settings.icon.label",
+          "default": "clock",
+          "options": [
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__1.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__2.label_2"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__3.label_2"
+            },
+            {
+              "value": "bolt",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__4.label_2"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__5.label_2"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.urgency.settings.icon.options__6.label_2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "discount_code",
+      "name": "t:sections.main-product.blocks.discount_code.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.discount_code.settings.paragraph__1.content"
+        },
+        {
+          "type": "text",
+          "id": "code",
+          "label": "t:sections.main-product.blocks.discount_code.settings.code.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main-product.blocks.discount_code.settings.title.label",
+          "default": "Extra savings"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.discount_code.settings.text.label",
+          "default": "Use code"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.main-product.blocks.discount_code.settings.button_label.label",
+          "default": "Apply"
+        },
+        {
+          "type": "text",
+          "id": "applied_label",
+          "label": "t:sections.main-product.blocks.discount_code.settings.applied_label.label",
+          "default": "Applied"
+        }
+      ]
+    },
+    {
+      "type": "checkpoints",
+      "name": "t:sections.main-product.blocks.checkpoints.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.checkpoints.settings.paragraph__1.content_2"
+        },
+        {
+          "type": "range",
+          "id": "ship_days",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.ship_days.label",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "min_days",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.min_days.label",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "max_days",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.max_days.label",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 7
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_weekends",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.skip_weekends.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "ordered_label",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.ordered_label.label",
+          "default": "Ordered"
+        },
+        {
+          "type": "text",
+          "id": "shipped_label",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.shipped_label.label",
+          "default": "Ships"
+        },
+        {
+          "type": "text",
+          "id": "delivered_label",
+          "label": "t:sections.main-product.blocks.checkpoints.settings.delivered_label.label",
+          "default": "Delivered"
+        }
+      ]
+    },
+    {
+      "type": "quantity",
+      "name": "t:sections.main-product.blocks.quantity.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.quantity.settings.paragraph__1.content"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main-product.blocks.quantity.settings.label.label",
+          "default": "Quantity"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main-product.blocks.variant_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label_prefix",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.label_prefix.label",
+          "default": "Select",
+          "info": "t:sections.main-product.blocks.variant_picker.settings.label_prefix.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.variant_picker.settings.header__2.content"
+        },
+        {
+          "type": "text",
+          "id": "size_guide_option",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.size_guide_option.label",
+          "default": "Size",
+          "info": "t:sections.main-product.blocks.variant_picker.settings.size_guide_option.info"
+        },
+        {
+          "type": "text",
+          "id": "size_guide_label",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.size_guide_label.label",
+          "default": "Size Guide"
+        },
+        {
+          "type": "text",
+          "id": "size_guide_title",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.size_guide_title.label",
+          "default": "Size guide"
+        },
+        {
+          "type": "page",
+          "id": "size_guide_page",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.size_guide_page.label"
+        },
+        {
+          "type": "richtext",
+          "id": "size_guide_text",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.size_guide_text.label",
+          "default": "<p>Not sure which option to choose? Check the specifications or contact us and we'll help.</p>"
+        }
+      ]
+    },
+    {
+      "type": "quantity_breaks",
+      "name": "t:sections.main-product.blocks.quantity_breaks.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main-product.blocks.quantity_breaks.settings.heading.label",
+          "default": "Buy more, save more"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.quantity_breaks.settings.paragraph__2.content"
+        }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "t:sections.main-product.blocks.bundle.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main-product.blocks.bundle.settings.heading.label",
+          "default": "Pairs well with"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.bundle.settings.paragraph__2.content"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main-product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_qty",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_qty.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "inline_qty",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.inline_qty.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_buy_now",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_buy_now.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_wishlist",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.show_wishlist.label",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "qty_note",
+          "label": "t:sections.main-product.blocks.buy_buttons.settings.qty_note.label"
+        }
+      ]
+    },
+    {
+      "type": "reassurance",
+      "name": "t:sections.main-product.blocks.reassurance.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_1.label",
+          "default": "Free shipping over $75"
+        },
+        {
+          "type": "select",
+          "id": "icon_1",
+          "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__1.label"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__2.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__3.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__4.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__5.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__6.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__7.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__8.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__9.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__10.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__11.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__12.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__13.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__14.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__15.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__16.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__17.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__18.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__19.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__20.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__21.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__22.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__23.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__24.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__25.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__26.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__27.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__28.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__29.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__30.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__31.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__32.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__33.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__34.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__35.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__36.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__37.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__38.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__39.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__40.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__41.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__42.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__43.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__44.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__45.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__46.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_1.options__47.label"
+            }
+          ],
+          "default": "shield-check"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_2.label",
+          "default": "30-day easy returns"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__1.label"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__2.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__3.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__4.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__5.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__6.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__7.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__8.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__9.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__10.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__11.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__12.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__13.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__14.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__15.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__16.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__17.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__18.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__19.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__20.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__21.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__22.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__23.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__24.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__25.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__26.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__27.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__28.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__29.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__30.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__31.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__32.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__33.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__34.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__35.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__36.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__37.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__38.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__39.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__40.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__41.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__42.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__43.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__44.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__45.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__46.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_2.options__47.label"
+            }
+          ],
+          "default": "move"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_3.label",
+          "default": "Secure checkout"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__1.label"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__2.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__3.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__4.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__5.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__6.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__7.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__8.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__9.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__10.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__11.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__12.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__13.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__14.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__15.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__16.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__17.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__18.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__19.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__20.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__21.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__22.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__23.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__24.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__25.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__26.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__27.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__28.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__29.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__30.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__31.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__32.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__33.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__34.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__35.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__36.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__37.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__38.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__39.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__40.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__41.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__42.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__43.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__44.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__45.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__46.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_3.options__47.label"
+            }
+          ],
+          "default": "droplets"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "t:sections.main-product.blocks.reassurance.settings.text_4.label",
+          "default": "Complimentary gift packaging"
+        },
+        {
+          "type": "select",
+          "id": "icon_4",
+          "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__1.label"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__2.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__3.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__4.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__5.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__6.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__7.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__8.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__9.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__10.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__11.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__12.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__13.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__14.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__15.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__16.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__17.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__18.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__19.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__20.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__21.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__22.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__23.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__24.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__25.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__26.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__27.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__28.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__29.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__30.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__31.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__32.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__33.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__34.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__35.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__36.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__37.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__38.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__39.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__40.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__41.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__42.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__43.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__44.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__45.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__46.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.reassurance.settings.icon_4.options__47.label"
+            }
+          ],
+          "default": "return"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.main-product.blocks.reassurance.settings.color_scheme.label",
+          "default": "scheme-2"
+        }
+      ]
+    },
+    {
+      "type": "shipping_note",
+      "name": "t:sections.main-product.blocks.shipping_note.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.shipping_note.settings.text.label",
+          "default": "Secure checkout"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.main-product.blocks.shipping_note.settings.icon.label",
+          "options": [
+            {
+              "value": "sparkle",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__1.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__2.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__3.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__4.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__5.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__6.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__7.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__8.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__9.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__10.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__11.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__12.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__13.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__14.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__15.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__16.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__17.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__18.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__19.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__20.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__21.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__22.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__23.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__24.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__25.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__26.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__27.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__28.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__29.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__30.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__31.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__32.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__33.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__34.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__35.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__36.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__37.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__38.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__39.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__40.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__41.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__42.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__43.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__44.label"
+            },
+            {
+              "value": "heart-hand",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__45.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__46.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.main-product.blocks.shipping_note.settings.icon.options__47.label"
+            }
+          ],
+          "default": "shield-check"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.main-product.blocks.shipping_note.settings.color_scheme.label",
+          "default": "scheme-1"
+        }
+      ]
+    },
+    {
+      "type": "collapsible",
+      "name": "t:sections.main-product.blocks.collapsible.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main-product.blocks.collapsible.settings.heading.label",
+          "default": "Shipping & Delivery"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.main-product.blocks.collapsible.settings.open.label",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main-product.blocks.collapsible.settings.source.label",
+          "options": [
+            {
+              "value": "custom",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__1.label"
+            },
+            {
+              "value": "description",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__2.label"
+            },
+            {
+              "value": "care",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__3.label"
+            },
+            {
+              "value": "materials",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__4.label"
+            },
+            {
+              "value": "shipping",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__5.label"
+            },
+            {
+              "value": "story",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__6.label"
+            },
+            {
+              "value": "dimensions",
+              "label": "t:sections.main-product.blocks.collapsible.settings.source.options__7.label"
+            }
+          ],
+          "default": "custom"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main-product.blocks.collapsible.settings.content.label",
+          "default": "<p>Free standard shipping on orders over $75. Orders typically ship within 1–2 business days.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main-product.blocks.collapsible.settings.page.label"
+        }
+      ]
+    },
+    {
+      "type": "share",
+      "name": "t:sections.main-product.blocks.share.name",
+      "limit": 1
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.main-product.blocks.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.main-product.blocks.custom_liquid.settings.custom_liquid.label"
+        }
+      ]
+    },
+    {
+      "type": "delivery",
+      "name": "t:sections.main-product.blocks.delivery.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "t:sections.main-product.blocks.delivery.settings.card_title.label",
+          "default": "Delivery & returns"
+        },
+        {
+          "type": "text",
+          "id": "shipping_title",
+          "label": "t:sections.main-product.blocks.delivery.settings.shipping_title.label",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "shipping_text",
+          "label": "t:sections.main-product.blocks.delivery.settings.shipping_text.label",
+          "default": "On orders over $75"
+        },
+        {
+          "type": "text",
+          "id": "delivery_title",
+          "label": "t:sections.main-product.blocks.delivery.settings.delivery_title.label",
+          "default": "Delivery"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.delivery.settings.paragraph__5.content"
+        },
+        {
+          "type": "text",
+          "id": "white_glove_text",
+          "label": "t:sections.main-product.blocks.delivery.settings.white_glove_text.label",
+          "default": "Sent pressed and folded in tissue, in recycled packaging.",
+          "info": "t:sections.main-product.blocks.delivery.settings.white_glove_text.info"
+        },
+        {
+          "type": "text",
+          "id": "returns_title",
+          "label": "t:sections.main-product.blocks.delivery.settings.returns_title.label",
+          "default": "Returns"
+        },
+        {
+          "type": "text",
+          "id": "returns_text",
+          "label": "t:sections.main-product.blocks.delivery.settings.returns_text.label",
+          "default": "30-day easy returns"
+        },
+        {
+          "type": "text",
+          "id": "details_label",
+          "label": "t:sections.main-product.blocks.delivery.settings.details_label.label",
+          "default": "Shipping details"
+        },
+        {
+          "type": "richtext",
+          "id": "details_text",
+          "label": "t:sections.main-product.blocks.delivery.settings.details_text.label",
+          "default": "<p>Orders are packed within 1–2 business days. Free standard shipping applies automatically on qualifying orders.</p>"
+        }
+      ]
+    },
+    {
+      "type": "payment",
+      "name": "t:sections.main-product.blocks.payment.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.payment.settings.text.label",
+          "default": "Secure checkout"
+        }
+      ]
+    },
+    {
+      "type": "dimensions",
+      "name": "t:sections.main-product.blocks.dimensions.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.dimensions.settings.paragraph__1.content"
+        },
+        {
+          "type": "text",
+          "id": "fits_text",
+          "label": "t:sections.main-product.blocks.dimensions.settings.fits_text.label",
+          "placeholder": "t:sections.main-product.blocks.dimensions.settings.fits_text.placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_guide_link",
+          "label": "t:sections.main-product.blocks.dimensions.settings.show_guide_link.label",
+          "default": true,
+          "info": "t:sections.main-product.blocks.dimensions.settings.show_guide_link.info"
+        },
+        {
+          "type": "text",
+          "id": "guide_label",
+          "label": "t:sections.main-product.blocks.dimensions.settings.guide_label.label",
+          "default": "Dimensions & size guide"
+        }
+      ]
+    },
+    {
+      "type": "sample",
+      "name": "t:sections.main-product.blocks.sample.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "sample_product",
+          "label": "t:sections.main-product.blocks.sample.settings.sample_product.label",
+          "info": "t:sections.main-product.blocks.sample.settings.sample_product.info"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main-product.blocks.sample.settings.heading.label",
+          "default": "Not sure on the finish?"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main-product.blocks.sample.settings.text.label",
+          "default": "Not sure which one to choose? We can help."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.main-product.blocks.sample.settings.button_label.label",
+          "default": "Order a free sample"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

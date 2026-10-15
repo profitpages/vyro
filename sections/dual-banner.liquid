@@ -1,0 +1,127 @@
+{%- comment -%}
+  Dual banner — two tall editorial images side by side (e.g. Women / Men), each with an eyebrow, a serif title and a link.
+  Text sits on a soft shade at the bottom of each image. Stacks on phones.
+{%- endcomment -%}
+{{ 'section-signature-more.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section{% if s.full_width %} section--flush{% endif %} color-{{ s.color_scheme }}">
+  <div class="{% unless s.full_width %}page-width{% endunless %}">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, align: 'center' -%}
+    <div class="duo{% if s.full_width %} duo--full{% endif %}" style="--duo-h: {{ s.height }}px;">
+      {%- for block in section.blocks limit: 2 -%}
+        {%- assign b = block.settings -%}
+        {%- assign art = 'dress' -%}{%- if forloop.index == 2 -%}{%- assign art = 'coat' -%}{%- endif -%}
+        <a class="duo__item" href="{{ b.link | default: routes.all_products_collection_url }}" data-reveal style="--i: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
+          <span class="duo__media">{%- render 'responsive-image', image: b.image, max: 1600, sizes: '(min-width: 750px) 50vw, 100vw', class: 'duo__img', art: art -%}</span>
+          <span class="duo__shade" aria-hidden="true"></span>
+          <span class="duo__copy">
+            {%- if b.kicker != blank -%}<span class="kicker duo__kicker">{{ b.kicker | escape }}</span>{%- endif -%}
+            <span class="duo__title">{{ b.title | escape }}</span>
+            {%- if b.link_label != blank -%}<span class="duo__link">{{ b.link_label | escape }}</span>{%- endif -%}
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.dual-banner.name",
+  "class": "section-dual-banner",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.dual-banner.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.dual-banner.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:sections.dual-banner.settings.height.label",
+      "min": 420,
+      "max": 860,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.dual-banner.settings.full_width.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.dual-banner.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "t:sections.dual-banner.blocks.panel.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.dual-banner.blocks.panel.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "t:sections.dual-banner.blocks.panel.settings.kicker.label",
+          "default": "Just in"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.dual-banner.blocks.panel.settings.title.label",
+          "default": "New arrivals"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.dual-banner.blocks.panel.settings.link_label.label",
+          "default": "Shop new arrivals"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.dual-banner.blocks.panel.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.dual-banner.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "panel",
+          "settings": {
+            "kicker": "Just in",
+            "title": "New arrivals",
+            "link_label": "Shop new arrivals"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "kicker": "Considered essentials",
+            "title": "Best sellers",
+            "link_label": "Shop best sellers"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

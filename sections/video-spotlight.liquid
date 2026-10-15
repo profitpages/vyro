@@ -1,0 +1,166 @@
+{%- comment -%}
+  Video spotlight (Vyro addition) — a rounded (or edge-to-edge) muted video loop with a headline, line and buttons
+  over a soft shade, plus a small play/pause pill. The loop only plays on its own when the visitor allows motion; with
+  reduced motion it waits on its poster until play is pressed. Uses a Shopify-hosted video; the poster is the image
+  setting or the video's own preview.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign poster = s.poster | default: s.video.preview_image
+-%}
+<section class="{% unless s.full_width %}section {% endunless %}color-{{ s.color_scheme }}">
+  <video-spotlight class="vvideo vvideo--{{ s.text_position }}{% if s.full_width %} vvideo--full{% else %} page-width{% endif %}" style="--vvideo-h: {{ s.height }}vh; --shade: {{ s.shade | divided_by: 100.0 }};">
+    <div class="vvideo__frame">
+      {%- if s.video != blank -%}
+        {{ s.video | video_tag: muted: true, loop: true, playsinline: true, controls: false, preload: 'metadata', class: 'vvideo__media', image_size: '1600x' }}
+      {%- else -%}
+        {%- render 'responsive-image', image: poster, max: 2400, sizes: '100vw', class: 'vvideo__media', art: 'scene', tone: 'light' -%}
+      {%- endif -%}
+      <div class="vvideo__shade" aria-hidden="true"></div>
+      <div class="vvideo__copy">
+        {%- if s.kicker != blank -%}<p class="kicker vvideo__kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="vvideo__title">{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<p class="vvideo__text">{{ s.text | escape }}</p>{%- endif -%}
+        {%- if s.button_label != blank or s.link_label != blank -%}
+          <div class="vvideo__actions">
+            {%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}
+            {%- if s.link_label != blank -%}<a class="vlink vvideo__link" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if s.video != blank -%}
+        <button class="vvideo__toggle" type="button" data-video-toggle aria-pressed="false" data-label-play="{{ s.play_label | escape }}" data-label-pause="{{ s.pause_label | escape }}" aria-label="{{ s.play_label | escape }}">
+          <span class="vvideo__ic vvideo__ic--play">{%- render 'icon', name: 'play', size: 16 -%}</span>
+          <span class="vvideo__ic vvideo__ic--pause" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      {%- endif -%}
+    </div>
+  </video-spotlight>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.video-spotlight.name",
+  "class": "section-video-spotlight",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.video-spotlight.settings.video.label",
+      "info": "t:sections.video-spotlight.settings.video.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "t:sections.video-spotlight.settings.poster.label",
+      "info": "t:sections.video-spotlight.settings.poster.info"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:sections.video-spotlight.settings.height.label",
+      "min": 50,
+      "max": 90,
+      "step": 5,
+      "unit": "vh",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "shade",
+      "label": "t:sections.video-spotlight.settings.shade.label",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "t:sections.video-spotlight.settings.text_position.label",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "t:sections.video-spotlight.settings.text_position.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.video-spotlight.settings.text_position.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.video-spotlight.settings.full_width.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.video-spotlight.settings.kicker.label",
+      "default": "In motion"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.video-spotlight.settings.heading.label",
+      "default": "See it in action."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.video-spotlight.settings.text.label",
+      "default": "A closer look at how it fits into your day."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.video-spotlight.settings.button_label.label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.video-spotlight.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.video-spotlight.settings.link_label.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.video-spotlight.settings.link.label"
+    },
+    {
+      "type": "text",
+      "id": "play_label",
+      "label": "t:sections.video-spotlight.settings.play_label.label",
+      "default": "Play video"
+    },
+    {
+      "type": "text",
+      "id": "pause_label",
+      "label": "t:sections.video-spotlight.settings.pause_label.label",
+      "default": "Pause video"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.video-spotlight.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video-spotlight.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

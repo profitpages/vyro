@@ -1,0 +1,134 @@
+{%- comment -%}
+  Before / after (Vyro addition) — two photos stacked; a vertical handle reveals one over the other. The handle is
+  a real range input (arrow keys, screen readers), with small pill labels in the corners.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align -%}
+    <image-compare class="vcompare" style="--pos: {{ s.start }}%; --ratio: {{ s.ratio }};">
+      <div class="vcompare__layer vcompare__layer--after">
+        {%- render 'responsive-image', image: s.image_after, max: 2000, sizes: '(min-width: 1200px) 1200px, 94vw', class: 'vcompare__img', art: 'scene', tone: 'light' -%}
+        {%- if s.label_after != blank -%}<span class="vcompare__tag vcompare__tag--after">{{ s.label_after | escape }}</span>{%- endif -%}
+      </div>
+      <div class="vcompare__layer vcompare__layer--before" aria-hidden="true">
+        {%- render 'responsive-image', image: s.image_before, max: 2000, sizes: '(min-width: 1200px) 1200px, 94vw', class: 'vcompare__img', art: 'image', tone: 'light' -%}
+        {%- if s.label_before != blank -%}<span class="vcompare__tag">{{ s.label_before | escape }}</span>{%- endif -%}
+      </div>
+      <span class="vcompare__handle" aria-hidden="true"><span class="vcompare__knob">{%- render 'icon', name: 'chevron-left', size: 14 -%}{%- render 'icon', name: 'chevron-right', size: 14 -%}</span></span>
+      <input class="vcompare__range" type="range" min="0" max="100" step="1" value="{{ s.start }}" aria-label="{{ s.slider_label | escape }}" data-compare-range>
+    </image-compare>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.image-compare.name",
+  "class": "section-image-compare",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "t:sections.image-compare.settings.image_before.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "t:sections.image-compare.settings.image_after.label"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "label": "t:sections.image-compare.settings.label_before.label",
+      "default": "Before"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "label": "t:sections.image-compare.settings.label_after.label",
+      "default": "After"
+    },
+    {
+      "type": "text",
+      "id": "slider_label",
+      "label": "t:sections.image-compare.settings.slider_label.label",
+      "default": "Drag to compare"
+    },
+    {
+      "type": "range",
+      "id": "start",
+      "label": "t:sections.image-compare.settings.start.label",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:sections.image-compare.settings.ratio.label",
+      "default": "1.78",
+      "options": [
+        {
+          "value": "1.78",
+          "label": "t:sections.image-compare.settings.ratio.options__1.label"
+        },
+        {
+          "value": "1.5",
+          "label": "t:sections.image-compare.settings.ratio.options__2.label"
+        },
+        {
+          "value": "1",
+          "label": "t:sections.image-compare.settings.ratio.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.image-compare.settings.kicker.label",
+      "default": "See the difference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.image-compare.settings.heading.label",
+      "default": "Before and after."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.image-compare.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.image-compare.settings.heading_align.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.image-compare.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-compare.settings.heading_align.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.image-compare.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image-compare.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

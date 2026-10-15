@@ -1,0 +1,422 @@
+{%- comment -%} Benefits / Key benefits — soft panel with frosted feature cards. Used on home and product pages. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.section_scheme }}">
+  <div class="page-width">
+    <div class="{% if s.style == 'panel' %}panel color-{{ s.color_scheme }}{% endif %} benefits benefits--{{ s.style }}">
+      {%- if s.style == 'standard' -%}
+        <header class="benefits__head">
+          {%- if s.kicker != blank -%}<p class="kicker kicker--accent">{{ s.kicker | escape }}</p>{%- endif -%}
+          <div class="benefits__statement">
+            {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+            {%- if s.text != blank -%}<div class="rte sec-head__text">{{ s.text }}</div>{%- endif -%}
+          </div>
+        </header>
+      {%- else -%}
+        {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text -%}
+      {%- endif -%}
+      <ul class="feature-grid" role="list" style="--cols: {{ s.columns }};">
+        {%- for block in section.blocks -%}
+          <li class="feature" data-reveal {{ block.shopify_attributes }}>
+            <span class="feature__icon">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 28, height: 28 }}
+              {%- else -%}
+                {%- render 'icon', name: block.settings.icon, size: 22 -%}
+              {%- endif -%}
+            </span>
+            {%- if block.settings.title != blank -%}<h3 class="feature__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="feature__text rte">{{ block.settings.text }}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.benefits.name",
+  "class": "section-benefits",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.benefits.settings.kicker.label",
+      "default": "Our standard"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.benefits.settings.heading.label",
+      "default": "Made to be used, and kept for years."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.benefits.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.benefits.settings.style.label",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.benefits.settings.style.options__1.label"
+        },
+        {
+          "value": "cards",
+          "label": "t:sections.benefits.settings.style.options__2.label"
+        },
+        {
+          "value": "panel",
+          "label": "t:sections.benefits.settings.style.options__3.label"
+        },
+        {
+          "value": "pills",
+          "label": "t:sections.benefits.settings.style.options__4.label"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.benefits.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.benefits.settings.color_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "section_scheme",
+      "label": "t:sections.benefits.settings.section_scheme.label",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "t:sections.benefits.blocks.benefit.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.benefits.blocks.benefit.settings.icon.label",
+          "options": [
+            {
+              "value": "sparkle",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__1.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__2.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__3.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__4.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__5.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__6.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__7.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__8.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__9.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__10.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__11.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__12.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__13.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__14.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__15.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__16.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__17.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__18.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__19.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__20.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__21.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__22.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__23.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__24.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__25.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__26.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__27.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__28.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__29.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__30.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__31.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__32.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__33.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__34.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__35.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__36.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__37.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__38.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__39.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__40.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__41.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__42.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__43.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__44.label"
+            },
+            {
+              "value": "shield",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__45.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__46.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__47.label"
+            },
+            {
+              "value": "heart-hand",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__48.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__49.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.benefits.blocks.benefit.settings.icon.options__50.label"
+            }
+          ],
+          "default": "sparkle"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.benefits.blocks.benefit.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.benefits.blocks.benefit.settings.title.label",
+          "default": "Built to last"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.benefits.blocks.benefit.settings.text.label",
+          "default": "<p>Light and easy to take wherever you go.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.benefits.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Quality checked",
+            "text": "<p>Checked carefully before it leaves us.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Built to last",
+            "text": "<p>Careful design and quality materials, made for everyday use.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sun",
+            "title": "Easy returns",
+            "text": "<p>Built to last and easy to live with, season after season.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "t:sections.benefits.presets.presets__2.name",
+      "settings": {
+        "kicker": "Why you’ll love it",
+        "heading": "Key benefits",
+        "style": "pills",
+        "columns": 5,
+        "section_scheme": "scheme-1"
+      },
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Easy to clean",
+            "text": ""
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sun",
+            "title": "Considered",
+            "text": ""
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Delivered with care",
+            "text": ""
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Lightweight",
+            "text": ""
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Long-lasting",
+            "text": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

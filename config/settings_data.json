@@ -1,0 +1,147 @@
+{
+  "current": {
+    "logo_width": 150,
+    "wordmark_style": "spaced",
+    "wordmark_font": "heading",
+    "wordmark_icon": "initial",
+    "type_heading_font": "space_grotesk_n7",
+    "type_body_font": "inter_n4",
+    "heading_scale": 100,
+    "body_scale": 100,
+    "title_case": "uppercase",
+    "heading_case": "uppercase",
+    "page_width": 1280,
+    "section_spacing": 96,
+    "radius_card": 14,
+    "radius_image": 14,
+    "radius_button": 8,
+    "button_weight": "700",
+    "animations_enable": true,
+    "reveal_enable": true,
+    "parallax_enable": false,
+    "shadow_intensity": 40,
+    "card_style": "bordered",
+    "card_ratio": "square",
+    "card_quick_add": "below",
+    "card_button": "solid",
+    "card_show_type": false,
+    "card_show_rating": true,
+    "card_show_excerpt": false,
+    "card_details_link": false,
+    "card_media_tone": "card",
+    "free_shipping_threshold": 100,
+    "cart_reassurance": "Secure checkout · Easy returns",
+    "cart_gift_label": "This order is a gift",
+    "color_action": "#d8ff6a",
+    "color_action_label": "#0d0f10",
+    "color_accent_button": "#f6f7f2",
+    "color_accent_button_label": "#0d0f10",
+    "color_linen": "#1a1e20",
+    "color_blush": "#1b2219",
+    "color_champagne": "#2a3033",
+    "color_stars": "#c7ff35",
+    "color_sale": "#ff6536",
+    "color_sale_text": "#0d0f10",
+    "color_badge_new": "#c7ff35",
+    "color_low_stock": "#ff6536",
+    "search_suggestions": "Best sellers, New arrivals, Training, Recovery",
+    "swatch_enable": true,
+    "swatch_map": "Volt Lime: #c7ff35\nVolt: #c7ff35\nLime: #c7ff35\nObsidian: #1a1e20\nBlack: #0d0f10\nCarbon: #1a1e20\nGraphite: #3a4044\nSteel: #899195\nGrey: #8e959a\nGray: #8e959a\nBone: #f6f7f2\nWhite: #f6f7f2\nEmber: #ff6536\nOrange: #ff6536\nRed: #d63a2f\nNavy: #1f2a3c\nBlue: #2f6fd1\nOlive: #5a6b3a\nGreen: #3f8f4f\nSand: #d8ccb4\nPink: #f2a1b8\nPurple: #7b5fb3\nYellow: #f5d23b",
+    "social_instagram": "https://instagram.com",
+    "social_youtube": "https://youtube.com",
+    "social_x": "",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#0d0f10",
+          "text": "#f6f7f2",
+          "muted": "#899195",
+          "accent": "#c7ff35",
+          "card": "#1a1e20",
+          "border": "#2a3033",
+          "button": "#c7ff35",
+          "button_label": "#0d0f10",
+          "secondary_button_label": "#f6f7f2",
+          "shadow": "#000000",
+          "background_gradient": ""
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#14181a",
+          "text": "#f6f7f2",
+          "muted": "#8f979b",
+          "accent": "#c7ff35",
+          "card": "#1d2225",
+          "border": "#2c3337",
+          "button": "#c7ff35",
+          "button_label": "#0d0f10",
+          "secondary_button_label": "#f6f7f2",
+          "shadow": "#000000",
+          "background_gradient": ""
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#1a1e20",
+          "text": "#f6f7f2",
+          "muted": "#9aa2a6",
+          "accent": "#c7ff35",
+          "card": "#22282b",
+          "border": "#323a3e",
+          "button": "#c7ff35",
+          "button_label": "#0d0f10",
+          "secondary_button_label": "#f6f7f2",
+          "shadow": "#000000",
+          "background_gradient": ""
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#f6f7f2",
+          "text": "#0d0f10",
+          "muted": "#5b6266",
+          "accent": "#0d0f10",
+          "card": "#ffffff",
+          "border": "#d5dbd7",
+          "button": "#0d0f10",
+          "button_label": "#c7ff35",
+          "secondary_button_label": "#0d0f10",
+          "shadow": "#0d0f10",
+          "background_gradient": ""
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#c7ff35",
+          "text": "#0d0f10",
+          "muted": "#2f3a12",
+          "accent": "#0d0f10",
+          "card": "#d6ff6e",
+          "border": "#0d0f10",
+          "button": "#0d0f10",
+          "button_label": "#c7ff35",
+          "secondary_button_label": "#0d0f10",
+          "shadow": "#0d0f10",
+          "background_gradient": ""
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#101513",
+          "text": "#f6f7f2",
+          "muted": "#8b948f",
+          "accent": "#c7ff35",
+          "card": "#18201c",
+          "border": "#26302b",
+          "button": "#c7ff35",
+          "button_label": "#0d0f10",
+          "secondary_button_label": "#f6f7f2",
+          "shadow": "#000000",
+          "background_gradient": ""
+        }
+      }
+    },
+    "type_display_font": "bebas_neue_n4"
+  }
+}

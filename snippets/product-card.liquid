@@ -1,0 +1,206 @@
+{%- comment -%}
+  Vyro product card — one card for the whole theme. All data comes from Shopify; section options override theme defaults.
+  Styles: plain (details below) | boxed (white panel) | bordered (hairline outline). Button: link (text link beside the swatches) | solid | outline
+  Quick add: below (outline button under the details) | overlay (revealed over the image on hover, always visible on touch)
+  Usage:
+    {% render 'product-card', product: product, style: 'plain', ratio: 'classic', quick_add_position: 'below', button: 'outline',
+       show_vendor: nil, show_rating: nil, show_badges: nil, show_quick_add: nil, show_secondary: nil, show_swatches: nil, show_excerpt: nil, media_tone: 'inherit', details_link: nil,
+       lazy: true, section_id: section.id, sizes: '...', index: forloop.index0 %}
+  A placeholder card renders when product is blank (theme editor onboarding).
+{%- endcomment -%}
+{%- liquid
+  assign card_style = style | default: settings.card_style
+  assign card_ratio = ratio | default: settings.card_ratio | default: 'adapt'
+  case card_ratio
+    when 'adapt'
+      assign ratio_value = product.featured_media.preview_image.aspect_ratio | default: product.featured_image.aspect_ratio | default: 1
+    when 'square'
+      assign ratio_value = 1
+    when 'portrait'
+      assign ratio_value = 0.8
+    when 'portrait34', 'tall34'
+      assign ratio_value = 0.75
+    when 'tall'
+      assign ratio_value = 0.667
+    else
+      assign ratio_value = 0.842
+  endcase
+  assign qa_pos = quick_add_position | default: settings.card_quick_add
+  assign btn_style = button | default: settings.card_button
+
+  assign sv = settings.card_show_vendor
+  if show_vendor != nil
+    assign sv = show_vendor
+  endif
+  assign sr = settings.card_show_rating
+  if show_rating != nil
+    assign sr = show_rating
+  endif
+  assign sb = settings.card_show_badges
+  if show_badges != nil
+    assign sb = show_badges
+  endif
+  assign sq = settings.card_show_quick_add
+  if show_quick_add != nil
+    assign sq = show_quick_add
+  endif
+  assign s2 = settings.card_show_secondary
+  if show_secondary != nil
+    assign s2 = show_secondary
+  endif
+  assign ssw = settings.card_show_swatches
+  if show_swatches != nil
+    assign ssw = show_swatches
+  endif
+
+  assign sx = settings.card_show_excerpt
+  if show_excerpt != nil
+    assign sx = show_excerpt
+  endif
+  if media_tone == blank or media_tone == 'inherit'
+    assign media_tone = settings.card_media_tone | default: 'mist'
+  endif
+  assign dl = settings.card_details_link
+  if details_link != nil
+    assign dl = details_link
+  endif
+  assign excerpt = ''
+  if sx and product != blank
+    assign excerpt = product.metafields.store.subheadline.value | default: product.description | strip_html | strip_newlines | truncatewords: 12
+  endif
+
+  assign sx = settings.card_show_excerpt
+  if show_excerpt != nil
+    assign sx = show_excerpt
+  endif
+  assign media_tone = settings.card_media_tone | default: 'mist'
+  assign excerpt = ''
+  if sx and product != blank
+    assign excerpt = product.metafields.store.subheadline.value | default: product.description | strip_html | strip_newlines | truncatewords: 12
+  endif
+
+  assign img_sizes = sizes | default: '(min-width: 1100px) 23vw, (min-width: 750px) 31vw, 47vw'
+  assign load = 'lazy'
+  if lazy == false
+    assign load = 'eager'
+  endif
+  assign arts = 'chair,lamp,vase,table,sofa,rug' | split: ','
+  assign art_i = product.id | default: index | default: 0 | modulo: 6
+
+  assign color_option = nil
+  if ssw and product != blank
+    for option in product.options_with_values
+      assign oname = option.name | downcase
+      if oname == 'color' or oname == 'colour' or oname == 'finish'
+        assign color_option = option
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- capture quick_add -%}
+  {%- if sq and product != blank -%}
+    {%- assign qa_class = 'card__add card__add--' | append: btn_style -%}
+    {%- if btn_style == 'link' -%}{%- assign qa_label = 'products.add_to_cart' | t -%}{%- else -%}{%- assign qa_label = 'products.quick_add' | t -%}{%- endif -%}
+    {%- if product.available == false -%}
+      <button class="{{ qa_class }}" type="button" disabled>{{ 'products.sold_out' | t }}</button>
+    {%- elsif product.has_only_default_variant -%}
+      {%- assign card_form_id = 'card-' | append: section_id | append: '-' | append: product.id -%}
+      {%- form 'product', product, id: card_form_id, class: 'card__form', data-product-form: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button class="{{ qa_class }}" type="submit" name="add" aria-label="{{ 'products.add_title' | t: title: product.title | escape }}"><span>{{ qa_label }}</span></button>
+      {%- endform -%}
+    {%- else -%}
+      <button class="{{ qa_class }}" type="button" data-quick-add="{{ product.url | split: '?' | first }}" aria-haspopup="dialog" aria-label="{{ 'products.choose_options_for' | t: title: product.title | escape }}">
+        <span>{{ qa_label }}</span>
+      </button>
+    {%- endif -%}
+  {%- elsif sq -%}
+    <span class="card__add card__add--{{ btn_style }}" aria-hidden="true">{{ 'products.quick_add' | t }}</span>
+  {%- endif -%}
+{%- endcapture -%}
+
+<article data-image-fit="{{ settings.card_image_fit | default: 'contain' }}" class="card card--{{ card_ratio }} card--{{ card_style }} card--qa-{{ qa_pos }} card--btn-{{ btn_style }} card--tone-{{ media_tone }}" data-reveal data-card>
+  <div class="card__media" style="--ratio: {{ ratio_value }};">
+    {%- if product != blank -%}
+      <a class="card__media-link" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if product.featured_media -%}
+          {%- assign card_alt = product.featured_media.alt | default: product.title -%}
+          {{ product.featured_media | image_url: width: 900 | image_tag:
+            loading: load,
+            widths: '260, 360, 480, 640, 900',
+            sizes: img_sizes,
+            alt: card_alt,
+            class: 'card__img',
+            data-card-img: ''
+          }}
+          {%- if s2 and product.media[1] -%}
+            {{ product.media[1] | image_url: width: 900 | image_tag:
+              loading: 'lazy',
+              widths: '260, 360, 480, 640, 900',
+              sizes: img_sizes,
+              alt: '',
+              class: 'card__img card__img--alt'
+            }}
+          {%- endif -%}
+        {%- else -%}
+          <div class="card__art">{%- render 'cosmetic-art', name: arts[art_i] -%}</div>
+        {%- endif -%}
+      </a>
+      {%- if sb -%}<div class="card__badges">{%- render 'badge', product: product -%}</div>{%- endif -%}
+      {%- render 'wishlist-button', product: product, class: 'card__wish' -%}
+      {%- if qa_pos == 'overlay' and quick_add != blank -%}<div class="card__overlay">{{ quick_add }}</div>{%- endif -%}
+    {%- else -%}
+      <div class="card__art">{%- render 'cosmetic-art', name: arts[art_i] -%}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="card__info">
+    {%- if sv and product.vendor != blank -%}<p class="card__eyebrow">{{ product.vendor | escape }}</p>{%- endif -%}
+    {%- if settings.card_show_type and product.type != blank -%}<p class="card__eyebrow">{{ product.type | escape }}</p>{%- endif -%}
+    <h3 class="card__title">
+      {%- if product != blank -%}
+        <a class="card__link" href="{{ product.url }}">{{ product.title | escape }}</a>
+      {%- else -%}
+        {{ 'products.placeholder_title' | t }}
+      {%- endif -%}
+    </h3>
+    {%- if excerpt != blank -%}<p class="card__excerpt">{{ excerpt | escape }}</p>{%- endif -%}
+    <div class="card__meta">
+      {%- if product != blank -%}
+        {%- render 'price', product: product, show_save: settings.card_show_save -%}
+      {%- else -%}
+        <div class="price"><span class="price__now">{{ 39900 | money }}</span></div>
+      {%- endif -%}
+      {%- if sr and product != blank -%}{%- render 'rating', product: product, compact: true, size: 'sm' -%}{%- endif -%}
+    </div>
+    {%- if btn_style == 'link' and qa_pos != 'overlay' -%}<div class="card__row">{%- endif -%}
+    {%- if color_option and color_option.values.size > 1 -%}
+      <div class="card__swatches" role="group" aria-label="{{ color_option.name | escape }}">
+        {%- for value in color_option.values limit: 5 -%}
+          {%- liquid
+            assign v_img = value.variant.featured_media.preview_image | default: value.variant.image
+            assign sw_bg = value.swatch.color | default: '#d9d1c6'
+            if value.swatch.image
+              assign sw_bg = value.swatch.image | image_url: width: 60 | prepend: 'url(' | append: ') center / cover'
+            endif
+          -%}
+          <button class="card__swatch{% if forloop.first %} is-active{% endif %}" type="button" style="--swatch: {{ sw_bg }};" aria-label="{{ value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            {%- if v_img %} data-swatch-src="{{ v_img | image_url: width: 900 }}" data-swatch-srcset="{{ v_img | image_url: width: 360 }} 360w, {{ v_img | image_url: width: 640 }} 640w, {{ v_img | image_url: width: 900 }} 900w"{% endif %}
+            data-swatch-url="{{ value.variant.url | default: product.url }}"></button>
+        {%- endfor -%}
+        {%- if color_option.values.size > 5 -%}<span class="card__swatch-more">+{{ color_option.values.size | minus: 5 }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if btn_style == 'link' and qa_pos != 'overlay' -%}
+      {%- if quick_add != blank -%}<div class="card__foot">{{ quick_add }}</div>{%- endif -%}
+      </div>
+    {%- elsif qa_pos != 'overlay' and quick_add != blank -%}
+      <div class="card__foot">
+        {%- if dl and product != blank -%}<a class="card__details" href="{{ product.url }}">{{ 'products.product_details' | t }}</a>{%- endif -%}
+        {{ quick_add }}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

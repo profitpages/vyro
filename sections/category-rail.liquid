@@ -1,0 +1,151 @@
+{%- comment -%}
+  Category rail — Canva home "Shop by category": a sideways-scrolling row of rounded white cards, each a photo with a
+  serif title underneath. Arrows sit beside the heading. Snaps to cards on touch.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, align: 'left', arrows: s.show_arrows -%}
+    <rail-slider class="rail">
+      <ul class="rail__track catrail" role="list" data-rail-track style="--cols: {{ s.columns }};">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign c = b.collection
+            assign title = b.title | default: c.title
+            assign url = b.link | default: c.url | default: routes.all_products_collection_url
+            assign img = b.image | default: c.featured_image
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="catrail__card" href="{{ url }}">
+              <span class="catrail__media">
+                {%- if img != blank -%}
+                  {%- render 'responsive-image', image: img, max: 700, sizes: '(min-width: 990px) 22vw, 70vw', class: 'catrail__img' -%}
+                {%- else -%}
+                  {%- liquid
+                    assign arts = 'top,bottom,rug,coat,bag' | split: ','
+                    assign ai = forloop.index0 | modulo: arts.size
+                    assign art = arts[ai]
+                  -%}
+                  <span class="art-fallback catrail__img">{%- render 'cosmetic-art', name: art -%}</span>
+                {%- endif -%}
+              </span>
+              <span class="display catrail__title">{{ title | escape }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </rail-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.category-rail.name",
+  "class": "section-category-rail",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.category-rail.settings.kicker.label",
+      "default": "Find your shape"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.category-rail.settings.heading.label",
+      "default": "Shop by category"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.category-rail.settings.columns.label",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:sections.category-rail.settings.show_arrows.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.category-rail.settings.color_scheme.label",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.category-rail.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.category-rail.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.category-rail.blocks.collection.settings.image.label",
+          "info": "t:sections.category-rail.blocks.collection.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.category-rail.blocks.collection.settings.title.label",
+          "info": "t:sections.category-rail.blocks.collection.settings.title.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.category-rail.blocks.collection.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.category-rail.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Triangle Tops"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "High-Waist Bottoms"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Seamless Panties"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

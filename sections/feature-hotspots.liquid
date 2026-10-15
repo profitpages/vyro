@@ -1,0 +1,190 @@
+{%- comment -%}
+  Feature hotspots (Vyro addition) — one large photo with numbered blue points; tapping a point opens a small card
+  with its title and line. The same features are listed underneath as a numbered list (always readable, and the
+  only view on very small screens). Points are positioned with two percentage sliders per block.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align -%}
+    <feature-hotspots class="vspots">
+      <div class="vspots__stage" style="--ratio: {{ s.ratio }};">
+        {%- render 'responsive-image', image: s.image, max: 2000, sizes: '(min-width: 1200px) 1200px, 94vw', class: 'vspots__img', art: 'scene', tone: 'light' -%}
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <div class="vspots__spot" style="--x: {{ b.x }}%; --y: {{ b.y }}%;" {{ block.shopify_attributes }}>
+            <button class="vspots__dot" type="button" aria-expanded="false" aria-controls="Spot-{{ block.id }}" data-spot>
+              <span aria-hidden="true">{{ forloop.index }}</span>
+              <span class="visually-hidden">{{ b.title | escape }}</span>
+            </button>
+            <div class="vspots__card{% if b.x > 60 %} vspots__card--left{% endif %}{% if b.y > 60 %} vspots__card--up{% endif %}" id="Spot-{{ block.id }}" role="note" hidden>
+              {%- if b.title != blank -%}<p class="vspots__title">{{ b.title | escape }}</p>{%- endif -%}
+              {%- if b.text != blank -%}<p class="vspots__text">{{ b.text | escape }}</p>{%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if s.show_list -%}
+        <ol class="vspots__list" role="list">
+          {%- for block in section.blocks -%}
+            <li><span class="vspots__num" aria-hidden="true">{{ forloop.index }}</span><span><strong>{{ block.settings.title | escape }}</strong>{%- if block.settings.text != blank %} {{ block.settings.text | escape }}{% endif -%}</span></li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </feature-hotspots>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.feature-hotspots.name",
+  "class": "section-feature-hotspots",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.feature-hotspots.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:sections.feature-hotspots.settings.ratio.label",
+      "default": "1.78",
+      "options": [
+        {
+          "value": "1.78",
+          "label": "t:sections.feature-hotspots.settings.ratio.options__1.label"
+        },
+        {
+          "value": "1.5",
+          "label": "t:sections.feature-hotspots.settings.ratio.options__2.label"
+        },
+        {
+          "value": "1",
+          "label": "t:sections.feature-hotspots.settings.ratio.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.feature-hotspots.settings.kicker.label",
+      "default": "Every detail"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.feature-hotspots.settings.heading.label",
+      "default": "Tap to explore."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.feature-hotspots.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.feature-hotspots.settings.heading_align.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.feature-hotspots.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.feature-hotspots.settings.heading_align.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_list",
+      "label": "t:sections.feature-hotspots.settings.show_list.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.feature-hotspots.settings.color_scheme.label",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spot",
+      "name": "t:sections.feature-hotspots.blocks.spot.name",
+      "settings": [
+        {
+          "type": "range",
+          "id": "x",
+          "label": "t:sections.feature-hotspots.blocks.spot.settings.x.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "t:sections.feature-hotspots.blocks.spot.settings.y.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 40
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.feature-hotspots.blocks.spot.settings.title.label",
+          "default": "Feature name"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:sections.feature-hotspots.blocks.spot.settings.text.label",
+          "default": "One short line about what this part does."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.feature-hotspots.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "spot",
+          "settings": {
+            "x": 28,
+            "y": 38,
+            "title": "Easy controls",
+            "text": "Everything you need, right where your hand expects it."
+          }
+        },
+        {
+          "type": "spot",
+          "settings": {
+            "x": 58,
+            "y": 62,
+            "title": "Quality materials",
+            "text": "Chosen to feel good and last."
+          }
+        },
+        {
+          "type": "spot",
+          "settings": {
+            "x": 78,
+            "y": 30,
+            "title": "Smart details",
+            "text": "Small touches that make everyday use simpler."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

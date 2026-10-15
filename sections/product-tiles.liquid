@@ -1,0 +1,169 @@
+{%- comment -%}
+  Product tiles (Vyro addition) — big launch tiles: centred eyebrow, headline and line at the top, a blue pill and a
+  text link, and the product photo floating below on the tile's own colour. One or two per row; light, mist, tint or
+  ink tiles. Pick a product and the photo, title and links fill themselves in.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section section--tight color-{{ s.color_scheme }}">
+  <div class="vtiles vtiles--{{ s.columns }}{% if s.full_width %} vtiles--full{% else %} page-width{% endif %}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign p = b.product
+        assign title = b.title
+        if title == blank and p != blank
+          assign title = p.title
+        endif
+        assign img = b.image
+        if img == blank and p != blank
+          assign img = p.featured_media.preview_image
+        endif
+        assign url = b.link | default: p.url | default: routes.all_products_collection_url
+      -%}
+      <article class="vtiles__tile color-{{ b.color_scheme }}" {{ block.shopify_attributes }} data-reveal>
+        <div class="vtiles__copy">
+          {%- if b.kicker != blank -%}<p class="kicker">{{ b.kicker | escape }}</p>{%- endif -%}
+          {%- if title != blank -%}<h2 class="vtiles__title">{{ title | escape }}</h2>{%- endif -%}
+          {%- if b.text != blank -%}<p class="vtiles__text">{{ b.text | escape }}</p>{%- endif -%}
+          <div class="vtiles__actions">
+            {%- render 'button', label: b.button_label, url: url, style: 'solid' -%}
+            {%- if b.link2_label != blank -%}<a class="vlink" href="{{ b.link2 | default: url }}">{{ b.link2_label | escape }}</a>{%- endif -%}
+          </div>
+        </div>
+        <div class="vtiles__media">
+          {%- render 'responsive-image', image: img, max: 1400, sizes: '(min-width: 990px) 46vw, 92vw', class: 'vtiles__img', art: 'image', tone: 'light' -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.product-tiles.name",
+  "class": "section-product-tiles",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.product-tiles.settings.columns.label",
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.product-tiles.settings.columns.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.product-tiles.settings.columns.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.product-tiles.settings.full_width.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.product-tiles.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "t:sections.product-tiles.blocks.tile.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.product-tiles.blocks.tile.settings.product.label",
+          "info": "t:sections.product-tiles.blocks.tile.settings.product.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.product-tiles.blocks.tile.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "t:sections.product-tiles.blocks.tile.settings.kicker.label",
+          "default": "New"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.product-tiles.blocks.tile.settings.title.label",
+          "default": "Product name"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.product-tiles.blocks.tile.settings.text.label",
+          "default": "One line that sums it up."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.product-tiles.blocks.tile.settings.button_label.label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.product-tiles.blocks.tile.settings.link.label"
+        },
+        {
+          "type": "text",
+          "id": "link2_label",
+          "label": "t:sections.product-tiles.blocks.tile.settings.link2_label.label",
+          "default": "Learn more"
+        },
+        {
+          "type": "url",
+          "id": "link2",
+          "label": "t:sections.product-tiles.blocks.tile.settings.link2.label"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.product-tiles.blocks.tile.settings.color_scheme.label",
+          "default": "scheme-2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-tiles.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "kicker": "New",
+            "title": "Product name",
+            "text": "One line that sums it up.",
+            "color_scheme": "scheme-2"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "kicker": "Just in",
+            "title": "Another favourite",
+            "text": "Made for the everyday.",
+            "color_scheme": "scheme-4"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

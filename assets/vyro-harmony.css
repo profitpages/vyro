@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Vyro harmony — loaded at the end of <body>, after every section stylesheet, so the inherited sections take the
+   Vyro look: dark bands, Space Grotesk capitals, volt eyebrows/icons/stars, hairlines, 14px radii, no soft pastels.
+   ========================================================================== */
+
+/* ---------- Trust strip (Canva: four left-aligned cells, volt line icon, bold capital title, steel line, hairline dividers) ---------- */
+.trust-strip { border-block: 1px solid var(--border); }
+.trust-strip__item { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 26px clamp(16px, 2.4vw, 32px); text-align: left; }
+.trust-strip__item + .trust-strip__item { border-left-color: var(--border); }
+.trust-strip__icon { color: var(--accent); }
+.trust-strip__body { justify-items: start; gap: 4px; }
+.trust-strip__title, .trust-strip--caps .trust-strip__title { font: 700 .86rem/1.3 var(--font-heading); letter-spacing: .06em; text-transform: uppercase; }
+.trust-strip__text { color: var(--muted); font-size: .78rem; }
+@media (max-width: 749px) {
+  .trust-strip__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-strip__item:nth-child(odd) { border-left: 0; }
+  .trust-strip__item:nth-child(n + 3) { border-top: 1px solid var(--border); }
+}
+
+/* ---------- Image with text (Canva "Beyond the limit" split band and the product "story") ---------- */
+.iwt__title { font: var(--font-display-weight) calc(clamp(2.2rem, 4vw, 3.4rem) * var(--heading-scale))/.95 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
+.iwt__inner { gap: 16px; }
+.iwt__inner .kicker { margin-bottom: -2px; }
+.iwt__kicker--plain { color: var(--muted); letter-spacing: .2em; font-size: .72rem; }
+.iwt__text { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 34rem; }
+.iwt .btn--link { padding: 0; color: var(--accent); }
+.iwt .btn--link::after { content: ' ↗'; }
+.iwt--split .iwt__media { border-radius: 0; }
+.iwt--split .iwt__copy { background-image: var(--v-lines); }
+.iwt--panel .iwt__media .iwt__img { object-fit: cover; }
+.iwt--card .iwt__copy { border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: none; }
+.iwt--inset .iwt__grid { border-radius: var(--radius-card); }
+.has-motion .iwt:hover .iwt__img { transform: none; }
+
+/* ---------- Icon columns (Canva "Every detail earns its place" / "Intentionally engineered": carbon cards, volt icons) ---------- */
+.icols__icon, .icols--left .icols__icon { color: var(--accent); margin-bottom: 16px; }
+.icols__title, .icols--left .icols__title { font: 600 1.02rem/1.3 var(--font-heading); letter-spacing: .02em; text-transform: uppercase; }
+.icols__text, .icols--left .icols__text { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.icols--left .icols__list { margin-top: 0; }
+.icols__item { align-content: start; }
+.icols--cards .icols__item { border: 1px solid var(--border); border-radius: var(--radius-card); background: linear-gradient(160deg, color-mix(in srgb, var(--card) 100%, #fff 4%), var(--card)); padding: 26px; }
+
+/* ---------- Testimonials ---------- */
+.testi .quote__stars { color: var(--stars); }
+.quotes--lined .quote { border: 0; }
+
+/* ---------- Newsletter (Canva "Join the movement": split, dark field, volt button) ---------- */
+.nl-band .h2, .nl-band--split .h2 { font: var(--font-display-weight) calc(clamp(2rem, 3.4vw, 2.8rem) * var(--heading-scale))/.95 var(--font-display); letter-spacing: .01em; }
+.nl-band__text { color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 34rem; }
+.nl-band .input { min-height: 50px; border-color: var(--border); border-radius: var(--radius-btn); background: var(--bg); }
+.nl-band.color-scheme-2 .input, .nl-band.color-scheme-3 .input { background: var(--bg); }
+.nl-band .input:focus { border-color: var(--accent); box-shadow: var(--v-ring); }
+.nl-band .btn { min-height: 50px; min-width: 0; }
+.nl-form__consent { font-size: .8rem; color: var(--muted); }
+.nl-band--center { border-top: 1px solid var(--border); }
+
+/* ---------- Footer ---------- */
+.footer { padding-top: 64px; }
+.footer__grid { gap: 32px; border-bottom-color: var(--border); }
+.footer__select { border-radius: var(--radius-btn); background-color: var(--card); }
+
+/* ---------- FAQ / details accordion (Canva "The full breakdown": hairline rows, volt +) ---------- */
+.faq .acc__q { padding: 20px 0; font: 600 1rem/1.35 var(--font-body); letter-spacing: 0; text-transform: none; }
+.faq .acc__q .icon, .acc__icon { color: var(--accent); }
+.faq .acc__a, .faq .acc__inner { color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.faq .acc { border-color: var(--border); }
+
+/* ---------- Reviews ---------- */
+.reviews-band .kicker { color: var(--accent); }
+.pp-review-card, .reviews__grid > * { border-radius: var(--radius-card); }
+
+/* ---------- Category bar / collection tabs: capitals, volt rule under the current one ---------- */
+.catbar { border-bottom: 1px solid var(--border); }
+.catbar .catbar__list { gap: 28px; padding-block: 18px 0; padding-inline: clamp(20px, 4vw, 48px); border-bottom: 0; }
+.catbar__link { position: relative; padding: 0 0 16px; border: 0; border-radius: 0; color: var(--muted); font: 700 .76rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
+.catbar__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); scale: 0 1; transition: scale .3s var(--ease); }
+.catbar__link:hover, .catbar__link.is-active { background: none; border-color: transparent; color: var(--text); }
+.catbar__link.is-active::after { scale: 1 1; }
+.catbar__link--sale { color: var(--sale); }
+@media (max-width: 749px) { .catbar .catbar__list { gap: 22px; padding-inline: 16px; } }
+
+/* ---------- Collection toolbar (Canva "The lineup / 8 products": capitals, dark selects, outline buttons) ---------- */
+.coll__tools { padding: 32px 0 24px; }
+.coll__title-wrap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.coll__heading { margin: 0; font: var(--font-display-weight) calc(clamp(1.9rem, 3vw, 2.4rem) * var(--heading-scale))/1 var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
+.coll__bar-count { font-size: .85rem; color: var(--muted); }
+.coll__filter-btn { min-height: 44px; padding: 0 16px; border-color: color-mix(in srgb, var(--text) 50%, transparent); border-radius: var(--radius-btn); background: transparent; color: var(--text); font: 700 .74rem/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; }
+.coll__filter-btn:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+.coll__sort-select { min-height: 44px; padding: 10px 40px 10px 14px; border-color: var(--border); border-radius: var(--radius-btn); background-color: var(--card); color: var(--text); font-size: .85rem; }
+.coll__tabs .coll__tab { color: var(--muted); font-size: .76rem; }
+.coll__tabs .coll__tab.is-active { color: var(--text); }
+.filters { border-radius: 0; background: var(--bg); }
+.filter__title { font: 700 .8rem/1.3 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
+.filter__count { color: #0d0f10; }
+.filter__price .input { background: var(--card); }
+.filter__options--swatch .swatch { border-color: var(--bg); box-shadow: 0 0 0 1px var(--border); }
+.pagination--more .pagination__more:hover { background: var(--accent); border-color: var(--accent); color: #0d0f10; }
+.grid-promo { border-radius: var(--radius-card); overflow: hidden; }
+.grid-promo__title { font-family: var(--font-display); letter-spacing: .01em; text-transform: uppercase; }
+.grid-promo--full.grid-promo--split { background: linear-gradient(110deg, #0d0f10, #1a1e20 60%, #24301a); }
+
+/* ---------- Multicolumn / multirow ---------- */
+.mcol__item { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--card); }
+.mcol--image .mcol__item, .mcol .mcol__item:has(.mcol__media) { padding-bottom: 6px; }
+.mcol__media { border-radius: 0; }
+.mcol__body { padding: 20px 22px 22px; }
+.mcol__title { font: 600 1.02rem/1.3 var(--font-heading); letter-spacing: .02em; text-transform: uppercase; }
+.mcol__text { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.mcol__icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); }
+.mcol__num { color: var(--accent); }
+.has-motion .mcol__item:hover .mcol__img { transform: scale(1.03); }
+.mrow__title { font-family: var(--font-display); font-weight: var(--font-display-weight); letter-spacing: .01em; text-transform: uppercase; line-height: .95; }
+
+/* ---------- Rounded frames for the inherited media sections ---------- */
+.mrow__media, .collage__media, .ctile, .ctile__media, .post__media, .promo-card__media, .duo__item, .ecard__link,
+.social-grid__tile, .vframe__screen, .vframe__art, .gift__link, .look__frame { border-radius: var(--radius-card); overflow: hidden; }
+.mrow__media, .collage__media, .look__frame { box-shadow: none; }
+.cmp .is-hl, .cmp thead .is-hl { border-radius: 12px 12px 0 0; }
+.cmp tbody tr:last-child .is-hl { border-radius: 0 0 12px 12px; }
+.cmp tbody th { letter-spacing: 0; text-transform: none; font-size: .9rem; font-weight: 500; color: var(--muted); }
+.cmp__flag { background: var(--accent); color: #0d0f10; }
+.cmp__media { border-radius: 10px; box-shadow: none; }
+.cmp__name { font: 700 .9rem/1.3 var(--font-heading); text-transform: uppercase; }
+
+/* ---------- Labels: tracked capitals in the label font ---------- */
+.ctile__go, .collage__go, .spot__go, .ecard__go, .duo__link, .store__label, .cd__label, .stats__label,
+.lbk__num, .coll-hero__support { font: 700 .74rem/1.2 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
+.ctile__go, .collage__go, .spot__go, .ecard__go { color: var(--accent); }
+.stats__value { color: var(--accent); font-family: var(--font-display); letter-spacing: .01em; }
+.stats__label, .cd__label { color: var(--muted); }
+
+/* ---------- Video reviews, video, countdown ---------- */
+.vrev__screen { border-radius: var(--radius-card); box-shadow: none; }
+.vrev__art { background: var(--linen); }
+.vrev__playicon, .vframe__play { background: var(--accent); color: #0d0f10; }
+.vrev__product { border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: none; }
+.vrev__title { font: 600 .9rem/1.3 var(--font-body); }
+.vrev__stars { color: var(--stars); }
+.cd__unit, .cd__num { border-radius: 10px; }
+
+/* ---------- Cart page / drawer ---------- */
+.cart-line__title { font-weight: 600; }
+.free-ship__bar, .ship-bar__fill { background: var(--accent); }
+
+/* ---------- Main collection grid on phones: 2 columns that never overflow ---------- */
+@media (max-width: 749px) {
+  .product-grid { gap: 16px 12px; }
+  .card__title { font-size: .95rem; }
+  .card__foot { flex-wrap: wrap; gap: 8px; }
+}
+
+/* ---------- Display titles inherited from the serif backbones: Vyro's condensed capitals, never italic ---------- */
+.collage__title, .ctile__title, .duo__title, .ecard__title, .feature__title, .promise__title, .promo-card__title, .room__title,
+.spot__title, .statement__text, .step__title, .tline__title, .cd__num, .cd__expired, .gift__title {
+  font-family: var(--font-display); font-weight: var(--font-display-weight); font-style: normal; letter-spacing: .01em; text-transform: uppercase; line-height: .95;
+}
+.look__title, .post__title, .story__signature, .richtext__sign, .note__sign, .tline__year, .mcol__num, .logos__name { font-style: normal; }
+.logos__name { font: 700 1.2rem/1 var(--font-heading); color: var(--muted); text-transform: uppercase; }
+.marquee__item { font-family: var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.tline__year { color: var(--accent); }
+
+/* ---------- Collage: rounded tiles instead of the arch ---------- */
+.collage__media, .collage__tile--2 .collage__media, .collage__tile--2 .collage__media.frame--arch { border-radius: var(--radius-card); }
+
+/* ---------- Link-style buttons sit flush ---------- */
+.btn--link { min-height: 0; padding: 0 0 4px; }
+.mrow .btn--link, .iwt .btn--link, .promo-card .btn--link { color: var(--accent); }
+
+/* ---------- Product page leftovers from the light backbone ---------- */
+.gallery__badge .badge--new { color: #0d0f10; }
+.variants__input:checked + .variants__pill.is-unavailable { background: #4a5054; border-color: #4a5054; color: var(--text); }

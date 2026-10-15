@@ -1,0 +1,155 @@
+{%- comment -%}
+  Vyro hero — Canva home "Brilliant tech. Everyday.": blue eyebrow, tight bold headline, one muted line, a blue pill
+  and a text link on the left; a square product photo on a mist tile with a soft drop shadow on the right.
+  The photo can sit left instead, fill or float (contain) in its tile, and the copy can be centred on phones.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign img = s.image
+  if img == blank and s.product != blank
+    assign img = s.product.featured_media.preview_image
+  endif
+-%}
+<section class="section vhero vhero--img-{{ s.image_side }} vhero--fit-{{ s.image_fit }} color-{{ s.color_scheme }}" style="--vhero-min: {{ s.min_height }}px;">
+  <div class="page-width vhero__grid">
+    <div class="vhero__copy" data-reveal>
+      {%- if s.kicker != blank -%}<p class="kicker vhero__kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h1 class="vhero__title">{{ s.heading | escape }}</h1>{%- endif -%}
+      {%- if s.text != blank -%}<p class="vhero__text">{{ s.text | escape }}</p>{%- endif -%}
+      {%- if s.button_label != blank or s.link_label != blank -%}
+        <div class="vhero__actions">
+          {%- render 'button', label: s.button_label, url: s.button_link, style: 'solid' -%}
+          {%- if s.link_label != blank -%}
+            <a class="vlink" href="{{ s.link | default: routes.collections_url }}">{{ s.link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="vhero__media{% if s.shadow %} vhero__media--shadow{% endif %}" data-reveal>
+      <div class="vhero__tile">
+        {%- render 'responsive-image', image: img, max: 1400, sizes: '(min-width: 990px) 44vw, 92vw', class: 'vhero__img', eager: true, art: 'hero', tone: 'light' -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.vyro-hero.name",
+  "class": "section-vyro-hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.vyro-hero.settings.image.label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.vyro-hero.settings.product.label",
+      "info": "t:sections.vyro-hero.settings.product.info"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "t:sections.vyro-hero.settings.image_side.label",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:sections.vyro-hero.settings.image_side.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.vyro-hero.settings.image_side.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "t:sections.vyro-hero.settings.image_fit.label",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:sections.vyro-hero.settings.image_fit.options__1.label"
+        },
+        {
+          "value": "contain",
+          "label": "t:sections.vyro-hero.settings.image_fit.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "shadow",
+      "label": "t:sections.vyro-hero.settings.shadow.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "t:sections.vyro-hero.settings.min_height.label",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 680
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.vyro-hero.settings.kicker.label",
+      "default": "Just in"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.vyro-hero.settings.heading.label",
+      "default": "Brilliant tech. Everyday."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.vyro-hero.settings.text.label",
+      "default": "Discover your next everyday essential."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.vyro-hero.settings.button_label.label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.vyro-hero.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.vyro-hero.settings.link_label.label",
+      "default": "Explore collections"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.vyro-hero.settings.link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.vyro-hero.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.vyro-hero.presets.presets__1.name"
+    }
+  ]
+}
+{% endschema %}

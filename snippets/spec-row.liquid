@@ -1,0 +1,20 @@
+{%- comment -%}
+  One specification row: a <details> accordion row (+ / ×) or, in the table layout, a plain label/value pair.
+  Usage: {% render 'spec-row', label: 'Battery life', value: 'Up to 30 hours', open: true, layout: 'accordion', open_first: true %}
+{%- endcomment -%}
+{%- if label != blank or value != blank -%}
+  {%- if layout == 'table' -%}
+    <div class="vspecs__row">
+      <span class="vspecs__label">{{ label | escape }}</span>
+      <span class="vspecs__value">{{ value | escape | newline_to_br }}</span>
+    </div>
+  {%- else -%}
+    <details class="vspecs__item"{% if open and open_first %} open{% endif %}>
+      <summary class="vspecs__summary">
+        <span>{{ label | escape }}</span>
+        <span class="vspecs__toggle" aria-hidden="true">{%- render 'icon', name: 'plus', size: 18 -%}</span>
+      </summary>
+      <div class="vspecs__body">{{ value | escape | newline_to_br }}</div>
+    </details>
+  {%- endif -%}
+{%- endif -%}

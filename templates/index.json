@@ -1,0 +1,427 @@
+{
+  "sections": {
+    "hero": {
+      "type": "vyro-hero",
+      "settings": {
+        "kicker": "Everyday tech",
+        "heading": "Brilliant tech. Everyday.",
+        "text": "Discover your next everyday essential.",
+        "button_label": "Shop now",
+        "button_link": "/collections/all",
+        "link_label": "Explore collections",
+        "link": "/collections",
+        "image_fit": "cover",
+        "shadow": true
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "settings": {
+        "show_icons": true,
+        "caps": false,
+        "full_width": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast, tracked shipping",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Secure checkout",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "title": "Warranty support",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
+    },
+    "categories": {
+      "type": "category-rail",
+      "settings": {
+        "kicker": "Browse with ease",
+        "heading": "Shop by category",
+        "columns": 6,
+        "show_arrows": false,
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "title": "Headphones"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "title": "Earbuds"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "title": "Smartwatches"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "title": "Speakers"
+          }
+        },
+        "collection_5": {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories"
+          }
+        },
+        "collection_6": {
+          "type": "collection",
+          "settings": {
+            "title": "Smart home"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4",
+        "collection_5",
+        "collection_6"
+      ]
+    },
+    "best_sellers": {
+      "type": "featured-products",
+      "settings": {
+        "kicker": "Popular right now",
+        "heading": "Best sellers",
+        "text": "",
+        "heading_align": "left",
+        "link_label": "",
+        "link": "/collections/all?sort_by=best-selling",
+        "limit": 4,
+        "columns": 4,
+        "layout": "grid",
+        "card_style": "bordered",
+        "image_ratio": "adapt",
+        "card_button": "link",
+        "quick_add_position": "below",
+        "show_rating": false,
+        "show_excerpt": true,
+        "media_tone": "mist",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "spotlight": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "panel",
+        "image_side": "left",
+        "image_ratio": "fill",
+        "placeholder_art": "lamp",
+        "min_height": 460,
+        "kicker": "Designed for deep work",
+        "kicker_plain": false,
+        "heading": "More sound. More focus.",
+        "text": "<p>Comfortable, considered design that helps your busy moments feel calmer.</p>",
+        "button_label": "Shop the range",
+        "button_link": "/collections/all",
+        "button_style": "link",
+        "color_scheme": "scheme-2",
+        "section_scheme": "scheme-2"
+      }
+    },
+    "lifestyle": {
+      "type": "multicolumn",
+      "settings": {
+        "kicker": "Made for the moments that matter",
+        "heading": "Shop by lifestyle",
+        "text": "",
+        "heading_align": "left",
+        "link_label": "",
+        "style": "image",
+        "image_ratio": "square",
+        "columns": 3,
+        "align": "left",
+        "mobile_swipe": true,
+        "button_label": "",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "title": "Work smarter",
+            "text": "<p>Simple tools for clearer calls and better focus.</p>",
+            "link_label": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "title": "Move freely",
+            "text": "<p>Everyday gear that keeps your pace.</p>",
+            "link_label": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "title": "Make home connected",
+            "text": "<p>Bring more ease to the rooms you use most.</p>",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "new_arrivals": {
+      "type": "featured-products",
+      "settings": {
+        "kicker": "Just in",
+        "heading": "New arrivals",
+        "text": "",
+        "heading_align": "left",
+        "link_label": "View all →",
+        "link": "/collections/all?sort_by=created-descending",
+        "link_position": "header",
+        "limit": 4,
+        "columns": 4,
+        "layout": "grid",
+        "card_style": "boxed",
+        "image_ratio": "adapt",
+        "card_button": "link",
+        "show_quick_add": false,
+        "show_rating": false,
+        "show_excerpt": false,
+        "media_tone": "mist",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "compare": {
+      "type": "spec-compare",
+      "settings": {
+        "layout": "cols",
+        "kicker": "Find your fit",
+        "heading": "Compare your options",
+        "text": "<p>A quick side-by-side look at three everyday favourites.</p>",
+        "rows": "Battery life\nNoise cancellation\nConnectivity",
+        "show_price": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ]
+    },
+    "bundle": {
+      "type": "bundle-panel",
+      "settings": {
+        "kicker": "The everyday set",
+        "heading": "Better together.",
+        "text": "<p>Three favourites chosen to keep your day moving smoothly. Add the whole set in one tap.</p>",
+        "price_label": "Together:",
+        "mode": "add_all",
+        "button_label": "Shop the bundle",
+        "button_link": "/collections/all",
+        "color_scheme": "scheme-3",
+        "section_scheme": "scheme-1"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {}
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {}
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "why": {
+      "type": "icon-columns",
+      "settings": {
+        "style": "plain",
+        "align": "left",
+        "bordered": false,
+        "kicker": "A better way to choose",
+        "heading": "Why shop with us",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "scan-search",
+            "title": "Thoughtful selection",
+            "text": "Useful technology with a considered place in everyday life."
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "sun",
+            "title": "Everyday usefulness",
+            "text": "Designed around the routines that keep your day moving."
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "list-check",
+            "title": "Clear product information",
+            "text": "Straightforward details to help you make a confident choice."
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "chat-heart",
+            "title": "Helpful support",
+            "text": "Real people ready to help before and after you buy."
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "stories": {
+      "type": "testimonials",
+      "settings": {
+        "layout": "cards",
+        "kicker": "From our community",
+        "heading": "Customer stories",
+        "text": "",
+        "color_scheme": "scheme-1"
+      },
+      "disabled": true,
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "Paste a real customer review here: what they bought and how it fits their day.",
+            "author": "Customer name",
+            "detail": ""
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "Add a second genuine review. One or two sentences reads best.",
+            "author": "Customer name",
+            "detail": ""
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "A third customer voice rounds out the row.",
+            "author": "Customer name",
+            "detail": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "center",
+        "field_style": "box",
+        "kicker": "Stay in the loop",
+        "heading": "Good things. In your inbox.",
+        "text": "<p>New releases, useful ideas and occasional notes from us.</p>",
+        "placeholder": "Email address",
+        "button_label": "Sign up",
+        "consent": "We only use your email to send updates. Unsubscribe anytime.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "categories",
+    "best_sellers",
+    "spotlight",
+    "lifestyle",
+    "new_arrivals",
+    "compare",
+    "bundle",
+    "why",
+    "stories",
+    "newsletter"
+  ]
+}

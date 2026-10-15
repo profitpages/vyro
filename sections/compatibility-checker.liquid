@@ -1,0 +1,222 @@
+{%- comment -%}
+  Compatibility checker (Vyro addition) — "Will it work with mine?": a select lists devices (or anything else the
+  merchant checks against); choosing one shows a result card with a tick, half-tick or cross and the merchant's note.
+  The full list is also available as a table in a disclosure, which is what shows without JavaScript.
+  Only the merchant fills the device list: these are product facts, so the section starts with example rows.
+{%- endcomment -%}
+{{ 'section-vyro-more.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width">
+    <compat-checker class="vcompat">
+      <div class="vcompat__copy">
+        {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: 'left' -%}
+        <label class="vcompat__label" for="Compat-{{ section.id }}">{{ s.select_label | escape }}</label>
+        <div class="vcompat__select-wrap">
+          <select class="select vcompat__select" id="Compat-{{ section.id }}" data-compat-select>
+            <option value="">{{ s.prompt | escape }}</option>
+            {%- for block in section.blocks -%}
+              <option value="{{ forloop.index0 }}">{{ block.settings.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+      <div class="vcompat__results" aria-live="polite">
+        <div class="vcompat__result vcompat__result--idle" data-compat-result="">
+          <span class="vcompat__icon">{%- render 'icon', name: 'smartphone', size: 26 -%}</span>
+          <p class="vcompat__status">{{ s.idle_text | escape }}</p>
+        </div>
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <div class="vcompat__result vcompat__result--{{ b.status }}" data-compat-result="{{ forloop.index0 }}" hidden {{ block.shopify_attributes }}>
+            <span class="vcompat__icon">
+              {%- case b.status -%}
+                {%- when 'yes' -%}{%- render 'icon', name: 'check', size: 26 -%}
+                {%- when 'partial' -%}{%- render 'icon', name: 'minus', size: 26 -%}
+                {%- else -%}{%- render 'icon', name: 'close', size: 26 -%}
+              {%- endcase -%}
+            </span>
+            <p class="vcompat__device">{{ b.name | escape }}</p>
+            <p class="vcompat__status">
+              {%- case b.status -%}
+                {%- when 'yes' -%}{{ s.yes_label | escape }}
+                {%- when 'partial' -%}{{ s.partial_label | escape }}
+                {%- else -%}{{ s.no_label | escape }}
+              {%- endcase -%}
+            </p>
+            {%- if b.note != blank -%}<p class="vcompat__note">{{ b.note | escape }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if s.all_label != blank -%}
+        <details class="vcompat__all">
+          <summary>{{ s.all_label | escape }}{%- render 'icon', name: 'chevron-down', size: 16 -%}</summary>
+          <table class="vcompat__table">
+            <tbody>
+              {%- for block in section.blocks -%}
+                <tr>
+                  <th scope="row">{{ block.settings.name | escape }}</th>
+                  <td class="vcompat__cell--{{ block.settings.status }}">
+                    {%- case block.settings.status -%}
+                      {%- when 'yes' -%}{{ s.yes_label | escape }}
+                      {%- when 'partial' -%}{{ s.partial_label | escape }}
+                      {%- else -%}{{ s.no_label | escape }}
+                    {%- endcase -%}
+                    {%- if block.settings.note != blank %} · {{ block.settings.note | escape }}{% endif -%}
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </details>
+      {%- endif -%}
+    </compat-checker>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.compatibility-checker.name",
+  "class": "section-compatibility-checker",
+  "tag": "div",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.compatibility-checker.settings.kicker.label",
+      "default": "Compatibility"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.compatibility-checker.settings.heading.label",
+      "default": "Will it work with mine?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.compatibility-checker.settings.text.label",
+      "default": "<p>Choose your device to check before you buy.</p>"
+    },
+    {
+      "type": "text",
+      "id": "select_label",
+      "label": "t:sections.compatibility-checker.settings.select_label.label",
+      "default": "Your device"
+    },
+    {
+      "type": "text",
+      "id": "prompt",
+      "label": "t:sections.compatibility-checker.settings.prompt.label",
+      "default": "Choose a device"
+    },
+    {
+      "type": "text",
+      "id": "idle_text",
+      "label": "t:sections.compatibility-checker.settings.idle_text.label",
+      "default": "Pick a device to see the answer."
+    },
+    {
+      "type": "text",
+      "id": "yes_label",
+      "label": "t:sections.compatibility-checker.settings.yes_label.label",
+      "default": "Works great"
+    },
+    {
+      "type": "text",
+      "id": "partial_label",
+      "label": "t:sections.compatibility-checker.settings.partial_label.label",
+      "default": "Works, with limits"
+    },
+    {
+      "type": "text",
+      "id": "no_label",
+      "label": "t:sections.compatibility-checker.settings.no_label.label",
+      "default": "Not supported"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "t:sections.compatibility-checker.settings.all_label.label",
+      "default": "See the full list",
+      "info": "t:sections.compatibility-checker.settings.all_label.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.compatibility-checker.settings.color_scheme.label",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "device",
+      "name": "t:sections.compatibility-checker.blocks.device.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.compatibility-checker.blocks.device.settings.name.label",
+          "default": "Device name"
+        },
+        {
+          "type": "select",
+          "id": "status",
+          "label": "t:sections.compatibility-checker.blocks.device.settings.status.label",
+          "default": "yes",
+          "options": [
+            {
+              "value": "yes",
+              "label": "t:sections.compatibility-checker.blocks.device.settings.status.options__1.label"
+            },
+            {
+              "value": "partial",
+              "label": "t:sections.compatibility-checker.blocks.device.settings.status.options__2.label"
+            },
+            {
+              "value": "no",
+              "label": "t:sections.compatibility-checker.blocks.device.settings.status.options__3.label"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "note",
+          "label": "t:sections.compatibility-checker.blocks.device.settings.note.label",
+          "info": "t:sections.compatibility-checker.blocks.device.settings.note.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.compatibility-checker.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "device",
+          "settings": {
+            "name": "Device name",
+            "status": "yes"
+          }
+        },
+        {
+          "type": "device",
+          "settings": {
+            "name": "Another device",
+            "status": "partial",
+            "note": "Explain what's limited."
+          }
+        },
+        {
+          "type": "device",
+          "settings": {
+            "name": "Older device",
+            "status": "no"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

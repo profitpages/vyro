@@ -1,0 +1,182 @@
+{%- comment -%}
+  Spec list — Canva product "Specifications": eyebrow + heading on the left, a hairline accordion on the right; the
+  first row starts open, open rows show ×, closed rows +. On a product page each product's own specs come from the
+  custom.specs metafield (one "Label: value" per line); the blocks below are the fallback for products without it.
+  Set "Layout" to Table to show every row open as a two-column spec sheet instead.
+{%- endcomment -%}
+{{ 'section-vyro.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign lines = ''
+  if product != blank
+    assign lines = product.metafields.custom.specs.value | default: product.metafields.custom.specs
+  endif
+  if lines == blank
+    assign lines = s.specs
+  endif
+  assign rows = lines | newline_to_br | split: '<br />'
+  assign use_lines = false
+  if lines != blank
+    assign use_lines = true
+  endif
+-%}
+{%- if use_lines or section.blocks.size > 0 -%}
+<section class="section color-{{ s.color_scheme }}">
+  <div class="page-width vspecs vspecs--{{ s.layout }}">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: 'left' -%}
+    <div class="vspecs__list">
+      {%- if use_lines -%}
+        {%- for row in rows -%}
+          {%- assign row = row | strip -%}
+          {%- if row == blank -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign label = row | split: ':' | first | strip
+            assign value = row | remove_first: label | remove_first: ':' | strip
+            if value == blank
+              assign value = label
+              assign label = 'products.spec_fallback' | t
+            endif
+          -%}
+          {%- render 'spec-row', label: label, value: value, open: forloop.first, layout: s.layout, open_first: s.open_first -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            {%- render 'spec-row', label: block.settings.label, value: block.settings.value, open: forloop.first, layout: s.layout, open_first: s.open_first -%}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.spec-list.name",
+  "class": "section-spec-list",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.spec-list.settings.kicker.label",
+      "default": "Technical details"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.spec-list.settings.heading.label",
+      "default": "Specifications"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.spec-list.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.spec-list.settings.layout.label",
+      "default": "accordion",
+      "options": [
+        {
+          "value": "accordion",
+          "label": "t:sections.spec-list.settings.layout.options__1.label"
+        },
+        {
+          "value": "table",
+          "label": "t:sections.spec-list.settings.layout.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.spec-list.settings.open_first.label",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "specs",
+      "label": "t:sections.spec-list.settings.specs.label",
+      "info": "t:sections.spec-list.settings.specs.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.spec-list.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "t:sections.spec-list.blocks.spec.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.spec-list.blocks.spec.settings.label.label",
+          "default": "Battery life"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "t:sections.spec-list.blocks.spec.settings.value.label",
+          "default": "Add this product's detail here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.spec-list.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "spec",
+          "settings": {
+            "label": "Battery life",
+            "value": "Add this product's detail here."
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "Connectivity",
+            "value": "Add this product's detail here."
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "Charging",
+            "value": "Add this product's detail here."
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "Weight",
+            "value": "Add this product's detail here."
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "Compatibility",
+            "value": "Add this product's detail here."
+          }
+        },
+        {
+          "type": "spec",
+          "settings": {
+            "label": "Dimensions",
+            "value": "Add this product's detail here."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

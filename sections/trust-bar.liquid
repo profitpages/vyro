@@ -1,0 +1,329 @@
+{%- comment -%} Trust strip — hairline-divided promises (icon, title, short line). Home: with icons; product page: uppercase titles. {%- endcomment -%}
+{{ 'section-core.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="trust-strip color-{{ s.color_scheme }}{% if s.caps %} trust-strip--caps{% endif %}{% if s.full_width %} trust-strip--full{% endif %}">
+  <div class="{% unless s.full_width %}page-width{% endunless %}">
+    <ul class="trust-strip__list" role="list" style="--cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }};">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="trust-strip__item" {{ block.shopify_attributes }}>
+          {%- if s.show_icons and b.icon != 'none' -%}<span class="trust-strip__icon">{%- render 'icon', name: b.icon, size: 21 -%}</span>{%- endif -%}
+          <div class="trust-strip__body">
+            {%- if b.link != blank -%}
+              <a class="trust-strip__title" href="{{ b.link }}">{{ b.title | escape }}</a>
+            {%- else -%}
+              <p class="trust-strip__title">{{ b.title | escape }}</p>
+            {%- endif -%}
+            {%- if b.text != blank -%}<p class="trust-strip__text">{{ b.text | escape }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.trust-bar.name",
+  "class": "section-trust",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_icons",
+      "label": "t:sections.trust-bar.settings.show_icons.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "caps",
+      "label": "t:sections.trust-bar.settings.caps.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.trust-bar.settings.full_width.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.trust-bar.settings.color_scheme.label",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.trust-bar.blocks.item.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.trust-bar.blocks.item.settings.icon.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__1.label"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__2.label"
+            },
+            {
+              "value": "zap",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__3.label"
+            },
+            {
+              "value": "battery",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__4.label"
+            },
+            {
+              "value": "bluetooth",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__5.label"
+            },
+            {
+              "value": "wifi",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__6.label"
+            },
+            {
+              "value": "cpu",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__7.label"
+            },
+            {
+              "value": "headphones",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__8.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__9.label"
+            },
+            {
+              "value": "watch",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__10.label"
+            },
+            {
+              "value": "smartphone",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__11.label"
+            },
+            {
+              "value": "monitor",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__12.label"
+            },
+            {
+              "value": "keyboard",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__13.label"
+            },
+            {
+              "value": "camera",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__14.label"
+            },
+            {
+              "value": "gamepad",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__15.label"
+            },
+            {
+              "value": "cable",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__16.label"
+            },
+            {
+              "value": "plug",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__17.label"
+            },
+            {
+              "value": "mic",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__18.label"
+            },
+            {
+              "value": "waves",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__19.label"
+            },
+            {
+              "value": "focus",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__20.label"
+            },
+            {
+              "value": "scan-search",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__21.label"
+            },
+            {
+              "value": "gauge",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__22.label"
+            },
+            {
+              "value": "layers",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__23.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__24.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__25.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__26.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__27.label"
+            },
+            {
+              "value": "package",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__28.label"
+            },
+            {
+              "value": "credit-card",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__29.label"
+            },
+            {
+              "value": "chat-heart",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__30.label"
+            },
+            {
+              "value": "list-check",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__31.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__32.label"
+            },
+            {
+              "value": "coffee",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__33.label"
+            },
+            {
+              "value": "home",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__34.label"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__35.label"
+            },
+            {
+              "value": "sun",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__36.label"
+            },
+            {
+              "value": "moon",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__37.label"
+            },
+            {
+              "value": "feather",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__38.label"
+            },
+            {
+              "value": "droplets",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__39.label"
+            },
+            {
+              "value": "refresh",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__40.label"
+            },
+            {
+              "value": "award",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__41.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__42.label"
+            },
+            {
+              "value": "globe",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__43.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__44.label"
+            },
+            {
+              "value": "pen",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__45.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__46.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__47.label"
+            },
+            {
+              "value": "heart-hand",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__48.label"
+            },
+            {
+              "value": "move",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__49.label"
+            },
+            {
+              "value": "wind",
+              "label": "t:sections.trust-bar.blocks.item.settings.icon.options__50.label"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.trust-bar.blocks.item.settings.title.label",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.trust-bar.blocks.item.settings.text.label",
+          "default": "On orders over $75"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.trust-bar.blocks.item.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.trust-bar.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping",
+            "text": "On orders over $75"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "Shop with confidence"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Premium quality",
+            "text": "Made to last"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Secure checkout",
+            "text": "Safe & protected payments"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

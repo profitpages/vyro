@@ -1,0 +1,272 @@
+{%- comment -%}
+  Video reviews — TikTok / Reels style.
+  · 9:16 cards in a swipeable rail. Videos play muted while in view (or on tap) with a progress bar.
+  · Tapping a card opens a full-screen vertical viewer: swipe / scroll / arrow keys between videos,
+    right-hand rail (mute, shop the tagged product, share), handle + caption over the video.
+  · Each block is one merchant-supplied video (Shopify-hosted or a direct MP4 URL) with an optional tagged product.
+  Stars are typed by the merchant per video; leave them at 0 to hide them. No invented counts are shown.
+{%- endcomment -%}
+{{ 'section-more.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign arts = 'room,sofa,lamp,chair,vase,table' | split: ','
+  assign uid = 'VideoReviews-' | append: section.id
+-%}
+<video-reviews class="section color-{{ s.color_scheme }}" data-autoplay="{{ s.autoplay }}" data-uid="{{ uid }}">
+  <div class="page-width">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, text: s.text, align: s.heading_align, arrows: true -%}
+    <ul class="vrev rail__track" data-rail-track role="list" style="--cols: {{ s.columns }};">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign i = forloop.index0 | modulo: 6 -%}
+        {%- assign has_video = false -%}
+        {%- if b.video != blank or b.video_url != blank -%}{%- assign has_video = true -%}{%- endif -%}
+        <li class="vrev__item" {{ block.shopify_attributes }}>
+          <article class="vrev__card" data-vrev-card data-index="{{ forloop.index0 }}">
+            <div class="vrev__screen" data-vrev-screen>
+              {%- if b.video != blank -%}
+                {{ b.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'vrev__video', image_size: '720x' }}
+              {%- elsif b.video_url != blank -%}
+                <video class="vrev__video" src="{{ b.video_url }}" muted loop playsinline preload="none"{% if b.poster != blank %} poster="{{ b.poster | image_url: width: 720 }}"{% endif %}></video>
+              {%- elsif b.poster != blank -%}
+                {%- render 'responsive-image', image: b.poster, max: 720, sizes: '300px', class: 'vrev__poster', alt: '' -%}
+              {%- else -%}
+                <div class="vrev__art">{%- render 'cosmetic-art', name: arts[i] -%}</div>
+              {%- endif -%}
+              <span class="vrev__shade" aria-hidden="true"></span>
+              <div class="vrev__top">
+                {%- if b.handle != blank -%}
+                  <span class="vrev__handle">
+                    <span class="vrev__avatar" aria-hidden="true">{%- if b.avatar != blank -%}{{ b.avatar | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', width: 28, height: 28 }}{%- else -%}{{ b.handle | remove: '@' | slice: 0 | upcase }}{%- endif -%}</span>
+                    {{ b.handle | escape }}
+                  </span>
+                {%- endif -%}
+                {%- if has_video -%}
+                  <button class="vrev__mute" type="button" data-vrev-mute aria-pressed="false" aria-label="{{ 'sections.unmute' | t }}" data-label-mute="{{ 'sections.mute' | t }}" data-label-unmute="{{ 'sections.unmute' | t }}">
+                    {%- render 'icon', name: 'sound-off', size: 16 -%}{%- render 'icon', name: 'sound-on', size: 16 -%}
+                  </button>
+                {%- endif -%}
+              </div>
+              {%- if has_video -%}<span class="vrev__playicon" aria-hidden="true">{% render 'icon', name: 'play', size: 22 %}</span>{%- endif -%}
+              <div class="vrev__bottom">
+                {%- if b.stars > 0 -%}<span class="vrev__stars" aria-label="{{ 'products.rating' | t: rating: b.stars, max: 5 }}">{%- for n in (1..b.stars) -%}★{%- endfor -%}</span>{%- endif -%}
+                {%- if b.quote != blank -%}<p class="vrev__quote">{{ b.quote | escape }}</p>{%- endif -%}
+              </div>
+              {%- if has_video -%}<span class="vrev__progress" aria-hidden="true"><span data-vrev-progress></span></span>{%- endif -%}
+              <button class="vrev__open" type="button" data-vrev-open aria-label="{{ 'sections.open_video_viewer' | t: index: forloop.index }}"></button>
+            </div>
+            {%- if b.product != blank -%}
+              {%- assign p = b.product -%}
+              <a class="vrev__product" href="{{ p.url }}">
+                <span class="vrev__thumb">
+                  {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 44, height: 44 }}{%- else -%}{%- render 'cosmetic-art', name: arts[i] -%}{%- endif -%}
+                </span>
+                <span class="vrev__info"><span class="vrev__title">{{ p.title | escape }}</span>{%- render 'price', product: p -%}</span>
+                <span class="vrev__go" aria-hidden="true">{% render 'icon', name: 'arrow-right', size: 15 %}</span>
+              </a>
+            {%- endif -%}
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {%- comment -%} Full-screen vertical viewer (filled from the cards by JS) {%- endcomment -%}
+  <dialog class="vfeed" id="{{ uid }}-viewer" aria-label="{{ s.heading | escape }}" data-vfeed>
+    <button class="vfeed__close" type="button" data-vfeed-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
+    <div class="vfeed__list" data-vfeed-list>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <section class="vfeed__slide" data-vfeed-slide aria-label="{{ 'sections.slide_x_of_y' | t: index: forloop.index, count: forloop.length }}">
+          <div class="vfeed__media">
+            {%- if b.video != blank -%}
+              {{ b.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'vfeed__video', image_size: '1080x' }}
+            {%- elsif b.video_url != blank -%}
+              <video class="vfeed__video" src="{{ b.video_url }}" muted loop playsinline preload="none"{% if b.poster != blank %} poster="{{ b.poster | image_url: width: 1080 }}"{% endif %}></video>
+            {%- elsif b.poster != blank -%}
+              {%- render 'responsive-image', image: b.poster, max: 1080, sizes: '100vw', class: 'vfeed__poster', alt: '' -%}
+            {%- else -%}
+              <div class="vrev__art">{%- render 'cosmetic-art', name: 'room', tone: 'light' -%}</div>
+            {%- endif -%}
+            <span class="vfeed__shade" aria-hidden="true"></span>
+            <div class="vfeed__meta">
+              {%- if b.handle != blank -%}<p class="vfeed__handle">{{ b.handle | escape }}</p>{%- endif -%}
+              {%- if b.stars > 0 -%}<p class="vrev__stars">{%- for n in (1..b.stars) -%}★{%- endfor -%}</p>{%- endif -%}
+              {%- if b.quote != blank -%}<p class="vfeed__quote">{{ b.quote | escape }}</p>{%- endif -%}
+              {%- if b.product != blank -%}
+                <a class="vfeed__product" href="{{ b.product.url }}">{%- render 'icon', name: 'bag', size: 15 -%}<span>{{ b.product.title | escape }}</span>{%- render 'price', product: b.product -%}</a>
+              {%- endif -%}
+            </div>
+            <div class="vfeed__rail">
+              {%- if b.video != blank or b.video_url != blank -%}
+              <button class="vfeed__action" type="button" data-vfeed-mute aria-pressed="false" aria-label="{{ 'sections.unmute' | t }}" data-label-mute="{{ 'sections.mute' | t }}" data-label-unmute="{{ 'sections.unmute' | t }}">{%- render 'icon', name: 'sound-off', size: 22 -%}{%- render 'icon', name: 'sound-on', size: 22 -%}</button>
+              {%- endif -%}
+              {%- if b.product != blank -%}<a class="vfeed__action" href="{{ b.product.url }}" aria-label="{{ 'sections.shop_product' | t: title: b.product.title | escape }}">{%- render 'icon', name: 'bag', size: 22 -%}</a>{%- endif -%}
+              <button class="vfeed__action" type="button" data-share data-url="{{ request.origin }}{{ b.product.url | default: request.path }}" data-title="{{ b.product.title | default: shop.name | escape }}" aria-label="{{ 'products.share' | t }}">{%- render 'icon', name: 'share', size: 22 -%}</button>
+            </div>
+            <span class="vfeed__progress" aria-hidden="true"><span data-vrev-progress></span></span>
+          </div>
+        </section>
+      {%- endfor -%}
+    </div>
+    <div class="vfeed__nav">
+      <button class="vfeed__arrow" type="button" data-vfeed-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-up', size: 22 %}</button>
+      <button class="vfeed__arrow" type="button" data-vfeed-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-down', size: 22 %}</button>
+    </div>
+  </dialog>
+</video-reviews>
+
+{% schema %}
+{
+  "name": "t:sections.video-reviews.name",
+  "class": "section-video-reviews",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.video-reviews.settings.kicker.label",
+      "default": "Real customers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.video-reviews.settings.heading.label",
+      "default": "Seen on TikTok"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.video-reviews.settings.text.label",
+      "default": "<p>Real customers, real products — tap to watch.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.video-reviews.settings.heading_align.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.video-reviews.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.video-reviews.settings.heading_align.options__2.label"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.video-reviews.settings.columns.label",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.video-reviews.settings.autoplay.label",
+      "default": true,
+      "info": "t:sections.video-reviews.settings.autoplay.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.video-reviews.settings.color_scheme.label",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "t:sections.video-reviews.blocks.video.name",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.video-reviews.blocks.video.settings.video.label",
+          "info": "t:sections.video-reviews.blocks.video.settings.video.info"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "t:sections.video-reviews.blocks.video.settings.video_url.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "t:sections.video-reviews.blocks.video.settings.poster.label"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "t:sections.video-reviews.blocks.video.settings.handle.label",
+          "default": "@yourcustomer"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "t:sections.video-reviews.blocks.video.settings.avatar.label"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "t:sections.video-reviews.blocks.video.settings.stars.label",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "t:sections.video-reviews.blocks.video.settings.quote.label",
+          "default": "Paste a real customer quote here."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.video-reviews.blocks.video.settings.product.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video-reviews.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "video"
+        },
+        {
+          "type": "video",
+          "settings": {
+            "quote": "Paste a real customer quote here."
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "quote": "Paste a real customer quote here."
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "quote": "Paste a real customer quote here."
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "quote": "Paste a real customer quote here."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
