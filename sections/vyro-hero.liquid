@@ -69,54 +69,246 @@
 
 {% schema %}
 {
-  "name": "Vyro hero",
+  "name": "t:sections.vyro-hero.name",
   "tag": "div",
   "class": "section-vyro-hero",
   "settings": [
-    { "type": "select", "id": "layout", "label": "Layout", "default": "full", "options": [
-      { "value": "full", "label": "Full-bleed photo (Vyro)" },
-      { "value": "split", "label": "Split: photo in a tile beside the text" }
-    ] },
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "image_picker", "id": "mobile_image", "label": "Image on phones", "info": "Optional. A taller crop for small screens." },
-    { "type": "product", "id": "product", "label": "Product", "info": "Uses the product's photo when no image is set." },
-    { "type": "select", "id": "focal", "label": "Photo focus", "default": "70% 50%", "options": [
-      { "value": "50% 50%", "label": "Centre" }, { "value": "70% 50%", "label": "Right" }, { "value": "85% 50%", "label": "Far right" },
-      { "value": "30% 50%", "label": "Left" }, { "value": "50% 20%", "label": "Top" }, { "value": "50% 80%", "label": "Bottom" }
-    ] },
-    { "type": "range", "id": "overlay", "label": "Shade over the photo", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 70 },
-    { "type": "checkbox", "id": "lines", "label": "Speed lines", "default": true },
-    { "type": "select", "id": "text_position", "label": "Text position", "default": "left", "options": [
-      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }
-    ] },
-    { "type": "select", "id": "image_side", "label": "Split layout: photo side", "default": "right", "options": [
-      { "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }
-    ] },
-    { "type": "select", "id": "image_fit", "label": "Split layout: photo fit", "default": "fill", "options": [
-      { "value": "fill", "label": "Fill the tile" }, { "value": "float", "label": "Float (whole photo)" }
-    ] },
-    { "type": "checkbox", "id": "shadow", "label": "Split layout: soft shadow", "default": false },
-    { "type": "range", "id": "min_height", "label": "Minimum height", "min": 360, "max": 900, "step": 20, "unit": "px", "default": 640 },
-    { "type": "header", "content": "Text" },
-    { "type": "text", "id": "chip", "label": "Status pill", "default": "Performance built. Athlete tested." },
-    { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "The new standard of movement / 01" },
-    { "type": "textarea", "id": "heading", "label": "Headline", "default": "Train beyond\nlimits." },
-    { "type": "text", "id": "text", "label": "Text", "default": "Made for every extra rep, every early start, and every finish line you haven't crossed yet." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop collection" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "checkbox", "id": "arrows", "label": "Arrow on the button", "default": true },
-    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Explore collection" },
-    { "type": "url", "id": "button_2_link", "label": "Second button link" },
-    { "type": "text", "id": "link_label", "label": "Text link label" },
-    { "type": "url", "id": "link", "label": "Text link" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.vyro-hero.settings.layout.label",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:sections.vyro-hero.settings.layout.options__1.label"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.vyro-hero.settings.layout.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.vyro-hero.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:sections.vyro-hero.settings.mobile_image.label",
+      "info": "t:sections.vyro-hero.settings.mobile_image.info"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.vyro-hero.settings.product.label_2",
+      "info": "t:sections.vyro-hero.settings.product.info_2"
+    },
+    {
+      "type": "select",
+      "id": "focal",
+      "label": "t:sections.vyro-hero.settings.focal.label",
+      "default": "70% 50%",
+      "options": [
+        {
+          "value": "50% 50%",
+          "label": "t:sections.vyro-hero.settings.focal.options__1.label"
+        },
+        {
+          "value": "70% 50%",
+          "label": "t:sections.vyro-hero.settings.focal.options__2.label"
+        },
+        {
+          "value": "85% 50%",
+          "label": "t:sections.vyro-hero.settings.focal.options__3.label"
+        },
+        {
+          "value": "30% 50%",
+          "label": "t:sections.vyro-hero.settings.focal.options__4.label"
+        },
+        {
+          "value": "50% 20%",
+          "label": "t:sections.vyro-hero.settings.focal.options__5.label"
+        },
+        {
+          "value": "50% 80%",
+          "label": "t:sections.vyro-hero.settings.focal.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.vyro-hero.settings.overlay.label",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "checkbox",
+      "id": "lines",
+      "label": "t:sections.vyro-hero.settings.lines.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "t:sections.vyro-hero.settings.text_position.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.vyro-hero.settings.text_position.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.vyro-hero.settings.text_position.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "t:sections.vyro-hero.settings.image_side.label_2",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:sections.vyro-hero.settings.image_side.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.vyro-hero.settings.image_side.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "t:sections.vyro-hero.settings.image_fit.label_2",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:sections.vyro-hero.settings.image_fit.options__1.label"
+        },
+        {
+          "value": "float",
+          "label": "t:sections.vyro-hero.settings.image_fit.options__2.label_2"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "shadow",
+      "label": "t:sections.vyro-hero.settings.shadow.label_2",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "t:sections.vyro-hero.settings.min_height.label",
+      "min": 360,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "header",
+      "content": "t:sections.vyro-hero.settings.header__13.content"
+    },
+    {
+      "type": "text",
+      "id": "chip",
+      "label": "t:sections.vyro-hero.settings.chip.label",
+      "default": "Performance built. Athlete tested."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.vyro-hero.settings.kicker.label",
+      "default": "The new standard of movement / 01"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:sections.vyro-hero.settings.heading.label_2",
+      "default": "Train beyond\nlimits."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.vyro-hero.settings.text.label",
+      "default": "Made for every extra rep, every early start, and every finish line you haven't crossed yet."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.vyro-hero.settings.button_label.label",
+      "default": "Shop collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.vyro-hero.settings.button_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "t:sections.vyro-hero.settings.arrows.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "t:sections.vyro-hero.settings.button_2_label.label",
+      "default": "Explore collection"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "t:sections.vyro-hero.settings.button_2_link.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.vyro-hero.settings.link_label.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.vyro-hero.settings.link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.vyro-hero.settings.color_scheme.label",
+      "default": "scheme-1"
+    }
   ],
   "presets": [
-    { "name": "Vyro hero" },
-    { "name": "Vyro banner", "settings": {
-      "min_height": 460, "overlay": 60, "focal": "70% 50%", "chip": "", "kicker": "The work never stops / 04",
-      "heading": "No limits.\nJust progress.", "text": "Engineered for the work between limits.", "button_label": "Shop now", "button_2_label": ""
-    } }
+    {
+      "name": "t:sections.vyro-hero.presets.presets__1.name"
+    },
+    {
+      "name": "t:sections.vyro-hero.presets.presets__2.name",
+      "settings": {
+        "min_height": 460,
+        "overlay": 60,
+        "focal": "70% 50%",
+        "chip": "",
+        "kicker": "The work never stops / 04",
+        "heading": "No limits.\nJust progress.",
+        "text": "Engineered for the work between limits.",
+        "button_label": "Shop now",
+        "button_2_label": ""
+      }
+    }
   ]
 }
 {% endschema %}

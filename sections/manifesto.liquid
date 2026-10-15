@@ -22,26 +22,104 @@
 
 {% schema %}
 {
-  "name": "Manifesto",
+  "name": "t:sections.manifesto.name",
   "tag": "div",
   "class": "section-manifesto",
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "Our manifesto" },
-    { "type": "text", "id": "line_1", "label": "First line", "default": "Push harder." },
-    { "type": "text", "id": "line_2", "label": "Second line (accent colour)", "default": "Go further." },
-    { "type": "text", "id": "text", "label": "Text", "default": "We make gear for the work no one sees and the breakthroughs everyone feels. No shortcuts. Just forward." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "About us" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "select", "id": "size", "label": "Headline size", "default": "1", "options": [
-      { "value": ".75", "label": "Medium" }, { "value": "1", "label": "Large" }, { "value": "1.25", "label": "Huge" }
-    ] },
-    { "type": "select", "id": "align", "label": "Alignment", "default": "left", "options": [
-      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }
-    ] },
-    { "type": "checkbox", "id": "lines", "label": "Speed lines", "default": true },
-    { "type": "checkbox", "id": "border", "label": "Volt hairlines above and below", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-6" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.manifesto.settings.kicker.label",
+      "default": "Our manifesto"
+    },
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "t:sections.manifesto.settings.line_1.label",
+      "default": "Push harder."
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "t:sections.manifesto.settings.line_2.label",
+      "default": "Go further."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.manifesto.settings.text.label",
+      "default": "We make gear for the work no one sees and the breakthroughs everyone feels. No shortcuts. Just forward."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.manifesto.settings.button_label.label",
+      "default": "About us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.manifesto.settings.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:sections.manifesto.settings.size.label",
+      "default": "1",
+      "options": [
+        {
+          "value": ".75",
+          "label": "t:sections.manifesto.settings.size.options__1.label"
+        },
+        {
+          "value": "1",
+          "label": "t:sections.manifesto.settings.size.options__2.label"
+        },
+        {
+          "value": "1.25",
+          "label": "t:sections.manifesto.settings.size.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "t:sections.manifesto.settings.align.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.manifesto.settings.align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.manifesto.settings.align.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "lines",
+      "label": "t:sections.manifesto.settings.lines.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "border",
+      "label": "t:sections.manifesto.settings.border.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.manifesto.settings.color_scheme.label",
+      "default": "scheme-6"
+    }
   ],
-  "presets": [{ "name": "Manifesto" }]
+  "presets": [
+    {
+      "name": "t:sections.manifesto.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

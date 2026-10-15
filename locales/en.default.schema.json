@@ -876,6 +876,16 @@
         },
         "section_scheme": {
           "label": "Breadcrumb color scheme"
+        },
+        "image_2": {
+          "label": "Second photo (tilted card)",
+          "info": "Optional. Else the collection's second product photo."
+        },
+        "show_second": {
+          "label": "Show a second photo"
+        },
+        "lines": {
+          "label": "Speed lines"
         }
       },
       "presets": {
@@ -1210,6 +1220,18 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Even grid"
+          },
+          "options__2": {
+            "label": "Bento: first product large"
+          }
         }
       },
       "blocks": {
@@ -2183,6 +2205,18 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "header__5": {
+          "content": "Callouts on the photo"
+        },
+        "callout_1": {
+          "label": "Callout 1 (top left)"
+        },
+        "callout_2": {
+          "label": "Callout 2 (right)"
+        },
+        "callout_3": {
+          "label": "Callout 3 (bottom left)"
         }
       },
       "presets": {
@@ -6905,6 +6939,24 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "heading_align": {
+          "label": "Heading alignment",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "link_style": {
+          "label": "Link style",
+          "options__1": {
+            "label": "Outlined button"
+          },
+          "options__2": {
+            "label": "Text link"
+          }
         }
       },
       "blocks": {
@@ -7369,6 +7421,9 @@
           },
           "options__3": {
             "label": "Single quote"
+          },
+          "options__4": {
+            "label": "Split: heading left, one quote at a time (Vyro)"
           }
         },
         "kicker": {
@@ -7476,6 +7531,18 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "style": {
+          "label": "Style",
+          "options__1": {
+            "label": "Strip with dividers"
+          },
+          "options__2": {
+            "label": "Rounded cards"
+          },
+          "options__3": {
+            "label": "Compact: icon over a capital title"
+          }
         }
       },
       "blocks": {
@@ -7834,7 +7901,9 @@
         },
         "product": {
           "label": "Or use a product's photo",
-          "info": "Used when no image is chosen."
+          "info": "Used when no image is chosen.",
+          "label_2": "Product",
+          "info_2": "Uses the product's photo when no image is set."
         },
         "image_side": {
           "label": "Image position",
@@ -7843,7 +7912,8 @@
           },
           "options__2": {
             "label": "Left"
-          }
+          },
+          "label_2": "Split layout: photo side"
         },
         "image_fit": {
           "label": "Image fit",
@@ -7851,11 +7921,14 @@
             "label": "Fill the tile"
           },
           "options__2": {
-            "label": "Float on the tile (cut-out products)"
-          }
+            "label": "Float on the tile (cut-out products)",
+            "label_2": "Float (whole photo)"
+          },
+          "label_2": "Split layout: photo fit"
         },
         "shadow": {
-          "label": "Soft shadow under the image"
+          "label": "Soft shadow under the image",
+          "label_2": "Split layout: soft shadow"
         },
         "min_height": {
           "label": "Minimum height"
@@ -7864,7 +7937,8 @@
           "label": "Eyebrow"
         },
         "heading": {
-          "label": "Heading"
+          "label": "Heading",
+          "label_2": "Headline"
         },
         "text": {
           "label": "Text"
@@ -7883,11 +7957,78 @@
         },
         "color_scheme": {
           "label": "Color scheme"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Full-bleed photo (Vyro)"
+          },
+          "options__2": {
+            "label": "Split: photo in a tile beside the text"
+          }
+        },
+        "mobile_image": {
+          "label": "Image on phones",
+          "info": "Optional. A taller crop for small screens."
+        },
+        "focal": {
+          "label": "Photo focus",
+          "options__1": {
+            "label": "Centre"
+          },
+          "options__2": {
+            "label": "Right"
+          },
+          "options__3": {
+            "label": "Far right"
+          },
+          "options__4": {
+            "label": "Left"
+          },
+          "options__5": {
+            "label": "Top"
+          },
+          "options__6": {
+            "label": "Bottom"
+          }
+        },
+        "overlay": {
+          "label": "Shade over the photo"
+        },
+        "lines": {
+          "label": "Speed lines"
+        },
+        "text_position": {
+          "label": "Text position",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "header__13": {
+          "content": "Text"
+        },
+        "chip": {
+          "label": "Status pill"
+        },
+        "arrows": {
+          "label": "Arrow on the button"
+        },
+        "button_2_label": {
+          "label": "Second button label"
+        },
+        "button_2_link": {
+          "label": "Second button link"
         }
       },
       "presets": {
         "presets__1": {
           "name": "Vyro hero"
+        },
+        "presets__2": {
+          "name": "Vyro banner"
         }
       }
     },
@@ -7990,6 +8131,154 @@
       "presets": {
         "presets__1": {
           "name": "Welcome popup"
+        }
+      }
+    },
+    "community-wall": {
+      "blocks": {
+        "photo": {
+          "settings": {
+            "caption": {
+              "label": "Caption",
+              "info": "A short line under the photo."
+            }
+          }
+        }
+      }
+    },
+    "manifesto": {
+      "name": "Manifesto",
+      "settings": {
+        "kicker": {
+          "label": "Eyebrow"
+        },
+        "line_1": {
+          "label": "First line"
+        },
+        "line_2": {
+          "label": "Second line (accent colour)"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "size": {
+          "label": "Headline size",
+          "options__1": {
+            "label": "Medium"
+          },
+          "options__2": {
+            "label": "Large"
+          },
+          "options__3": {
+            "label": "Huge"
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "lines": {
+          "label": "Speed lines"
+        },
+        "border": {
+          "label": "Volt hairlines above and below"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Manifesto"
+        }
+      }
+    },
+    "shop-the-look": {
+      "settings": {
+        "show_spots": {
+          "label": "Show hotspots on the photo"
+        },
+        "add_all": {
+          "label": "Show an \"add the whole look\" button",
+          "info": "Adds every available product to the cart in one tap, at their real prices."
+        },
+        "add_all_label": {
+          "label": "Add-all button label"
+        },
+        "add_all_total": {
+          "label": "Show the total on the button"
+        }
+      }
+    },
+    "size-chart": {
+      "name": "Size chart",
+      "settings": {
+        "kicker": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Measuring note"
+        },
+        "tag": {
+          "label": "Fit tag",
+          "info": "Leave empty to hide."
+        },
+        "base_label": {
+          "label": "Top row label"
+        },
+        "selected_label": {
+          "label": "Chosen system row label"
+        },
+        "note": {
+          "label": "Note under the table"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        }
+      },
+      "blocks": {
+        "system": {
+          "name": "Size system",
+          "settings": {
+            "name": {
+              "label": "Name"
+            },
+            "sizes": {
+              "label": "Sizes",
+              "info": "Comma-separated, in the same order as the first system."
+            }
+          }
+        },
+        "row": {
+          "name": "Measurement row",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "values": {
+              "label": "Values",
+              "info": "Comma-separated, one per size."
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Size chart"
         }
       }
     }
@@ -8472,6 +8761,96 @@
         },
         "search_suggestions": {
           "label": "Popular searches (comma-separated)"
+        }
+      }
+    },
+    "group_3": {
+      "settings": {
+        "wordmark_style": {
+          "options__1": {
+            "label": "Bold"
+          },
+          "options__2": {
+            "label": "Letter-spaced capitals (Vyro)"
+          }
+        }
+      }
+    },
+    "group_4": {
+      "settings": {
+        "color_action": {
+          "label": "Button hover"
+        },
+        "color_accent_button": {
+          "label": "Light button"
+        },
+        "color_accent_button_label": {
+          "label": "Light button label"
+        },
+        "color_linen": {
+          "label": "Image backdrop"
+        },
+        "color_blush": {
+          "label": "Soft tint"
+        },
+        "color_champagne": {
+          "label": "Hairline"
+        },
+        "color_stars": {
+          "label": "Star rating"
+        },
+        "color_badge_new": {
+          "label": "\"New\" label"
+        }
+      }
+    },
+    "group_5": {
+      "settings": {
+        "type_display_font": {
+          "label": "Display font",
+          "info": "Large condensed headlines: hero, collection banner and manifesto."
+        }
+      }
+    },
+    "group_6": {
+      "settings": {
+        "radius_button": {
+          "info": "8 = Vyro. 40 = pill. 0 = square."
+        }
+      }
+    },
+    "group_9": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "Adapt to image"
+          },
+          "options__2": {
+            "label": "Square (Vyro)"
+          },
+          "options__3": {
+            "label": "Portrait 4:5"
+          },
+          "options__4": {
+            "label": "Portrait 3:4"
+          },
+          "options__5": {
+            "label": "Classic (4:4.75)"
+          },
+          "options__6": {
+            "label": "Tall 2:3"
+          }
+        },
+        "card_media_tone": {
+          "options__1": {
+            "label": "Image backdrop colour"
+          },
+          "options__2": {
+            "label": "Card colour (Vyro)"
+          },
+          "options__3": {
+            "label": "None"
+          }
         }
       }
     }
